@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 312" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+  <style>
+    :root { --bg:#ffffff; --panel:#f6f8fa; --box:#ffffff; --line:#d0d7de; --text:#1f2328; --muted:#59636e; --accent:#0969da; --step:#ddf4ff; --ext:#fff8c5; --actor:#ffffff; --store:#f3effa; }
+    .bg { fill: var(--bg); }
+    .panel { fill: var(--panel); stroke: var(--line); }
+    .box { fill: var(--box); stroke: var(--line); }
+    .step { fill: var(--step); stroke: var(--accent); }
+    .ext { fill: var(--ext); stroke: var(--line); }
+    .actor { fill: var(--actor); stroke: var(--accent); }
+    .store { fill: var(--store); stroke: var(--line); }
+    .t { fill: var(--text); font-size: 14px; font-weight: 600; }
+    .s { fill: var(--muted); font-size: 12px; }
+    .h { fill: var(--muted); font-size: 13px; font-weight: 600; }
+    .a { stroke: var(--accent); stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+    .both { marker-start: url(#arrow); }
+    .bus { stroke: var(--accent); stroke-width: 1.6; fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0969da"/></marker>
+  </defs>
+  <rect class="bg" width="950" height="312" rx="12"/>
+
+  <!-- 왼쪽 칸: 시작점 -->
+  <rect class="panel" x="20" y="20" width="164" height="272" rx="10"/>
+  <text class="h" x="36" y="44">시작</text>
+  <rect class="actor" x="36" y="144" width="132" height="44" rx="22"/><text class="t" x="52" y="162">사용자</text><text class="s" x="52" y="178">브라우저</text>
+
+  <!-- 가운데 칸: 프로젝트 -->
+  <rect class="panel" x="208" y="20" width="722" height="272" rx="10"/>
+  <text class="h" x="224" y="44">ui-showcase</text>
+  <rect class="box" x="228" y="140" width="124" height="52" rx="6"/><text class="t" x="240" y="162">route.ts</text><text class="s" x="240" y="178">해시 주소 해석</text>
+  <rect class="box" x="380" y="140" width="124" height="52" rx="6"/><text class="t" x="392" y="162">App.tsx</text><text class="s" x="392" y="178">페이지 고르기</text>
+  <rect class="box" x="548" y="64" width="170" height="52" rx="6"/><text class="t" x="560" y="86">showcase/</text><text class="s" x="560" y="102">UI 컴포넌트 49개</text>
+  <rect class="box" x="548" y="140" width="170" height="52" rx="6"/><text class="t" x="560" y="162">design-styles/</text><text class="s" x="560" y="178">디자인 스타일 15개</text>
+  <rect class="box" x="548" y="216" width="170" height="52" rx="6"/><text class="t" x="560" y="238">animations/</text><text class="s" x="560" y="254">애니메이션 31개</text>
+  <rect class="box" x="754" y="64" width="156" height="52" rx="6"/><text class="t" x="766" y="86">components/ui</text><text class="s" x="766" y="102">shadcn/ui 부품</text>
+  <rect class="store" x="754" y="140" width="156" height="52" rx="2"/><text class="t" x="766" y="162">public/</text><text class="s" x="766" y="178">3D 아이콘·배경·아바타</text>
+
+  <!-- 선 -->
+  <path class="a" d="M168,166 H226"/>
+  <path class="a" d="M352,166 H378"/>
+  <path class="bus" d="M504,166 H522 M522,90 V242"/>
+  <path class="a" d="M522,90 H546"/>
+  <path class="a" d="M522,166 H546"/>
+  <path class="a" d="M522,242 H546"/>
+  <path class="bus" d="M754,90 H736 M754,166 H736 M736,90 V166"/>
+  <path class="a" d="M736,90 H720"/>
+  <path class="a" d="M736,166 H720"/>
+</svg>
