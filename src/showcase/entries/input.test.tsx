@@ -24,8 +24,10 @@ it("is a text field in the input category, findable by other names", () => {
 });
 
 it("opens with a labelled state gallery, pinning hover and focus", () => {
-  expect(inputEntry.examples[0].title).toBe("상태 모음");
-  const States = inputEntry.examples[0].Demo;
+  const [gallery] = inputEntry.examples;
+  if (!gallery) throw new Error("no examples");
+  expect(gallery.title).toBe("상태 모음");
+  const States = gallery.Demo;
   render(<States />);
   const items = within(
     screen.getByRole("list", { name: "상태 모음" }),

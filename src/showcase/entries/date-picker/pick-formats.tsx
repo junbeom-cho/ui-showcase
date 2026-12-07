@@ -18,7 +18,7 @@ export function TimeSlotsFormat() {
   const [now] = useState(() => new Date());
 
   const unavailableOn = (day: Date, s: string) => {
-    const [h, m] = s.split(":").map(Number);
+    const [h = 0, m = 0] = s.split(":").map(Number);
     const past = isSameDay(day, now) && setMinutes(setHours(day, h), m) <= now;
     return day.getDay() === 0 || slotTaken(day, s) || past;
   };

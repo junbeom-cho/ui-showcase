@@ -111,7 +111,7 @@ export function CoachMarkFormat() {
   const go = (next: number) => {
     engaged.current = true;
     setStep(next);
-    setResult(`안내 ${next + 1}/${STEPS.length}: ${STEPS[next].title}`);
+    setResult(`안내 ${next + 1}/${STEPS.length}: ${STEPS[next]?.title}`);
   };
   const close = (how: "skip" | "done") => {
     const at = step ?? 0;

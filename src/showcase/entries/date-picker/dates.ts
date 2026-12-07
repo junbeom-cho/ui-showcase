@@ -110,7 +110,7 @@ export const TIME_SLOTS = [
 ];
 
 export function formatSlot(slot: string): string {
-  const [h, m] = slot.split(":").map(Number);
+  const [h = 0, m = 0] = slot.split(":").map(Number);
   return `${h < 12 ? "오전" : "오후"} ${h > 12 ? h - 12 : h}:${String(m).padStart(2, "0")}`;
 }
 

@@ -331,7 +331,14 @@ function LeaveRating() {
   );
 }
 
-const products = [
+type Product = {
+  id: string;
+  name: string;
+  average: number;
+  reviews: number;
+};
+
+const products: [Product, ...Product[]] = [
   { id: "earbuds", name: "무선 이어폰", average: 4.5, reviews: 1284 },
   { id: "tumbler", name: "텀블러", average: 3.7, reviews: 312 },
   { id: "backpack", name: "등산 가방", average: 4.2, reviews: 87 },
@@ -576,7 +583,7 @@ function OtherShapes() {
           ))}
         </div>
         <p className="text-xs">
-          만족도: {mood > 0 ? moods[mood - 1].label : "고르지 않음"}
+          만족도: {moods[mood - 1]?.label ?? "고르지 않음"}
         </p>
       </Panel>
 

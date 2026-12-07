@@ -139,9 +139,10 @@ function QuantityStepper({
     End: max,
   };
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key in keys) {
+    const next = keys[event.key];
+    if (next !== undefined) {
       event.preventDefault();
-      set(clamp(keys[event.key]));
+      set(clamp(next));
     } else if (event.key === "Enter") {
       commit();
     } else if (event.key === "Escape") {

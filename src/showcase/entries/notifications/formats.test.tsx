@@ -71,7 +71,9 @@ describe("entry", () => {
   });
 
   it("opens with the four tones of one message and the extras", () => {
-    const States = notificationsEntry.examples[0].Demo;
+    const [gallery] = notificationsEntry.examples;
+    if (!gallery) throw new Error("no examples");
+    const States = gallery.Demo;
     render(<States />);
     const items = within(
       screen.getByRole("list", { name: "상태 모음" }),
@@ -287,10 +289,13 @@ it("notification center: grouped by day, unread marked, all read at once", async
 it("confirm dialog: names what goes; cancel keeps it, confirm deletes it", async () => {
   const u = userEvent.setup();
   render(<ConfirmDialogFormat />);
-  const deleteButton = () =>
-    within(screen.getByRole("list", { name: "폴더" })).getAllByRole("button", {
-      name: "삭제",
-    })[0];
+  const deleteButton = () => {
+    const [button] = within(
+      screen.getByRole("list", { name: "폴더" }),
+    ).getAllByRole("button", { name: "삭제" });
+    if (!button) throw new Error("no delete button");
+    return button;
+  };
 
   await u.click(deleteButton());
   let dialog = screen.getByRole("alertdialog", {

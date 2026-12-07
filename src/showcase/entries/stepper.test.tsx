@@ -16,7 +16,8 @@ const currentTitle = (name: string) => {
   const current = steps(name).filter(
     (li) => li.getAttribute("aria-current") === "step",
   );
-  return current.length === 1 ? title(current[0]) : current.length;
+  const [first] = current;
+  return current.length === 1 && first ? title(first) : current.length;
 };
 
 it("is a navigation item findable as steps or a wizard", () => {
@@ -32,8 +33,10 @@ it("is a navigation item findable as steps or a wizard", () => {
 });
 
 it("opens with a labelled state gallery", () => {
-  expect(stepperEntry.examples[0].title).toBe("상태 모음");
-  const States = stepperEntry.examples[0].Demo;
+  const [gallery] = stepperEntry.examples;
+  if (!gallery) throw new Error("no examples");
+  expect(gallery.title).toBe("상태 모음");
+  const States = gallery.Demo;
   render(<States />);
   const cells = children(screen.getByRole("list", { name: "상태 모음" }));
   expect(cells.map((li) => li.lastElementChild?.textContent)).toEqual([
@@ -44,7 +47,11 @@ it("opens with a labelled state gallery", () => {
     "건너뜀 (선택 단계)",
     "포커스",
   ]);
-  const step = (name: string) => steps(name)[0];
+  const step = (name: string) => {
+    const [first] = steps(name);
+    if (!first) throw new Error(`no step in ${name}`);
+    return first;
+  };
   expect(step("완료")).toHaveAttribute("data-status", "complete");
   expect(step("완료")).toHaveTextContent("(완료)");
   expect(step("현재")).toHaveAttribute("aria-current", "step");

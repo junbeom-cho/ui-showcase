@@ -26,8 +26,10 @@ it("is an input with other names, a Korean sentence and distinct examples", () =
 });
 
 it("opens with a labelled state gallery, pinning the thumb states", () => {
-  expect(sliderEntry.examples[0].title).toBe("상태 모음");
-  const States = sliderEntry.examples[0].Demo;
+  const [gallery] = sliderEntry.examples;
+  if (!gallery) throw new Error("no examples");
+  expect(gallery.title).toBe("상태 모음");
+  const States = gallery.Demo;
   render(<States />);
   const items = within(
     screen.getByRole("list", { name: "상태 모음" }),
@@ -43,7 +45,9 @@ it("opens with a labelled state gallery, pinning the thumb states", () => {
   expect(thumb("포커스")).toHaveAttribute("data-demo-state", "focus");
   expect(thumb("비활성")).toHaveAttribute("data-disabled");
   expect(thumb("값 표시")).toHaveAttribute("aria-valuenow", "60");
-  expect(within(items[3]).getByText("60")).toBeInTheDocument();
+  const valueShown = items[3];
+  if (!valueShown) throw new Error("no value gallery item");
+  expect(within(valueShown).getByText("60")).toBeInTheDocument();
   expect(thumb("범위 시작")).toHaveAttribute("aria-valuenow", "25");
   expect(thumb("범위 끝")).toHaveAttribute("aria-valuenow", "70");
 });

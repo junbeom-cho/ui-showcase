@@ -207,7 +207,7 @@ export function OverflowMenuFormat() {
           max={680}
           step={8}
           value={[width]}
-          onValueChange={([next]) => setWidth(next)}
+          onValueChange={([next = width]) => setWidth(next)}
           thumbLabel="프레임 폭"
         />
         <span className="w-14 shrink-0 text-right text-sm text-muted-foreground tabular-nums">

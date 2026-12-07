@@ -24,8 +24,10 @@ it("is an input findable as star rating or review stars", () => {
 });
 
 it("opens with a labelled state gallery", () => {
-  expect(ratingEntry.examples[0].title).toBe("상태 모음");
-  const States = ratingEntry.examples[0].Demo;
+  const [gallery] = ratingEntry.examples;
+  if (!gallery) throw new Error("no examples");
+  expect(gallery.title).toBe("상태 모음");
+  const States = gallery.Demo;
   render(<States />);
   const cells = [
     ...screen
@@ -61,8 +63,10 @@ it("opens with a labelled state gallery", () => {
       .getByRole("radio", { name: "3점" })
       .closest("label"),
   ).toHaveAttribute("data-demo-state", "focus");
+  const readOnly = cells[5];
+  if (!readOnly) throw new Error("no read-only gallery cell");
   expect(
-    within(cells[5]).getByRole("img", { name: "5점 만점에 4.5점" }),
+    within(readOnly).getByRole("img", { name: "5점 만점에 4.5점" }),
   ).toHaveAttribute("data-value", "4.5");
   for (const radio of within(group("비활성")).getAllByRole("radio"))
     expect(radio).toBeDisabled();

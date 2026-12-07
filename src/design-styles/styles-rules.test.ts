@@ -5,7 +5,11 @@ const files = import.meta.glob("./styles/*.css", {
 }) as Record<string, string>;
 
 /** Declarations of the rule whose selector list is exactly `selector`. */
-function declarations(css: string, selector: string): Record<string, string> {
+function declarations(
+  css: string | undefined,
+  selector: string,
+): Record<string, string> {
+  if (css === undefined) throw new Error(`no stylesheet for ${selector}`);
   const source = css.replace(/\/\*[\s\S]*?\*\//g, "");
   const at = source.indexOf(`${selector} {`);
   if (at < 0) throw new Error(`no rule for ${selector}`);

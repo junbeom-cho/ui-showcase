@@ -164,7 +164,7 @@ export function StairsFormat() {
   return (
     <IconDemo
       id="stairs"
-      status={`정렬: ${sort.label} · 맨 위 ${sorted[0].name}`}
+      status={`정렬: ${sort.label} · 맨 위 ${sorted[0]?.name}`}
     >
       <BrowserFrame url="shop.example/clothes" className="h-72">
         <header className="flex h-12 shrink-0 items-center justify-between border-b px-3">
@@ -234,7 +234,7 @@ export function SlidersFormat() {
                   min={12}
                   max={22}
                   value={[size]}
-                  onValueChange={([v]) => setSize(v)}
+                  onValueChange={([v = size]) => setSize(v)}
                   thumbLabel="글자 크기"
                 />
               </div>
@@ -250,7 +250,9 @@ export function SlidersFormat() {
                   max={2}
                   step={0.1}
                   value={[leading]}
-                  onValueChange={([v]) => setLeading(Math.round(v * 10) / 10)}
+                  onValueChange={([v = leading]) =>
+                    setLeading(Math.round(v * 10) / 10)
+                  }
                   thumbLabel="줄 간격"
                 />
               </div>

@@ -82,7 +82,9 @@ describe("entry", () => {
   });
 
   it("opens with the hamburger button in each state, pinning pointer and keyboard ones", () => {
-    const States = menuIconsEntry.examples[0].Demo;
+    const [gallery] = menuIconsEntry.examples;
+    if (!gallery) throw new Error("no examples");
+    const States = gallery.Demo;
     render(<States />);
     const items = within(
       screen.getByRole("list", { name: "상태 모음" }),
@@ -95,7 +97,11 @@ describe("entry", () => {
       "열림",
       "알림 점",
     ]);
-    const button = (i: number) => within(items[i]).getByRole("button");
+    const button = (i: number) => {
+      const item = items[i];
+      if (!item) throw new Error(`no gallery item ${i}`);
+      return within(item).getByRole("button");
+    };
     expect(button(0)).toHaveAccessibleName("메뉴 열기");
     expect(button(1)).toHaveAttribute("data-demo-state", "hover");
     expect(button(2)).toHaveAttribute("data-demo-state", "hover active");
@@ -137,8 +143,10 @@ describe("entry", () => {
       screen.getByRole("list", { name: "메뉴 아이콘 9가지" }),
     ).getAllByRole("button");
     expect(cards).toHaveLength(9);
-    await u.click(cards[4]);
-    expect(cards[4]).toHaveAttribute("aria-pressed", "true");
+    const bento = cards[4];
+    if (!bento) throw new Error("no fifth card");
+    await u.click(bento);
+    expect(bento).toHaveAttribute("aria-pressed", "true");
     expect(status()).toHaveTextContent("05 벤토(Bento)");
     expect(status()).toHaveTextContent("“전체 카테고리”");
   });

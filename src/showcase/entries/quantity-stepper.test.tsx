@@ -31,9 +31,9 @@ it("is an input findable by every name, apart from the step indicator", () => {
   ]) {
     expect(filterEntries([quantityStepperEntry], query), query).toHaveLength(1);
   }
-  expect(quantityStepperEntry.examples[0].description).toContain(
-    "Stepper(단계 표시)",
-  );
+  const [gallery] = quantityStepperEntry.examples;
+  if (!gallery) throw new Error("no examples");
+  expect(gallery.description).toContain("Stepper(단계 표시)");
 });
 
 it("lists its examples after the state gallery", () => {
@@ -49,7 +49,9 @@ it("lists its examples after the state gallery", () => {
 });
 
 it("opens with a labelled state gallery, pinning hover and focus", () => {
-  const States = quantityStepperEntry.examples[0].Demo;
+  const [gallery] = quantityStepperEntry.examples;
+  if (!gallery) throw new Error("no examples");
+  const States = gallery.Demo;
   render(<States />);
   const cells = within(
     screen.getByRole("list", { name: "상태 모음" }),

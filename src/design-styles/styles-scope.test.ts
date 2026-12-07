@@ -15,7 +15,7 @@ function ruleSelectors(css: string): string[] {
   let depth = 0;
   const pattern = /([^{}]*)([{}])/g;
   for (let m = pattern.exec(source); m; m = pattern.exec(source)) {
-    const head = m[1].trim();
+    const head = (m[1] ?? "").trim();
     if (m[2] === "}") {
       depth--;
       if (inKeyframes && depth < inKeyframes) inKeyframes = 0;

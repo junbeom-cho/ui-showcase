@@ -224,6 +224,7 @@ export function EditPromptFormat() {
   // branch i is questions[i] answered by replies[i]
   const [questions, setQuestions] = useState([TRIP_QUESTION]);
   const [index, setIndex] = useState(0);
+  const reply = replies[index];
   const [draft, setDraft] = useState<string | null>(null);
   const editButton = useRef<HTMLButtonElement>(null);
 
@@ -283,7 +284,7 @@ export function EditPromptFormat() {
                   size="icon-xs"
                   aria-label="질문 고치기"
                   disabled={busy}
-                  onClick={() => setDraft(questions[index])}
+                  onClick={() => setDraft(questions[index] ?? "")}
                 >
                   <PencilIcon />
                 </Button>
@@ -326,9 +327,11 @@ export function EditPromptFormat() {
             </div>
           </form>
         )}
-        <AssistantMessage busy={isBusy(replies[index])}>
-          <ReplyText reply={replies[index]} />
-        </AssistantMessage>
+        {reply && (
+          <AssistantMessage busy={isBusy(reply)}>
+            <ReplyText reply={reply} />
+          </AssistantMessage>
+        )}
       </ChatPanel>
       <div className="flex items-center justify-between gap-3">
         <DemoStatus>
@@ -384,15 +387,12 @@ const FILE_ICONS: Record<string, typeof FileIcon> = {
   csv: FileSpreadsheetIcon,
 };
 
-function fileAnswer(files: Attachment[]) {
-  const [first] = files;
+function fileAnswer(first: Attachment, count: number) {
   const known = FILE_ANSWERS[extension(first.name)];
   const text =
     known ??
     `‘${first.name}’(${formatSize(first.size)})을 받았어요. 이 예시는 파일 내용을 읽지 않지만, 실제 서비스라면 내용을 읽고 답해요.`;
-  return files.length > 1
-    ? `${text} 함께 보낸 파일 ${files.length - 1}개도 받았어요.`
-    : text;
+  return count > 1 ? `${text} 함께 보낸 파일 ${count - 1}개도 받았어요.` : text;
 }
 
 function FileChip({
@@ -457,7 +457,8 @@ export function AttachmentFormat() {
   const send = () => {
     const question = input.trim() || "이 파일 봐줘";
     setSent((prev) => [...prev, { question, files }]);
-    add(files.length ? fileAnswer(files) : answerFor(question).text);
+    const [first] = files;
+    add(first ? fileAnswer(first, files.length) : answerFor(question).text);
     setFiles([]);
     setInput("");
     setError("");
@@ -541,29 +542,34 @@ export function AttachmentFormat() {
               파일을 이 창에 끌어다 놓거나 클립 버튼으로 붙인 뒤 물어보세요.
             </p>
           )}
-          {sent.map((turn, i) => (
-            <div key={i} className="flex flex-col gap-4">
-              <UserMessage
-                footer={
-                  turn.files.length > 0 && (
-                    <ul
-                      aria-label="보낸 파일"
-                      className="flex flex-wrap justify-end gap-1.5"
-                    >
-                      {turn.files.map((f) => (
-                        <FileChip key={f.id} file={f} />
-                      ))}
-                    </ul>
-                  )
-                }
-              >
-                {turn.question}
-              </UserMessage>
-              <AssistantMessage busy={isBusy(replies[i])}>
-                <ReplyText reply={replies[i]} />
-              </AssistantMessage>
-            </div>
-          ))}
+          {sent.map((turn, i) => {
+            const reply = replies[i];
+            return (
+              <div key={i} className="flex flex-col gap-4">
+                <UserMessage
+                  footer={
+                    turn.files.length > 0 && (
+                      <ul
+                        aria-label="보낸 파일"
+                        className="flex flex-wrap justify-end gap-1.5"
+                      >
+                        {turn.files.map((f) => (
+                          <FileChip key={f.id} file={f} />
+                        ))}
+                      </ul>
+                    )
+                  }
+                >
+                  {turn.question}
+                </UserMessage>
+                {reply && (
+                  <AssistantMessage busy={isBusy(reply)}>
+                    <ReplyText reply={reply} />
+                  </AssistantMessage>
+                )}
+              </div>
+            );
+          })}
         </ChatPanel>
         {dragging && (
           <div className="pointer-events-none absolute inset-0 grid place-items-center rounded-xl border-2 border-dashed border-primary bg-background/85 text-sm font-medium">
@@ -793,7 +799,7 @@ export function AgentStepsFormat() {
         {question === null
           ? "보내기를 누르면 도우미가 네 단계를 차례로 실행해요."
           : running
-            ? `단계 ${progress}/${STEPS.length} 완료 · 지금: ${STEPS[progress].running}`
+            ? `단계 ${progress}/${STEPS.length} 완료 · 지금: ${STEPS[progress]?.running}`
             : `모든 단계 완료 · ${STEPS.length}/${STEPS.length}`}
       </DemoStatus>
     </div>

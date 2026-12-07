@@ -45,8 +45,10 @@ it("is an overlay findable by other names, with a Korean sentence", () => {
 });
 
 it("opens with a labelled state gallery, pinning focus", () => {
-  expect(contextMenuEntry.examples[0].title).toBe("상태 모음");
-  const States = contextMenuEntry.examples[0].Demo;
+  const [gallery] = contextMenuEntry.examples;
+  if (!gallery) throw new Error("no examples");
+  expect(gallery.title).toBe("상태 모음");
+  const States = gallery.Demo;
   render(<States />);
   const items = within(
     screen.getByRole("list", { name: "상태 모음" }),
@@ -116,7 +118,9 @@ it("renders the preview, specimen and every example, twice on one page without c
 
 it("the gallery area opens a real menu on a right mouse button press", async () => {
   const u = user();
-  const States = contextMenuEntry.examples[0].Demo;
+  const [gallery] = contextMenuEntry.examples;
+  if (!gallery) throw new Error("no examples");
+  const States = gallery.Demo;
   render(<States />);
   const [area] = screen.getAllByText("여기를 우클릭");
   await u.pointer({ keys: "[MouseRight]", target: area });

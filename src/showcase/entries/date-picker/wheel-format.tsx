@@ -72,7 +72,7 @@ function Wheel({
             Math.max(0, Math.round(el.scrollTop / ITEM)),
           )
         ];
-      if (next !== value) onChange(next);
+      if (next !== undefined && next !== value) onChange(next);
     }, 90);
   };
 

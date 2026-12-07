@@ -49,8 +49,10 @@ it("is an input findable as a dropzone or file input", () => {
 });
 
 it("opens with a labelled state gallery of the zone and of one file", () => {
-  expect(fileUploadEntry.examples[0].title).toBe("상태 모음");
-  const States = fileUploadEntry.examples[0].Demo;
+  const [gallery] = fileUploadEntry.examples;
+  if (!gallery) throw new Error("no examples");
+  expect(gallery.title).toBe("상태 모음");
+  const States = gallery.Demo;
   render(<States />);
   const cells = [
     ...screen
@@ -66,25 +68,30 @@ it("opens with a labelled state gallery of the zone and of one file", () => {
     "완료",
     "오류",
   ]);
+  const cell = (i: number) => {
+    const li = cells[i];
+    if (!li) throw new Error(`no gallery cell ${i}`);
+    return li;
+  };
   const zone = (i: number) =>
-    cells[i].querySelector('[data-slot="file-upload-dropzone"]')!;
+    cell(i).querySelector('[data-slot="file-upload-dropzone"]');
   expect(zone(0)).not.toHaveAttribute("data-dragging");
   expect(zone(1)).toHaveAttribute("data-dragging");
   expect(zone(1)).toHaveTextContent("여기에 놓으세요");
   expect(zone(2)).toHaveAttribute("data-demo-state", "focus");
-  expect(cells[3].querySelector('input[type="file"]')).toBeDisabled();
-  expect(within(cells[4]).getByRole("progressbar")).toHaveAttribute(
+  expect(cell(3).querySelector('input[type="file"]')).toBeDisabled();
+  expect(within(cell(4)).getByRole("progressbar")).toHaveAttribute(
     "aria-valuenow",
     "45",
   );
   expect(
-    within(cells[4]).getByRole("button", { name: "여행 사진.zip 올리기 취소" }),
+    within(cell(4)).getByRole("button", { name: "여행 사진.zip 올리기 취소" }),
   ).toBeInTheDocument();
-  expect(cells[5]).toHaveTextContent("올림");
+  expect(cell(5)).toHaveTextContent("올림");
   expect(
-    cells[6].querySelector('[data-slot="file-upload-item"]'),
+    cell(6).querySelector('[data-slot="file-upload-item"]'),
   ).toHaveAttribute("data-status", "error");
-  expect(cells[6]).toHaveTextContent("2MB를 넘습니다");
+  expect(cell(6)).toHaveTextContent("2MB를 넘습니다");
 });
 
 it("has at least three more examples with distinct titles and descriptions", () => {

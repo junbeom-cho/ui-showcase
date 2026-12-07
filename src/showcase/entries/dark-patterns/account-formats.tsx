@@ -218,7 +218,7 @@ function PreChecked({ honest }: Version) {
       <BrowserFrame url="trip.example/signup" className="min-h-[22rem]">
         <form onSubmit={submit} className="flex flex-col gap-4 p-5">
           <p className="text-lg font-semibold">가입하고 제주 특가 받기</p>
-          {row(CONSENTS[0])}
+          {CONSENTS.filter((c) => c.required).map(row)}
           {honest ? (
             <Flag
               honest

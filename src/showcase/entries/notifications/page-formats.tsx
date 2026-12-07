@@ -181,7 +181,8 @@ export function InlineMessageFormat() {
         tone: "error",
         text: `고칠 곳이 ${wrong.length}개 있습니다. 빨간 글씨를 확인하세요.`,
       });
-      inputs.current[wrong[0]]?.focus();
+      const [firstWrong] = wrong;
+      if (firstWrong) inputs.current[firstWrong]?.focus();
     } else {
       setSection({
         tone: "success",

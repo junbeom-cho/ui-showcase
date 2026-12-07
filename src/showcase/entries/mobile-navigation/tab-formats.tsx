@@ -362,9 +362,10 @@ export function TopTabsFormat() {
       );
       return;
     }
-    if (next === index) return;
+    const target = tabs[next];
+    if (target === undefined || next === index) return;
     setDirection(next > index ? 1 : -1);
-    setTab(tabs[next].id);
+    setTab(target.id);
     setHow(way);
   };
 
@@ -494,7 +495,7 @@ export function TopTabsFormat() {
         </TabsPrimitive.Root>
       </PhoneFrame>
       <p role="status" className="self-start text-sm text-muted-foreground">
-        현재 탭: {tabs[index].label} ({shown.length}건){how && ` · ${how}`}
+        현재 탭: {tabs[index]?.label} ({shown.length}건){how && ` · ${how}`}
       </p>
     </div>
   );

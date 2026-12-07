@@ -401,7 +401,8 @@ function BottomSheet() {
   );
 }
 
-const SNAP_POINTS = [0.4, 1];
+const HALF = 0.4;
+const SNAP_POINTS = [HALF, 1];
 
 const cafes = [
   { name: "연무장 로스터리", meta: "120m · ★ 4.7" },
@@ -415,14 +416,14 @@ const cafes = [
 function SnapPoints() {
   const [open, setOpen] = useState(false);
   const [opened, setOpened] = useState(false);
-  const [snap, setSnap] = useState<number | string | null>(SNAP_POINTS[0]);
+  const [snap, setSnap] = useState<number | string | null>(HALF);
   const full = snap === 1;
 
   const change = (next: boolean) => {
     setOpen(next);
     if (next) {
       setOpened(true);
-      setSnap(SNAP_POINTS[0]);
+      setSnap(HALF);
     }
   };
 
@@ -466,7 +467,7 @@ function SnapPoints() {
                 <Button
                   size="sm"
                   variant="outline"
-                  onClick={() => setSnap(full ? SNAP_POINTS[0] : 1)}
+                  onClick={() => setSnap(full ? HALF : 1)}
                 >
                   {full ? "반으로 줄이기" : "전체로 펼치기"}
                 </Button>

@@ -193,6 +193,7 @@ export function AutocompleteFormat() {
         ).slice(0, 6)
       : [];
   const expanded = open && suggestions.length > 0;
+  const activeItem = suggestions[active];
 
   const pick = (name: string) => {
     setValue(name);
@@ -217,7 +218,7 @@ export function AutocompleteFormat() {
       );
     } else if (event.key === "Enter") {
       event.preventDefault();
-      if (expanded && active >= 0) pick(suggestions[active].name);
+      if (expanded && activeItem) pick(activeItem.name);
       else if (value.trim()) pick(value.trim());
     } else if (event.key === "Escape") {
       event.preventDefault();
@@ -234,7 +235,7 @@ export function AutocompleteFormat() {
   let message = "‘무선’이나 ‘거치대’를 입력해 보세요.";
   if (chosen) message = `고른 검색어: ${chosen}`;
   else if (expanded)
-    message = `제안 ${suggestions.length}개${active >= 0 ? ` · 가리킴: ${suggestions[active].name}` : " · ↑↓로 고르고 Enter"}`;
+    message = `제안 ${suggestions.length}개${activeItem ? ` · 가리킴: ${activeItem.name}` : " · ↑↓로 고르고 Enter"}`;
   else if (value.trim())
     message = "맞는 제안이 없습니다. Enter로 그대로 검색할 수 있어요.";
 

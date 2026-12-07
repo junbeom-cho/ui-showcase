@@ -70,7 +70,9 @@ describe("entry", () => {
   });
 
   it("opens with the search field in each state", () => {
-    const States = searchPatternsEntry.examples[0].Demo;
+    const [gallery] = searchPatternsEntry.examples;
+    if (!gallery) throw new Error("no examples");
+    const States = gallery.Demo;
     render(<States />);
     const items = within(
       screen.getByRole("list", { name: "상태 모음" }),
@@ -84,10 +86,12 @@ describe("entry", () => {
       "오류",
     ]);
     expect(screen.getByRole("textbox", { name: "비어 있음" })).toHaveValue("");
+    const [, typing, searching] = items;
+    if (!typing || !searching) throw new Error("missing gallery items");
     expect(
-      within(items[1]).getByRole("button", { name: "검색어 지우기" }),
+      within(typing).getByRole("button", { name: "검색어 지우기" }),
     ).toBeInTheDocument();
-    expect(within(items[2]).getByLabelText("찾는 중")).toBeInTheDocument();
+    expect(within(searching).getByLabelText("찾는 중")).toBeInTheDocument();
     expect(items[3]).toHaveTextContent("3개");
     expect(items[4]).toHaveTextContent("0개");
     expect(screen.getByRole("textbox", { name: "오류" })).toHaveAttribute(
@@ -207,19 +211,21 @@ it("autocomplete: suggests while typing, bolds the typed part, and picks with �
     "무선 마우스입력 장치",
     "무선 충전 패드충전",
   ]);
-  expect(options[0].querySelector("strong")).toHaveTextContent("무선");
+  const [earphones, mouse, pad] = options;
+  if (!earphones || !mouse || !pad) throw new Error("missing options");
+  expect(earphones.querySelector("strong")).toHaveTextContent("무선");
   expect(field).toHaveAttribute("aria-expanded", "true");
   expect(field).not.toHaveAttribute("aria-activedescendant");
   expect(status()).toHaveTextContent("제안 3개");
 
   await u.keyboard("{ArrowDown}{ArrowDown}");
-  expect(field).toHaveAttribute("aria-activedescendant", options[1].id);
+  expect(field).toHaveAttribute("aria-activedescendant", mouse.id);
   expect(options[1]).toHaveAttribute("aria-selected", "true");
   expect(status()).toHaveTextContent("가리킴: 무선 마우스");
   await u.keyboard("{ArrowDown}{ArrowDown}");
-  expect(field).toHaveAttribute("aria-activedescendant", options[0].id);
+  expect(field).toHaveAttribute("aria-activedescendant", earphones.id);
   await u.keyboard("{ArrowUp}");
-  expect(field).toHaveAttribute("aria-activedescendant", options[2].id);
+  expect(field).toHaveAttribute("aria-activedescendant", pad.id);
 
   await u.keyboard("{Enter}");
   expect(field).toHaveValue("무선 충전 패드");

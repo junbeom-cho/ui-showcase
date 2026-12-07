@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/table";
 import { Toggle } from "@/components/ui/toggle";
 import { cn } from "@/lib/utils";
-import { fmt, linePath } from "./data";
+import { fmt, lastOf, linePath } from "./data";
 
 /*
  * Chart colours as CSS variables, set on each chart's root. The categorical
@@ -157,7 +157,7 @@ export function DataTable({
                   key={c}
                   className={cn(
                     "py-1.5 text-xs",
-                    columns[c].numeric && "text-right tabular-nums",
+                    columns[c]?.numeric && "text-right tabular-nums",
                   )}
                 >
                   {cell}
@@ -176,7 +176,7 @@ export function ValueAxis({
   ticks,
   ...props
 }: { ticks: number[] } & ComponentProps<"div">) {
-  const max = ticks[ticks.length - 1];
+  const max = lastOf(ticks);
   return (
     <div
       aria-hidden
@@ -199,7 +199,7 @@ export function ValueAxis({
 
 /** Hairline gridlines at every tick above zero. */
 export function Gridlines({ ticks }: { ticks: number[] }) {
-  const max = ticks[ticks.length - 1];
+  const max = lastOf(ticks);
   return (
     <g aria-hidden>
       {ticks
@@ -516,7 +516,7 @@ export function Sparkline({
       </svg>
       <circle
         cx="100%"
-        cy={last[1]}
+        cy={last?.[1]}
         r={3}
         strokeWidth={1.5}
         style={{ fill: dot, stroke: "var(--background)" }}

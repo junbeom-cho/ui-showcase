@@ -45,8 +45,10 @@ it("is an overlay findable by other names, with a Korean sentence", () => {
 });
 
 it("opens with a labelled state gallery, pinning hover and focus", () => {
-  expect(hoverCardEntry.examples[0].title).toBe("상태 모음");
-  const States = hoverCardEntry.examples[0].Demo;
+  const [gallery] = hoverCardEntry.examples;
+  if (!gallery) throw new Error("no examples");
+  expect(gallery.title).toBe("상태 모음");
+  const States = gallery.Demo;
   render(<States />);
   const items = within(
     screen.getByRole("list", { name: "상태 모음" }),

@@ -45,10 +45,12 @@ it("card: each card has its own actions", async () => {
   render(<CardView />);
   expect(status()).toHaveTextContent("저장한 장소 0곳");
   const save = screen.getAllByRole("button", { name: "저장" });
-  await u.click(save[0]);
-  await u.click(save[2]);
+  const [first, , third] = save;
+  if (!first || !third) throw new Error("missing save buttons");
+  await u.click(first);
+  await u.click(third);
   expect(status()).toHaveTextContent("저장한 장소 2곳");
-  expect(save[0]).toHaveAttribute("aria-pressed", "true");
+  expect(first).toHaveAttribute("aria-pressed", "true");
 });
 
 it("carousel: one slide at a time with arrows and dots", async () => {
@@ -71,7 +73,11 @@ it("table: sortable columns and row selection", async () => {
   const rating = screen.getByRole("columnheader", { name: /평점/ });
   await u.click(within(rating).getByRole("button"));
   expect(rating).toHaveAttribute("aria-sort", "descending");
-  const firstRow = () => screen.getAllByRole("row")[1];
+  const firstRow = () => {
+    const row = screen.getAllByRole("row")[1];
+    if (!row) throw new Error("no data row");
+    return row;
+  };
   expect(firstRow()).toHaveTextContent("책방 오후");
   await u.click(within(rating).getByRole("button"));
   expect(rating).toHaveAttribute("aria-sort", "ascending");

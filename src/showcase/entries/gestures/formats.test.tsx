@@ -101,7 +101,9 @@ describe("entry", () => {
   });
 
   it("opens with a touch target in each state, pinning pressed and focus", () => {
-    const States = gesturesEntry.examples[0].Demo;
+    const [gallery] = gesturesEntry.examples;
+    if (!gallery) throw new Error("no examples");
+    const States = gallery.Demo;
     render(<States />);
     const items = within(
       screen.getByRole("list", { name: "상태 모음" }),
@@ -116,7 +118,11 @@ describe("entry", () => {
       "비활성",
       "키보드 포커스",
     ]);
-    const button = (i: number) => within(items[i]).getByRole("button");
+    const button = (i: number) => {
+      const item = items[i];
+      if (!item) throw new Error(`no gallery item ${i}`);
+      return within(item).getByRole("button");
+    };
     expect(button(1)).toHaveAttribute("data-demo-state", "active");
     expect(button(6)).toBeDisabled();
     expect(button(7)).toHaveAttribute("data-demo-state", "focus");

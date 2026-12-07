@@ -176,7 +176,7 @@ const TITLES: Record<ScreenId, string> = {
   reviews: "리뷰",
 };
 
-const PRODUCTS = ["드립 포트", "핸드밀", "머그컵"];
+const PRODUCTS: [string, ...string[]] = ["드립 포트", "핸드밀", "머그컵"];
 
 function StackScreen({
   id,
@@ -262,8 +262,9 @@ export function BackNavigationFormat() {
   const [product, setProduct] = useState(PRODUCTS[0]);
   const [pushed, setPushed] = useState(true);
   const [note, setNote] = useState("");
-  const top = stack[stack.length - 1];
-  const previous = stack.length > 1 ? TITLES[stack[stack.length - 2]] : null;
+  const top = stack.at(-1) ?? "list";
+  const previousId = stack.at(-2);
+  const previous = previousId ? TITLES[previousId] : null;
 
   const open = (id: ScreenId, p?: string) => {
     if (p) setProduct(p);

@@ -318,10 +318,13 @@ export function VeggieBurgerFormat() {
         : event.key === "ArrowDown"
           ? index + 1
           : -1;
-    if (to < 0 || to >= items.length) return;
+    const from = items[index];
+    const target = items[to];
+    if (from === undefined || target === undefined) return;
     event.preventDefault();
     const next = [...items];
-    [next[index], next[to]] = [next[to], next[index]];
+    next[index] = target;
+    next[to] = from;
     setItems(next);
     setNote(`‘${items[index]}’을 ${to + 1}번째로 옮겼습니다`);
   };

@@ -86,7 +86,9 @@ describe("entry", () => {
   });
 
   it("opens with every state of an assistant turn, none of it focusable", () => {
-    const States = aiPatternsEntry.examples[0].Demo;
+    const [gallery] = aiPatternsEntry.examples;
+    if (!gallery) throw new Error("no examples");
+    const States = gallery.Demo;
     render(<States />);
     const items = within(
       screen.getByRole("list", { name: "상태 모음" }),

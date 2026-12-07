@@ -10,6 +10,8 @@ import {
   niceTicks,
   ORDERS,
   percentChange,
+  valueAt,
+  lastOf,
   VISITS,
   type MonthValue,
 } from "./data";
@@ -61,13 +63,14 @@ function VisitBars({ data }: { data: MonthValue[] }) {
   } | null>(null);
   const n = data.length;
   const ticks = niceTicks(Math.max(...data.map((d) => d.value)));
-  const max = ticks[ticks.length - 1];
+  const max = lastOf(ticks);
   const band = 100 / n;
   const barWidth = band * (n > 8 ? 0.56 : 0.4);
   const peak = data.reduce((a, b) => (b.value > a.value ? b : a));
   const low = data.reduce((a, b) => (b.value < a.value ? b : a));
   const first = data[0];
-  const last = data[n - 1];
+  const last = data.at(-1);
+  if (!first || !last) return null;
   const shown = active ? data[active.index] : null;
   const before = shown && previousOf(shown);
 
@@ -228,7 +231,7 @@ export function LineChartFormat() {
   const visible = ORDERS.filter((s) => !hidden.includes(s.name));
   // One scale for both years, so hiding a line never stretches the other.
   const ticks = niceTicks(Math.max(...ORDERS.flatMap((s) => s.values)));
-  const max = ticks[ticks.length - 1];
+  const max = lastOf(ticks);
   const xs = MONTHS.map((_, i) => bandCenter(i, n));
   const [thisYear, lastYear] = ORDERS;
   const toggle = (name: string) =>
@@ -239,13 +242,13 @@ export function LineChartFormat() {
   const valueText =
     index === null
       ? "마우스를 올리거나 방향키로 달을 고르세요"
-      : `${MONTHS[index]}: ${visible.map((s) => `${s.name} ${fmt(s.values[index])}건`).join(", ") || "보이는 선 없음"}`;
+      : `${MONTHS[index]}: ${visible.map((s) => `${s.name} ${fmt(valueAt(s.values, index))}건`).join(", ") || "보이는 선 없음"}`;
 
   const status =
     visible.length === 2
       ? `올해 ${fmt(sum(thisYear.values))}건 · 작년 ${fmt(sum(lastYear.values))}건 · 작년보다 ${signed(percentChange(sum(lastYear.values), sum(thisYear.values)), "%")}`
       : visible.length === 1
-        ? `${visible[0].name}만 보는 중 · 합계 ${fmt(sum(visible[0].values))}건`
+        ? `${visible[0]?.name}만 보는 중 · 합계 ${fmt(sum(visible[0]?.values ?? []))}건`
         : "보이는 선이 없습니다. 범례를 눌러 다시 켜세요.";
 
   return (
@@ -253,7 +256,7 @@ export function LineChartFormat() {
       <ChartFrame
         title="월별 주문 수"
         subtitle="올해와 작년 · 단위: 건"
-        summary={`1월부터 12월까지 올해와 작년의 월별 주문 수를 잇는 선 두 개. 두 해 모두 늘어나는 흐름이고, 올해가 모든 달에서 작년보다 많습니다. 올해 12월은 ${fmt(thisYear.values[11])}건입니다.`}
+        summary={`1월부터 12월까지 올해와 작년의 월별 주문 수를 잇는 선 두 개. 두 해 모두 늘어나는 흐름이고, 올해가 모든 달에서 작년보다 많습니다. 올해 12월은 ${fmt(valueAt(thisYear.values, 11))}건입니다.`}
         legend={
           <div
             role="group"
@@ -281,7 +284,7 @@ export function LineChartFormat() {
             ]}
             rows={MONTHS.map((m, i) => [
               m,
-              ...ORDERS.map((s) => fmt(s.values[i])),
+              ...ORDERS.map((s) => fmt(valueAt(s.values, i))),
             ])}
           />
         }
@@ -318,7 +321,9 @@ export function LineChartFormat() {
                   <path
                     key={s.name}
                     data-series={s.name}
-                    d={linePath(s.values.map((v, i) => [xs[i], yOf(v, max)]))}
+                    d={linePath(
+                      s.values.map((v, i) => [valueAt(xs, i), yOf(v, max)]),
+                    )}
                     fill="none"
                     strokeWidth={2}
                     strokeLinejoin="round"
@@ -336,7 +341,7 @@ export function LineChartFormat() {
                   {s.values.map((v, i) => (
                     <circle
                       key={i}
-                      cx={`${xs[i]}%`}
+                      cx={`${valueAt(xs, i)}%`}
                       cy={yOf(v, max)}
                       r={index === i ? 5 : 3}
                       strokeWidth={index === i ? 2 : 1.5}
@@ -348,9 +353,9 @@ export function LineChartFormat() {
               {visible.map((s) => (
                 <text
                   key={s.name}
-                  x={`${xs[n - 1]}%`}
+                  x={`${lastOf(xs)}%`}
                   dx={9}
-                  y={yOf(s.values[n - 1], max)}
+                  y={yOf(lastOf(s.values), max)}
                   dominantBaseline="middle"
                   className="fill-foreground text-[11px]"
                 >
@@ -377,18 +382,23 @@ export function LineChartFormat() {
             {index !== null && visible.length > 0 && (
               <ChartTooltip
                 id={`${id}-tip`}
-                x={xs[index]}
-                y={Math.min(...visible.map((s) => yOf(s.values[index], max)))}
+                x={valueAt(xs, index)}
+                y={Math.min(
+                  ...visible.map((s) => yOf(valueAt(s.values, index), max)),
+                )}
               >
                 <span className="text-muted-foreground">{MONTHS[index]}</span>
                 {[...visible]
-                  .sort((a, b) => b.values[index] - a.values[index])
+                  .sort(
+                    (a, b) =>
+                      valueAt(b.values, index) - valueAt(a.values, index),
+                  )
                   .map((s) => (
                     <TooltipRow
                       key={s.name}
                       color={s.color}
                       label={s.name}
-                      value={`${fmt(s.values[index])}건`}
+                      value={`${fmt(valueAt(s.values, index))}건`}
                     />
                   ))}
                 {visible.length === 2 && (
@@ -396,8 +406,8 @@ export function LineChartFormat() {
                     작년보다{" "}
                     {signed(
                       percentChange(
-                        lastYear.values[index],
-                        thisYear.values[index],
+                        valueAt(lastYear.values, index),
+                        valueAt(thisYear.values, index),
                       ),
                       "%",
                     )}
@@ -423,36 +433,43 @@ export function AreaChartFormat() {
   const n = MONTHS.length;
   const { index, handlers } = useCrosshair(n);
   const xs = MONTHS.map((_, i) => bandCenter(i, n));
-  const totals = MONTHS.map((_, i) => sum(CHANNELS.map((s) => s.values[i])));
+  const totals = MONTHS.map((_, i) =>
+    sum(CHANNELS.map((s) => valueAt(s.values, i))),
+  );
   const stacked = mode === "stacked";
   const ticks = niceTicks(
     stacked
       ? Math.max(...totals)
       : Math.max(...CHANNELS.flatMap((s) => s.values)),
   );
-  const max = ticks[ticks.length - 1];
+  const max = lastOf(ticks);
 
   // Stacked: each band starts where the ones below it end. Overlap: every band starts at 0.
   const layers = CHANNELS.map((s, k) => {
     const lower = s.values.map((_, i) =>
-      stacked ? sum(CHANNELS.slice(0, k).map((c) => c.values[i])) : 0,
+      stacked ? sum(CHANNELS.slice(0, k).map((c) => valueAt(c.values, i))) : 0,
     );
-    return { ...s, k, lower, upper: s.values.map((v, i) => lower[i] + v) };
+    return {
+      ...s,
+      k,
+      lower,
+      upper: s.values.map((v, i) => valueAt(lower, i) + v),
+    };
   });
   // Overlapping areas: the biggest goes at the back so the smaller ones stay visible.
   const drawOrder = stacked
     ? layers
     : [...layers].sort((a, b) => Math.max(...b.values) - Math.max(...a.values));
   const point = (values: number[]) =>
-    values.map((v, i) => [xs[i], yOf(v, max)] as [number, number]);
+    values.map((v, i): [number, number] => [valueAt(xs, i), yOf(v, max)]);
   const biggest = CHANNELS.reduce((a, b) =>
-    b.values[n - 1] > a.values[n - 1] ? b : a,
+    lastOf(b.values) > lastOf(a.values) ? b : a,
   );
 
   const valueText =
     index === null
       ? "마우스를 올리거나 방향키로 달을 고르세요"
-      : `${MONTHS[index]}: ${CHANNELS.map((s) => `${s.name} ${fmt(s.values[index])}명`).join(", ")}, 합계 ${fmt(totals[index])}명`;
+      : `${MONTHS[index]}: ${CHANNELS.map((s) => `${s.name} ${fmt(valueAt(s.values, index))}명`).join(", ")}, 합계 ${fmt(valueAt(totals, index))}명`;
 
   return (
     <div className="flex w-full max-w-xl flex-col gap-3">
@@ -475,7 +492,7 @@ export function AreaChartFormat() {
         data-mode={mode}
         title="경로별 방문자"
         subtitle={`1월~12월 · ${stacked ? "쌓아 올림" : "겹쳐 그림"} · 단위: 명`}
-        summary={`검색, SNS, 직접 방문 세 경로의 월별 방문자 영역 차트. 세 경로 모두 늘었고 SNS가 가장 빠르게 늘었습니다. 12월 합계는 ${fmt(totals[n - 1])}명입니다.`}
+        summary={`검색, SNS, 직접 방문 세 경로의 월별 방문자 영역 차트. 세 경로 모두 늘었고 SNS가 가장 빠르게 늘었습니다. 12월 합계는 ${fmt(lastOf(totals))}명입니다.`}
         legend={
           <div className="flex flex-wrap gap-3">
             {CHANNELS.map((s) => (
@@ -501,8 +518,8 @@ export function AreaChartFormat() {
             ]}
             rows={MONTHS.map((m, i) => [
               m,
-              ...CHANNELS.map((s) => fmt(s.values[i])),
-              fmt(totals[i]),
+              ...CHANNELS.map((s) => fmt(valueAt(s.values, i))),
+              fmt(valueAt(totals, i)),
             ])}
           />
         }
@@ -582,8 +599,8 @@ export function AreaChartFormat() {
                   {layers.map((s) => (
                     <circle
                       key={s.name}
-                      cx={`${xs[index]}%`}
-                      cy={yOf(s.upper[index], max)}
+                      cx={`${valueAt(xs, index)}%`}
+                      cy={yOf(valueAt(s.upper, index), max)}
                       r={4.5}
                       strokeWidth={2}
                       style={{ fill: s.color, stroke: "var(--background)" }}
@@ -604,8 +621,10 @@ export function AreaChartFormat() {
             {index !== null && (
               <ChartTooltip
                 id={`${id}-tip`}
-                x={xs[index]}
-                y={Math.min(...layers.map((s) => yOf(s.upper[index], max)))}
+                x={valueAt(xs, index)}
+                y={Math.min(
+                  ...layers.map((s) => yOf(valueAt(s.upper, index), max)),
+                )}
               >
                 <span className="text-muted-foreground">{MONTHS[index]}</span>
                 {[...CHANNELS].reverse().map((s) => (
@@ -614,10 +633,13 @@ export function AreaChartFormat() {
                     color={s.color}
                     mark="rect"
                     label={s.name}
-                    value={`${fmt(s.values[index])}명`}
+                    value={`${fmt(valueAt(s.values, index))}명`}
                   />
                 ))}
-                <TooltipRow label="합계" value={`${fmt(totals[index])}명`} />
+                <TooltipRow
+                  label="합계"
+                  value={`${fmt(valueAt(totals, index))}명`}
+                />
               </ChartTooltip>
             )}
           </div>
@@ -625,8 +647,8 @@ export function AreaChartFormat() {
       </ChartFrame>
       <p role="status" className="text-sm text-muted-foreground">
         {stacked
-          ? `누적: 맨 위 선의 높이가 세 경로를 더한 전체 방문자입니다. 12월 합계 ${fmt(totals[n - 1])}명.`
-          : `겹침: 세 영역이 모두 0에서 시작해 경로끼리 바로 비교됩니다. 12월에는 ${biggest.name}이 ${fmt(biggest.values[n - 1])}명으로 가장 많습니다.`}
+          ? `누적: 맨 위 선의 높이가 세 경로를 더한 전체 방문자입니다. 12월 합계 ${fmt(lastOf(totals))}명.`
+          : `겹침: 세 영역이 모두 0에서 시작해 경로끼리 바로 비교됩니다. 12월에는 ${biggest.name}이 ${fmt(lastOf(biggest.values))}명으로 가장 많습니다.`}
       </p>
     </div>
   );

@@ -27,6 +27,8 @@ import {
   shortDay,
   SPENDING,
   STOCKS,
+  valueAt,
+  lastOf,
   type Kpi,
 } from "./data";
 import {
@@ -52,7 +54,8 @@ export function DonutChartFormat() {
   const angles = ringAngles(SPENDING.map((s) => s.value));
   const slices = SPENDING.map((s, i) => ({
     ...s,
-    ...angles[i],
+    a0: angles[i]?.a0 ?? 0,
+    a1: angles[i]?.a1 ?? 0,
     pct: Math.round((s.value / total) * 100),
   }));
   const c = RING.size / 2;
@@ -191,8 +194,8 @@ export function SparklineFormat() {
   const [scheme, setScheme] = useState<Scheme>("kr");
   const tone = SCHEMES[scheme];
   const rows = STOCKS.map((s) => {
-    const last = s.prices[s.prices.length - 1];
-    const change = percentChange(s.prices[s.prices.length - 2], last);
+    const last = lastOf(s.prices);
+    const change = percentChange(valueAt(s.prices, s.prices.length - 2), last);
     return {
       ...s,
       last,
@@ -239,7 +242,7 @@ export function SparklineFormat() {
             ]}
             rows={Array.from({ length: days }, (_, i) => [
               i === days - 1 ? "오늘" : `${days - 1 - i}일 전`,
-              ...rows.map((r) => fmt(r.prices[i])),
+              ...rows.map((r) => fmt(valueAt(r.prices, i))),
             ])}
           />
         }
@@ -457,11 +460,13 @@ export function HeatmapFormat() {
   const busiest = days.reduce((a, b) => (b.count > a.count ? b : a));
   const monthOf = (time: number) => new Date(time).getUTCMonth();
   // A month label goes over the first week column whose Monday is in a new month.
-  const monthStarts = days.filter(
-    (d, i) =>
+  const monthStarts = days.filter((d, i) => {
+    const weekBefore = days[i - 7];
+    return (
       d.weekday === 0 &&
-      (i === 0 || monthOf(d.time) !== monthOf(days[i - 7].time)),
-  );
+      (weekBefore === undefined || monthOf(d.time) !== monthOf(weekBefore.time))
+    );
+  });
   const shown = active ? days[active.index] : null;
 
   const move = (event: KeyboardEvent<SVGSVGElement>) => {
@@ -473,9 +478,10 @@ export function HeatmapFormat() {
       ArrowDown: 1,
       ArrowUp: -1,
     };
+    const step = steps[event.key];
     const next =
-      event.key in steps
-        ? Number(from) + steps[event.key]
+      step !== undefined
+        ? Number(from) + step
         : event.key === "Home"
           ? 0
           : event.key === "End"
@@ -490,11 +496,15 @@ export function HeatmapFormat() {
       ?.focus();
   };
 
+  const firstDay = days[0];
+  const lastDay = days.at(-1);
+  if (!firstDay || !lastDay) return null;
+
   return (
     <div className="flex w-full max-w-xl flex-col gap-3">
       <ChartFrame
         title="커밋 기록"
-        subtitle={`${dayLabel(days[0].time)} ~ ${shortDay(days[days.length - 1].time)} · 하루 한 칸`}
+        subtitle={`${dayLabel(firstDay.time)} ~ ${shortDay(lastDay.time)} · 하루 한 칸`}
         summary={`${HEATMAP_WEEKS}주 동안 하루를 한 칸으로 그린 격자. 열은 주, 줄은 요일이고 칸이 진할수록 그날 커밋이 많습니다. 주말은 대체로 비어 있고, 가장 많은 날은 ${dayLabel(busiest.time)} ${busiest.count}개입니다.`}
         table={
           <DataTable
@@ -504,7 +514,7 @@ export function HeatmapFormat() {
               ...WEEKDAY_NAMES.map((w) => ({ label: w, numeric: true })),
             ]}
             rows={Array.from({ length: HEATMAP_WEEKS }, (_, w) => [
-              shortDay(days[w * 7].time),
+              shortDay(days[w * 7]?.time ?? firstDay.time),
               ...days.slice(w * 7, w * 7 + 7).map((d) => d.count),
             ])}
           />

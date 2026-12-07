@@ -158,7 +158,8 @@ export function CalloutLayer({
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 z-10">
       {callouts.map((c, i) => {
-        if (!c || !isVisible(i)) return null;
+        const part = parts[i];
+        if (!c || !part || !isVisible(i)) return null;
         const state =
           active === null ? "idle" : active === i ? "active" : "dimmed";
         const right = c.left + c.width;
@@ -169,7 +170,7 @@ export function CalloutLayer({
             : c.chipX - CHIP_RADIUS - right;
         return (
           <div
-            key={parts[i].slot}
+            key={part.slot}
             data-testid="anatomy-marker"
             data-state={state}
             className={cn(

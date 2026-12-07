@@ -86,7 +86,9 @@ describe("entry", () => {
   });
 
   it("opens with every state of one loading card", () => {
-    const States = loadingStatesEntry.examples[0].Demo;
+    const [gallery] = loadingStatesEntry.examples;
+    if (!gallery) throw new Error("no examples");
+    const States = gallery.Demo;
     render(<States />);
     const items = within(
       screen.getByRole("list", { name: "상태 모음" }),

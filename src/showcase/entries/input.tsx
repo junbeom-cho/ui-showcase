@@ -418,7 +418,7 @@ type Format = {
 
 const digits = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
 
-const formats: Format[] = [
+const formats: [Format, ...Format[]] = [
   {
     id: "email",
     name: "이메일",

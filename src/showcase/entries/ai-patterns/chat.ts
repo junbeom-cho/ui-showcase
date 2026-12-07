@@ -77,8 +77,8 @@ export function useReplies(initial: string[] = []) {
   const live = replies.findIndex(isBusy);
 
   useEffect(() => {
-    if (live < 0) return;
     const r = replies[live];
+    if (r === undefined) return;
     const timer = window.setTimeout(
       () =>
         setReplies((prev) => prev.map((x, i) => (i === live ? step(x) : x))),
@@ -106,9 +106,12 @@ export function useChat(think = 1) {
   const [questions, setQuestions] = useState<string[]>([]);
   const { replies, busy, add, stop, reset } = useReplies();
   return {
-    turns: questions.map((question, i) => ({ question, reply: replies[i] })),
+    turns: questions.flatMap((question, i) => {
+      const reply = replies[i];
+      return reply ? [{ question, reply }] : [];
+    }),
     busy,
-    last: replies[replies.length - 1] as Reply | undefined,
+    last: replies.at(-1),
     ask: (question: string, answer = answerFor(question).text) => {
       if (busy) return;
       setQuestions((prev) => [...prev, question]);

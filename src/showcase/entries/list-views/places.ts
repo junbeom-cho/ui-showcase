@@ -169,18 +169,22 @@ export function groupByCategory(
 
 /** Endless feed for the infinite-scroll example: page n repeats the set with new ids. */
 export function feedPage(page: number, size = 6): Place[] {
-  return Array.from({ length: size }, (_, i) => {
-    const index = page * size + i;
-    const base = PLACES[index % PLACES.length];
-    return {
-      ...base,
-      id: 1000 + index,
-      name:
-        index < PLACES.length
-          ? base.name
-          : `${base.name} ${Math.floor(index / PLACES.length) + 1}`,
-    };
-  });
+  return Array.from({ length: size }, (_, i) => page * size + i).flatMap(
+    (index) => {
+      const base = PLACES[index % PLACES.length];
+      if (base === undefined) return [];
+      return [
+        {
+          ...base,
+          id: 1000 + index,
+          name:
+            index < PLACES.length
+              ? base.name
+              : `${base.name} ${Math.floor(index / PLACES.length) + 1}`,
+        },
+      ];
+    },
+  );
 }
 
 /** "2026-11-08" → "11월 8일" */

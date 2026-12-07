@@ -34,8 +34,10 @@ it("is an overlay findable by other names, with a Korean sentence", () => {
 });
 
 it("opens with a labelled state gallery, pinning hover and focus", () => {
-  expect(popoverEntry.examples[0].title).toBe("상태 모음");
-  const States = popoverEntry.examples[0].Demo;
+  const [gallery] = popoverEntry.examples;
+  if (!gallery) throw new Error("no examples");
+  expect(gallery.title).toBe("상태 모음");
+  const States = gallery.Demo;
   render(<States />);
   const items = within(
     screen.getByRole("list", { name: "상태 모음" }),
@@ -101,11 +103,14 @@ it("renders the preview, specimen and every example, twice on one page without c
 
 it("a gallery trigger opens a real popover", async () => {
   const u = user();
-  const States = popoverEntry.examples[0].Demo;
+  const [gallery] = popoverEntry.examples;
+  if (!gallery) throw new Error("no examples");
+  const States = gallery.Demo;
   render(<States />);
-  const closed = within(
+  const [closed] = within(
     screen.getByRole("list", { name: "상태 모음" }),
-  ).getAllByRole("button", { name: "공유" })[0];
+  ).getAllByRole("button", { name: "공유" });
+  if (!closed) throw new Error("no share button");
   await u.click(closed);
   expect(screen.getByRole("dialog")).toHaveTextContent("링크 공유");
   expect(closed).toHaveAttribute("aria-expanded", "true");
@@ -197,6 +202,7 @@ it("comparison: the popover keeps working inside, the dialog must be answered", 
   const [popoverButton, dialogButton] = screen.getAllByRole("button", {
     name: "눌러 보기",
   });
+  if (!popoverButton || !dialogButton) throw new Error("missing triggers");
 
   await u.click(popoverButton);
   expect(status()).toHaveTextContent("Popover을(를) 열었습니다.");

@@ -86,7 +86,9 @@ describe("entry", () => {
   });
 
   it("opens with a small card for every kind of empty screen", () => {
-    const States = emptyStatesEntry.examples[0].Demo;
+    const [gallery] = emptyStatesEntry.examples;
+    if (!gallery) throw new Error("no examples");
+    const States = gallery.Demo;
     render(<States />);
     const items = within(
       screen.getByRole("list", { name: "상태 모음" }),

@@ -310,19 +310,9 @@ function StepperSpecimen() {
   );
 }
 
-/** Status of each step when everything before `current` is done. */
-const linear = (
-  count: number,
-  current: number,
-  finished = false,
-): StepStatus[] =>
-  Array.from({ length: count }, (_, i) =>
-    finished || i < current
-      ? "complete"
-      : i === current
-        ? "current"
-        : "upcoming",
-  );
+/** Status of step `i` when everything before `current` is done. */
+const linear = (i: number, current: number, finished = false): StepStatus =>
+  finished || i < current ? "complete" : i === current ? "current" : "upcoming";
 
 const orderSteps = [
   { title: "장바구니", body: "담은 상품 2개, 합계 ₩48,000을 확인합니다." },
@@ -338,7 +328,7 @@ function OrderSteps() {
   const [current, setCurrent] = useState(0);
   const last = orderSteps.length - 1;
   const finished = current === last;
-  const statuses = linear(orderSteps.length, current, finished);
+  const step = orderSteps[current];
 
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
@@ -346,12 +336,12 @@ function OrderSteps() {
         label="주문 단계"
         steps={orderSteps.map((s, i) => ({
           title: s.title,
-          status: statuses[i],
+          status: linear(i, current, finished),
           current: !finished && i === current,
         }))}
       />
       <div className="rounded-lg border bg-background p-3 text-sm">
-        {orderSteps[current].body}
+        {step?.body}
       </div>
       <div className="flex justify-between gap-2">
         <Button
@@ -374,7 +364,7 @@ function OrderSteps() {
       <p role="status" className="text-xs text-muted-foreground">
         {finished
           ? `주문을 마쳤습니다. ${orderSteps.length}단계 모두 완료`
-          : `${current + 1} / ${orderSteps.length}단계: ${orderSteps[current].title}`}
+          : `${current + 1} / ${orderSteps.length}단계: ${step?.title ?? ""}`}
       </p>
     </div>
   );
@@ -438,7 +428,6 @@ const setupSteps = [
 function VerticalSteps() {
   const [current, setCurrent] = useState(0);
   const finished = current === setupSteps.length;
-  const statuses = linear(setupSteps.length, current, finished);
 
   return (
     <div className="flex w-full max-w-sm flex-col gap-4">
@@ -455,7 +444,7 @@ function VerticalSteps() {
             step={{
               title: s.title,
               description: s.description,
-              status: statuses[i],
+              status: linear(i, current, finished),
               current: i === current,
             }}
           >
@@ -494,7 +483,7 @@ function VerticalSteps() {
       <p role="status" className="text-xs text-muted-foreground">
         {finished
           ? "설정을 모두 마쳤습니다."
-          : `${current + 1} / ${setupSteps.length}단계: ${setupSteps[current].title}`}
+          : `${current + 1} / ${setupSteps.length}단계: ${setupSteps[current]?.title ?? ""}`}
       </p>
     </div>
   );

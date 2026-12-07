@@ -38,8 +38,10 @@ it("is an input with other names, a Korean sentence and distinct examples", () =
 });
 
 it("opens with a labelled state gallery, pinning hover and focus", () => {
-  expect(selectEntry.examples[0].title).toBe("상태 모음");
-  const States = selectEntry.examples[0].Demo;
+  const [gallery] = selectEntry.examples;
+  if (!gallery) throw new Error("no examples");
+  expect(gallery.title).toBe("상태 모음");
+  const States = gallery.Demo;
   render(<States />);
   const items = within(
     screen.getByRole("list", { name: "상태 모음" }),

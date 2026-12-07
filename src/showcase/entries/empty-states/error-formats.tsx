@@ -51,7 +51,7 @@ const SITE_PAGES = [
 export function NotFoundFormat() {
   const [history, setHistory] = useState<Page[]>([MISSING]);
   const [query, setQuery] = useState("");
-  const page = history[history.length - 1];
+  const page = history.at(-1) ?? MISSING;
   const go = (next: Page) => setHistory((h) => [...h, next]);
 
   const submit = (event: FormEvent) => {
@@ -60,8 +60,9 @@ export function NotFoundFormat() {
     if (q) go({ kind: "search", url: `shop.example/search?q=${q}`, query: q });
   };
 
-  const found = page.query
-    ? SITE_PAGES.filter((p) => p.includes(page.query!))
+  const pageQuery = page.query;
+  const found = pageQuery
+    ? SITE_PAGES.filter((p) => p.includes(pageQuery))
     : [];
 
   return (
@@ -436,7 +437,7 @@ export function OfflineFormat() {
   );
 }
 
-const ERROR_CODES = ["E500-7F3A", "E503-21C9"];
+const ERROR_CODES: [string, string] = ["E500-7F3A", "E503-21C9"];
 const ORDERS = [
   { id: "2611-0412", name: "원두 1kg 외 1건", state: "배송 중" },
   { id: "2610-2877", name: "드립 포트", state: "배송 완료" },

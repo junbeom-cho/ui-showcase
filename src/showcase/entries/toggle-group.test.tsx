@@ -30,8 +30,10 @@ it("is an input findable as a segmented control or button group", () => {
 });
 
 it("opens with a labelled state gallery", () => {
-  expect(toggleGroupEntry.examples[0].title).toBe("상태 모음");
-  const States = toggleGroupEntry.examples[0].Demo;
+  const [gallery] = toggleGroupEntry.examples;
+  if (!gallery) throw new Error("no examples");
+  expect(gallery.title).toBe("상태 모음");
+  const States = gallery.Demo;
   render(<States />);
   expect(cells().map((li) => li.lastElementChild?.textContent)).toEqual([
     "꺼짐",

@@ -306,14 +306,18 @@ const BAG_VERSIONS = [
 
 /** 4. Ask the same question again for another version; every version stays one click away. */
 export function RegenerateFormat() {
-  const { replies, busy, add, reset } = useReplies([BAG_VERSIONS[0]]);
+  const { replies, busy, add, reset } = useReplies(BAG_VERSIONS.slice(0, 1));
   const [index, setIndex] = useState(0);
   const reply = replies[index];
 
   const regenerate = () => {
-    add(BAG_VERSIONS[replies.length % BAG_VERSIONS.length]);
+    const next = BAG_VERSIONS[replies.length % BAG_VERSIONS.length];
+    if (next === undefined) return;
+    add(next);
     setIndex(replies.length);
   };
+
+  if (reply === undefined) return null;
 
   return (
     <div className="flex w-full max-w-md flex-col gap-3">

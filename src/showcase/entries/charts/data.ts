@@ -6,6 +6,12 @@
 
 export const fmt = (n: number) => n.toLocaleString("ko-KR");
 
+/** `values[i]`, or 0 outside the array (callers only pass indexes inside it). */
+export const valueAt = (values: readonly number[], i: number) => values[i] ?? 0;
+
+/** The last value, e.g. the top axis tick; 0 for an empty array. */
+export const lastOf = (values: readonly number[]) => values.at(-1) ?? 0;
+
 /** Seeded pseudo-random numbers in [0, 1) (mulberry32). */
 export function seeded(seed: number) {
   let t = seed >>> 0;
@@ -63,7 +69,7 @@ export function arcPath(
 export function ringAngles(values: number[]) {
   const total = values.reduce((a, b) => a + b, 0);
   return values.reduce<{ a0: number; a1: number }[]>((acc, v) => {
-    const a0 = acc.length ? acc[acc.length - 1].a1 : 0;
+    const a0 = acc.at(-1)?.a1 ?? 0;
     return [...acc, { a0, a1: a0 + (v / total) * Math.PI * 2 }];
   }, []);
 }
@@ -103,7 +109,7 @@ export const MONTHS = Array.from({ length: 12 }, (_, i) => `${i + 1}월`);
 
 export type Series = { name: string; color: string; values: number[] };
 
-export const ORDERS: Series[] = [
+export const ORDERS: [Series, Series] = [
   {
     name: "올해",
     color: "var(--series-1)",
@@ -158,8 +164,11 @@ export function trendTo(
 ) {
   const rand = seeded(seed);
   const values = [end];
-  while (values.length < length)
-    values.push(values[values.length - 1] * (1 + (rand() - 0.5) * swing));
+  let v = end;
+  while (values.length < length) {
+    v *= 1 + (rand() - 0.5) * swing;
+    values.push(v);
+  }
   return values
     .reverse()
     .map((v) => Number((Math.round(v / unit) * unit).toPrecision(12)));
@@ -177,7 +186,7 @@ function stock(
   return { name, prices: [...before, price] };
 }
 
-export const STOCKS: Stock[] = [
+export const STOCKS: [Stock, ...Stock[]] = [
   stock("한빛전자", 11, 72400, 2.3),
   stock("누리바이오", 23, 18250, -1.1),
   stock("파랑에너지", 37, 41900, 0.4),

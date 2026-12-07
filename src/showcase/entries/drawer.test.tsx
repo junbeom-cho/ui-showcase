@@ -62,7 +62,9 @@ it("is a mobile component with other names, a Korean sentence and distinct examp
 });
 
 it("opens with a drawing of every drawer state", () => {
-  const States = drawerEntry.examples[0].Demo;
+  const [gallery] = drawerEntry.examples;
+  if (!gallery) throw new Error("no examples");
+  const States = gallery.Demo;
   render(<States />);
   const items = within(
     screen.getByRole("list", { name: "상태 모음" }),

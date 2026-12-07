@@ -37,8 +37,10 @@ it("pushes chips apart so they never overlap on the same side", () => {
       .filter((c) => c.side === side)
       .map((c) => c.chipY)
       .sort((x, y) => x - y);
-    for (let i = 1; i < ys.length; i++)
-      expect(ys[i] - ys[i - 1]).toBeGreaterThanOrEqual(CHIP_GAP);
+    for (const [i, y] of ys.entries()) {
+      const prev = ys[i - 1];
+      if (prev !== undefined) expect(y - prev).toBeGreaterThanOrEqual(CHIP_GAP);
+    }
   }
 });
 

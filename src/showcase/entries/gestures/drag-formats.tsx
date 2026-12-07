@@ -209,10 +209,12 @@ export function PinchFormat() {
   /** The two fingers: real ones, or the mouse plus its mirror image around the photo's centre. */
   const pair = (): [Point, Point] | null => {
     const pts = [...pointers.current.values()];
-    if (pts.length >= 2) return [pts[0], pts[1]];
-    if (virtual.current !== null && pts.length === 1) {
+    const [a, b] = pts;
+    if (a === undefined) return null;
+    if (b !== undefined) return [a, b];
+    if (virtual.current !== null) {
       const c = center();
-      return [pts[0], { x: 2 * c.x - pts[0].x, y: 2 * c.y - pts[0].y }];
+      return [a, { x: 2 * c.x - a.x, y: 2 * c.y - a.y }];
     }
     return null;
   };
@@ -418,7 +420,7 @@ export function PullToRefreshFormat() {
     timers.later(() => {
       const start = (round.current++ * 3) % DEALS.length;
       const fresh = [0, 1, 2].map((i) => ({
-        name: DEALS[(start + i) % DEALS.length],
+        name: DEALS[(start + i) % DEALS.length] ?? "",
         fresh: true,
       }));
       setDeals((list) => [

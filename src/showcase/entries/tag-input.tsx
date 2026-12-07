@@ -473,9 +473,11 @@ function Suggestions() {
               e.preventDefault();
               setOpen(true);
               setActive((a) => (a <= 0 ? matches.length - 1 : a - 1));
-            } else if (e.key === "Enter" && expanded && active >= 0) {
+            } else if (e.key === "Enter" && expanded) {
+              const choice = matches[active];
+              if (choice === undefined) return;
               e.preventDefault();
-              pick(matches[active]);
+              pick(choice);
             }
           },
         }}
@@ -571,6 +573,13 @@ function LimitAndDuplicates() {
   );
 }
 
+const blue = {
+  value: "blue",
+  name: "파랑",
+  chip: "bg-sky-100 text-sky-800",
+  dot: "bg-sky-500",
+};
+
 const labelColors = [
   {
     value: "red",
@@ -590,12 +599,7 @@ const labelColors = [
     chip: "bg-emerald-100 text-emerald-800",
     dot: "bg-emerald-500",
   },
-  {
-    value: "blue",
-    name: "파랑",
-    chip: "bg-sky-100 text-sky-800",
-    dot: "bg-sky-500",
-  },
+  blue,
   {
     value: "violet",
     name: "보라",
@@ -604,7 +608,7 @@ const labelColors = [
   },
 ];
 const colorById = (value: string) =>
-  labelColors.find((c) => c.value === value) ?? labelColors[3];
+  labelColors.find((c) => c.value === value) ?? blue;
 
 function ColorLabels() {
   const id = useId();

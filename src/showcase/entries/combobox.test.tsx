@@ -41,8 +41,10 @@ it("is an input findable by other names, with a Korean sentence", () => {
 });
 
 it("opens with a labelled state gallery, pinning hover and focus", () => {
-  expect(comboboxEntry.examples[0].title).toBe("상태 모음");
-  const States = comboboxEntry.examples[0].Demo;
+  const [gallery] = comboboxEntry.examples;
+  if (!gallery) throw new Error("no examples");
+  expect(gallery.title).toBe("상태 모음");
+  const States = gallery.Demo;
   render(<States />);
   const items = within(
     screen.getByRole("list", { name: "상태 모음" }),

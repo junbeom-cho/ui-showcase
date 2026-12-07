@@ -58,7 +58,9 @@ describe("entry", () => {
   });
 
   it("opens with one tab bar item in each state, pinning pressed and focus", () => {
-    const States = mobileNavigationEntry.examples[0].Demo;
+    const [gallery] = mobileNavigationEntry.examples;
+    if (!gallery) throw new Error("no examples");
+    const States = gallery.Demo;
     render(<States />);
     const items = within(
       screen.getByRole("list", { name: "상태 모음" }),
@@ -71,7 +73,11 @@ describe("entry", () => {
       "알림 배지",
       "비활성",
     ]);
-    const link = (i: number) => within(items[i]).getByRole("link");
+    const link = (i: number) => {
+      const item = items[i];
+      if (!item) throw new Error(`no gallery item ${i}`);
+      return within(item).getByRole("link");
+    };
     expect(link(0)).not.toHaveAttribute("aria-current");
     expect(link(1)).toHaveAttribute("aria-current", "page");
     expect(link(2)).toHaveAttribute("data-demo-state", "active");

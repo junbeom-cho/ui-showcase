@@ -24,8 +24,10 @@ it("is an input findable as a chip input or tags", () => {
 });
 
 it("opens with a labelled state gallery", () => {
-  expect(tagInputEntry.examples[0].title).toBe("상태 모음");
-  const States = tagInputEntry.examples[0].Demo;
+  const [gallery] = tagInputEntry.examples;
+  if (!gallery) throw new Error("no examples");
+  expect(gallery.title).toBe("상태 모음");
+  const States = gallery.Demo;
   render(<States />);
   const cells = [
     ...screen
@@ -55,7 +57,9 @@ it("opens with a labelled state gallery", () => {
   expect(box("오류")).toHaveAttribute("data-invalid");
   expect(cells[4]).toHaveTextContent("이미 있습니다");
   expect(field("비활성")).toBeDisabled();
-  expect(within(cells[5]).queryAllByRole("button")).toHaveLength(0);
+  const disabled = cells[5];
+  if (!disabled) throw new Error("no disabled gallery cell");
+  expect(within(disabled).queryAllByRole("button")).toHaveLength(0);
 });
 
 it("has at least three more examples with distinct titles and descriptions", () => {

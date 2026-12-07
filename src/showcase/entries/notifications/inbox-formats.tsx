@@ -351,7 +351,7 @@ export function NotificationCenterFormat() {
 
 type Folder = { id: number; name: string; contents: string };
 
-const FOLDERS: Folder[] = [
+const FOLDERS: [Folder, ...Folder[]] = [
   { id: 1, name: "제주 여행 사진", contents: "사진 128장" },
   { id: 2, name: "2026 세금 서류", contents: "문서 12개" },
   { id: 3, name: "졸업 앨범", contents: "사진 46장" },
@@ -359,7 +359,7 @@ const FOLDERS: Folder[] = [
 
 /** 7. Stops the screen before something that cannot be undone and names exactly what goes. */
 export function ConfirmDialogFormat() {
-  const [folders, setFolders] = useState(FOLDERS);
+  const [folders, setFolders] = useState<Folder[]>(FOLDERS);
   const [open, setOpen] = useState(false);
   // kept after closing, so the text does not go blank while the dialog fades out
   const [target, setTarget] = useState<Folder>(FOLDERS[0]);

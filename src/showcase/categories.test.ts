@@ -8,5 +8,5 @@ it("groups entries in category order and skips empty categories", () => {
     "feedback",
     "overlay",
   ]);
-  expect(groups[0].entries.map((e) => e.id)).toEqual(["badge"]);
+  expect(groups[0]?.entries.map((e) => e.id)).toEqual(["badge"]);
 });

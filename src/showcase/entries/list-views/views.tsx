@@ -670,7 +670,7 @@ export function InfiniteScrollView() {
     )
       return;
     const observer = new IntersectionObserver(
-      ([entry]) => entry.isIntersecting && load(),
+      ([entry]) => entry?.isIntersecting && load(),
       {
         root: box.current,
         rootMargin: "80px",

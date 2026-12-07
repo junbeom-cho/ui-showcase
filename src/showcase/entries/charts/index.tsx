@@ -11,6 +11,8 @@ import {
   ringAngles,
   SPENDING,
   STOCKS,
+  valueAt,
+  lastOf,
   VISITS,
 } from "./data";
 import {
@@ -60,6 +62,8 @@ function MiniBars({
   const n = WEEK.length;
   const band = 100 / n;
   const width = band * 0.5;
+  const highlighted = highlight === undefined ? undefined : WEEK[highlight];
+  const hovered = hover === undefined ? undefined : WEEK[hover];
   return (
     <div className="relative">
       <svg
@@ -107,14 +111,14 @@ function MiniBars({
               </g>
             );
           })}
-        {highlight !== undefined && (
+        {highlight !== undefined && highlighted && (
           <text
             x={`${bandCenter(highlight, n)}%`}
-            y={miniY(WEEK[highlight].value) - 5}
+            y={miniY(highlighted.value) - 5}
             textAnchor="middle"
             className="fill-foreground text-[11px] font-semibold"
           >
-            {WEEK[highlight].value}
+            {highlighted.value}
           </text>
         )}
         <line
@@ -137,11 +141,11 @@ function MiniBars({
           </text>
         ))}
       </svg>
-      {hover !== undefined && (
-        <ChartTooltip x={bandCenter(hover, n)} y={miniY(WEEK[hover].value)}>
+      {hover !== undefined && hovered && (
+        <ChartTooltip x={bandCenter(hover, n)} y={miniY(hovered.value)}>
           <TooltipRow
-            label={`${WEEK[hover].day}요일`}
-            value={`${WEEK[hover].value}명`}
+            label={`${hovered.day}요일`}
+            value={`${hovered.value}명`}
           />
         </ChartTooltip>
       )}
@@ -270,7 +274,14 @@ function ChartsPreview() {
           {SPENDING.map((s, i) => (
             <path
               key={s.name}
-              d={arcPath(28, 28, 16, 27, angles[i].a0, angles[i].a1)}
+              d={arcPath(
+                28,
+                28,
+                16,
+                27,
+                angles[i]?.a0 ?? 0,
+                angles[i]?.a1 ?? 0,
+              )}
               strokeWidth={1.5}
               style={{ fill: s.color, stroke: "var(--background)" }}
             />
@@ -297,13 +308,15 @@ function ChartsSpecimen() {
   const data = VISITS.slice(-6);
   const n = data.length;
   const ticks = niceTicks(Math.max(...data.map((d) => d.value), ...LAST_YEAR));
-  const max = ticks[ticks.length - 1];
+  const max = lastOf(ticks);
   const band = 100 / n;
   const width = band * 0.4;
   const active = 4;
+  const shown = data[active];
+  if (!shown) return null;
   const xs = data.map((_, i) => bandCenter(i, n));
   const linePoints = LAST_YEAR.map(
-    (v, i) => `${i ? "L" : "M"}${xs[i]} ${yOf(v, max)}`,
+    (v, i) => `${i ? "L" : "M"}${valueAt(xs, i)} ${yOf(v, max)}`,
   ).join(" ");
 
   return (
@@ -440,22 +453,22 @@ function ChartsSpecimen() {
           </svg>
           <ChartTooltip
             data-slot="chart-tooltip"
-            x={xs[active]}
-            y={yOf(data[active].value, max)}
+            x={valueAt(xs, active)}
+            y={yOf(shown.value, max)}
           >
             <span className="text-muted-foreground">
-              {data[active].year}년 {data[active].month}월
+              {shown.year}년 {shown.month}월
             </span>
             <TooltipRow
               color="var(--series-1)"
               mark="rect"
               label="올해"
-              value={`${fmt(data[active].value)}명`}
+              value={`${fmt(shown.value)}명`}
             />
             <TooltipRow
               color="var(--series-2)"
               label="작년"
-              value={`${fmt(LAST_YEAR[active])}명`}
+              value={`${fmt(valueAt(LAST_YEAR, active))}명`}
             />
           </ChartTooltip>
         </div>

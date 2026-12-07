@@ -23,8 +23,10 @@ it("is a multi-line field in the input category, findable by other names", () =>
 });
 
 it("opens with a labelled state gallery, pinning hover and focus", () => {
-  expect(textareaEntry.examples[0].title).toBe("상태 모음");
-  const States = textareaEntry.examples[0].Demo;
+  const [gallery] = textareaEntry.examples;
+  if (!gallery) throw new Error("no examples");
+  expect(gallery.title).toBe("상태 모음");
+  const States = gallery.Demo;
   render(<States />);
   const items = within(
     screen.getByRole("list", { name: "상태 모음" }),
@@ -54,6 +56,8 @@ it("opens with a labelled state gallery, pinning hover and focus", () => {
     .getByText(/\/ 20$/)
     .textContent!.split(" / ")
     .map(Number);
+  if (count === undefined || limit === undefined)
+    throw new Error("no character count");
   expect(count).toBeGreaterThan(limit);
   expect(field("글자 수 초과")).toHaveAttribute("aria-invalid", "true");
 });

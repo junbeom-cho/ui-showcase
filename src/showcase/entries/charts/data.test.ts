@@ -14,6 +14,13 @@ import {
   trendTo,
 } from "./data";
 
+/** `items[i]` (negative counts from the end); fails the test when it is missing. */
+function nth<T>(items: readonly T[], i: number): T {
+  const item = items.at(i);
+  if (item === undefined) throw new Error(`no item at ${i}`);
+  return item;
+}
+
 it("niceTicks: starts at 0 and steps by 1, 2 or 5 × 10ⁿ just past the maximum", () => {
   expect(niceTicks(1610)).toEqual([0, 500, 1000, 1500, 2000]);
   expect(niceTicks(860)).toEqual([0, 200, 400, 600, 800, 1000]);
@@ -41,14 +48,17 @@ it("stocks: 30 prices each, moving the way their change says", () => {
   for (const s of STOCKS) expect(s.prices).toHaveLength(30);
   const change = (name: string) => {
     const p = STOCKS.find((s) => s.name === name)!.prices;
-    return percentChange(p[28], p[29]);
+    return percentChange(nth(p, 28), nth(p, 29));
   };
   expect(change("한빛전자")).toBeCloseTo(2.3, 0);
   expect(change("솔길식품")).toBeCloseTo(-3.2, 0);
 });
 
 it('KPI: rates change in %p, and "lower is better" counts a fall as good', () => {
-  const [sales, signups, conversion, response] = KPIS.month;
+  const sales = nth(KPIS.month, 0);
+  const signups = nth(KPIS.month, 1);
+  const conversion = nth(KPIS.month, 2);
+  const response = nth(KPIS.month, 3);
   expect(kpiChange(sales)).toEqual({ text: "▲ 12.4%", good: true });
   expect(kpiChange(conversion)).toEqual({ text: "▼ 0.3%p", good: false });
   expect(kpiChange(response)).toEqual({ text: "▼ 21.7%", good: true });
@@ -65,8 +75,8 @@ it('KPI: rates change in %p, and "lower is better" counts a fall as good', () =>
 it("heatmap: 18 full weeks, Monday to Sunday, ending on 8 November 2026", () => {
   const days = heatmapDays();
   expect(days).toHaveLength(HEATMAP_WEEKS * 7);
-  expect(dayLabel(days[0].time)).toBe("2026년 7월 6일 (월)");
-  expect(dayLabel(days[days.length - 1].time)).toBe("2026년 11월 8일 (일)");
+  expect(dayLabel(nth(days, 0).time)).toBe("2026년 7월 6일 (월)");
+  expect(dayLabel(nth(days, -1).time)).toBe("2026년 11월 8일 (일)");
   for (const d of days)
     expect((new Date(d.time).getUTCDay() + 6) % 7).toBe(d.weekday);
   expect(new Set(days.map((d) => heatLevel(d.count))).size).toBe(5);

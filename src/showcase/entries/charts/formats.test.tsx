@@ -14,6 +14,13 @@ import {
 } from "./formats";
 
 const user = () => userEvent.setup();
+
+/** `items[i]` (negative counts from the end); fails the test when it is missing. */
+function nth<T>(items: readonly T[], i: number): T {
+  const item = items.at(i);
+  if (item === undefined) throw new Error(`no item at ${i}`);
+  return item;
+}
 const status = () => screen.getByRole("status");
 const bars = () => screen.getAllByRole("img", { name: /^\d+월 [\d,]+명$/ });
 
@@ -55,7 +62,7 @@ describe("entry", () => {
   });
 
   it("opens with one chart card in every state", () => {
-    const States = chartsEntry.examples[0].Demo;
+    const States = nth(chartsEntry.examples, 0).Demo;
     render(<States />);
     const items = within(
       screen.getByRole("list", { name: "상태 모음" }),
@@ -294,7 +301,7 @@ describe("heatmap", () => {
     expect(cells).toHaveLength(days.length);
     expect(
       screen.getByRole("img", {
-        name: `2026년 7월 6일 (월) · 커밋 ${days[0].count}개`,
+        name: `2026년 7월 6일 (월) · 커밋 ${nth(days, 0).count}개`,
       }),
     ).toBeInTheDocument();
     expect(cells.filter((c) => c.getAttribute("tabindex") === "0")).toEqual([
@@ -306,7 +313,7 @@ describe("heatmap", () => {
     const u = user();
     render(<HeatmapFormat />);
     const days = heatmapDays();
-    const last = days[days.length - 1];
+    const last = nth(days, -1);
     act(() =>
       screen
         .getByRole("img", {
@@ -320,11 +327,11 @@ describe("heatmap", () => {
 
     await u.keyboard("{ArrowLeft}");
     expect(document.activeElement).toHaveAccessibleName(
-      `2026년 11월 1일 (일) · 커밋 ${days[days.length - 8].count}개`,
+      `2026년 11월 1일 (일) · 커밋 ${nth(days, -8).count}개`,
     );
     await u.keyboard("{ArrowUp}");
     expect(document.activeElement).toHaveAccessibleName(
-      `2026년 10월 31일 (토) · 커밋 ${days[days.length - 9].count}개`,
+      `2026년 10월 31일 (토) · 커밋 ${nth(days, -9).count}개`,
     );
     expect(document.activeElement).toHaveAttribute("tabindex", "0");
     expect(screen.getByRole("tooltip")).toHaveTextContent(

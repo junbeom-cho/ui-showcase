@@ -56,9 +56,11 @@ it.each(entries.map((e) => [e.id, e] as const))(
 
 it.each(entries.map((e) => [e.id, e] as const))(
   "%s opens its examples with a labelled state gallery",
-  (_id, e) => {
-    expect(e.examples[0].title).toBe("상태 모음");
-    const States = e.examples[0].Demo;
+  (id, e) => {
+    const first = e.examples[0];
+    if (!first) throw new Error(`${id} has no examples`);
+    expect(first.title).toBe("상태 모음");
+    const States = first.Demo;
     render(<States />);
     const list = screen.getByRole("list", { name: "상태 모음" });
     expect(within(list).getAllByRole("listitem").length).toBeGreaterThanOrEqual(
@@ -68,7 +70,9 @@ it.each(entries.map((e) => [e.id, e] as const))(
 );
 
 it("shows every button state, pinning the pointer and keyboard ones", () => {
-  const States = byId("button").examples[0].Demo;
+  const first = byId("button").examples[0];
+  if (!first) throw new Error("button has no examples");
+  const States = first.Demo;
   render(<States />);
   const items = within(
     screen.getByRole("list", { name: "상태 모음" }),

@@ -116,7 +116,7 @@ export function SwipeFormat() {
 
   return (
     <GesturePhone
-      status={`${index + 1} / ${SLIDES.length} · ${SLIDES[index].title}${note && ` · ${note}`}`}
+      status={`${index + 1} / ${SLIDES.length} · ${SLIDES[index]?.title}${note && ` · ${note}`}`}
     >
       <ScreenHeader title="오늘의 특가">
         <button
@@ -255,6 +255,7 @@ export function SwipeToDeleteFormat() {
   const remove = (id: string, how: string) => {
     const index = mails.findIndex((m) => m.id === id);
     const mail = mails[index];
+    if (mail === undefined) return;
     setOpen(null);
     setLeaving(id);
     setStatus(`‘${mail.subject}’ 삭제함 (${how})`);

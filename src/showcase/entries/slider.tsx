@@ -64,7 +64,7 @@ function BubbleSlider() {
       </span>
       <Slider
         value={[value]}
-        onValueChange={([next]) => setValue(next)}
+        onValueChange={([next = value]) => setValue(next)}
         thumbLabel="값 표시"
       />
     </div>
@@ -141,7 +141,7 @@ function SliderPreview() {
       </div>
       <Slider
         value={[value]}
-        onValueChange={([next]) => setValue(next)}
+        onValueChange={([next = value]) => setValue(next)}
         thumbLabel="밝기"
       />
     </div>
@@ -196,7 +196,7 @@ function VolumeControl() {
         </Button>
         <Slider
           value={[level]}
-          onValueChange={([next]) => {
+          onValueChange={([next = level]) => {
             setVolume(next);
             setMuted(false);
           }}
@@ -225,7 +225,7 @@ const won = (amount: number) => `₩${amount.toLocaleString("ko-KR")}`;
 
 function PriceRange() {
   const [range, setRange] = useState([100_000, 300_000]);
-  const [low, high] = range;
+  const [low = 0, high = PRICE_MAX] = range;
   const count = productPrices.filter(
     (price) => price >= low && price <= high,
   ).length;
@@ -281,7 +281,7 @@ function SteppedTicks() {
       <div>
         <Slider
           value={[opacity]}
-          onValueChange={([next]) => setOpacity(next)}
+          onValueChange={([next = opacity]) => setOpacity(next)}
           step={25}
           thumbLabel="불투명도"
         />
@@ -324,29 +324,30 @@ function Equalizer() {
   return (
     <div className="flex w-full max-w-80 flex-col gap-4">
       <div className="grid grid-cols-5 gap-2">
-        {BANDS.map((band, index) => (
-          <div key={band} className="flex flex-col items-center gap-2">
-            <span className="text-xs tabular-nums">
-              {decibels(gains[index])}
-            </span>
-            <div className="flex h-40 justify-center">
-              <TunedSlider
-                orientation="vertical"
-                min={-12}
-                max={12}
-                value={[gains[index]]}
-                onValueChange={([next]) =>
-                  setGains((prev) =>
-                    prev.map((gain, i) => (i === index ? next : gain)),
-                  )
-                }
-                thumbLabel={`${band} 대역`}
-                thumbs={[{ "aria-valuetext": decibels(gains[index]) }]}
-              />
+        {BANDS.map((band, index) => {
+          const level = gains[index] ?? 0;
+          return (
+            <div key={band} className="flex flex-col items-center gap-2">
+              <span className="text-xs tabular-nums">{decibels(level)}</span>
+              <div className="flex h-40 justify-center">
+                <TunedSlider
+                  orientation="vertical"
+                  min={-12}
+                  max={12}
+                  value={[level]}
+                  onValueChange={([next = level]) =>
+                    setGains((prev) =>
+                      prev.map((gain, i) => (i === index ? next : gain)),
+                    )
+                  }
+                  thumbLabel={`${band} 대역`}
+                  thumbs={[{ "aria-valuetext": decibels(level) }]}
+                />
+              </div>
+              <span className="text-xs text-muted-foreground">{band}</span>
             </div>
-            <span className="text-xs text-muted-foreground">{band}</span>
-          </div>
-        ))}
+          );
+        })}
       </div>
       <div className="flex flex-wrap justify-center gap-2">
         {PRESETS.map((preset) => (

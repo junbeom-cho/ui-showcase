@@ -171,7 +171,7 @@ function SpecimenCalendar() {
         ))}
       </div>
       {weeks.map((week) => (
-        <div key={week[0].toISOString()} className="flex">
+        <div key={week[0]?.toISOString()} className="flex">
           {week.map((date) => {
             const inMonth = isSameMonth(date, SPECIMEN_MONTH);
             const day = date.getDate();

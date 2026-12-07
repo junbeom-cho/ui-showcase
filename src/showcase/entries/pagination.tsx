@@ -150,7 +150,8 @@ function pageWindow(current: number, total: number): (number | null)[] {
     .sort((a, b) => a - b);
   const result: (number | null)[] = [];
   sorted.forEach((p, i) => {
-    if (i > 0 && p - sorted[i - 1] > 1) result.push(null);
+    const prev = sorted[i - 1];
+    if (prev !== undefined && p - prev > 1) result.push(null);
     result.push(p);
   });
   return result;

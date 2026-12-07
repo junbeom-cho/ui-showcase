@@ -79,6 +79,7 @@ const box = "w-full max-w-64 rounded-lg border bg-background p-1";
 
 function States() {
   const [a, b, c] = PLACES;
+  if (!a || !b || !c) return null;
   return (
     <StateGrid
       wide
@@ -178,6 +179,8 @@ function States() {
 }
 
 function ListViewsSpecimen() {
+  const [a, b, c] = PLACES;
+  if (!a || !b || !c) return null;
   return (
     <div className="w-72 rounded-lg border bg-background p-1">
       <div
@@ -192,11 +195,11 @@ function ListViewsSpecimen() {
           최근순
         </span>
       </div>
-      <Row place={PLACES[0]} slots />
+      <Row place={a} slots />
       <div data-slot="list-separator" className="mx-3 h-px bg-border" />
-      <Row place={PLACES[1]} />
+      <Row place={b} />
       <div className="mx-3 h-px bg-border" />
-      <Row place={PLACES[2]} />
+      <Row place={c} />
     </div>
   );
 }

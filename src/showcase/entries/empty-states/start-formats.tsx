@@ -115,7 +115,7 @@ export function FirstUseFormat() {
       <p role="status" className="text-sm text-muted-foreground">
         {projects.length === 0
           ? "프로젝트 0개 · 빈 화면이 첫걸음을 안내합니다."
-          : `프로젝트 ${projects.length}개 · 방금 만든 프로젝트: ${last.name}`}
+          : `프로젝트 ${projects.length}개 · 방금 만든 프로젝트: ${last?.name}`}
       </p>
     </div>
   );
@@ -247,7 +247,7 @@ export function AllDoneFormat() {
     const next = todos.map((t) => (t.id === todo.id ? { ...t, done } : t));
     setTodos(next);
     const left = next.filter((t) => !t.done);
-    if (done) setFocusTarget(left.length === 0 ? "title" : left[0].id);
+    if (done) setFocusTarget(left[0]?.id ?? "title");
     else setFocusTarget(todo.id);
   };
 

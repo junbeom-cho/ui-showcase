@@ -69,7 +69,9 @@ describe("entry", () => {
   });
 
   it("opens with each trick beside its honest twin", () => {
-    const States = darkPatternsEntry.examples[0].Demo;
+    const [gallery] = darkPatternsEntry.examples;
+    if (!gallery) throw new Error("no examples");
+    const States = gallery.Demo;
     render(<States />);
     const items = within(
       screen.getByRole("list", { name: "상태 모음" }),
@@ -84,8 +86,10 @@ describe("entry", () => {
       "가짜 마감 시계 (속임수)",
       "실제 마감일 (정직)",
     ]);
-    expect(within(items[0]).getByRole("checkbox")).toBeChecked();
-    expect(within(items[1]).getByRole("checkbox")).not.toBeChecked();
+    const [preChecked, unchecked] = items;
+    if (!preChecked || !unchecked) throw new Error("missing gallery items");
+    expect(within(preChecked).getByRole("checkbox")).toBeChecked();
+    expect(within(unchecked).getByRole("checkbox")).not.toBeChecked();
   });
 
   it("renders its preview and every example inside the example box", () => {

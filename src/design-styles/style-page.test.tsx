@@ -72,10 +72,12 @@ it("marks one trait on the dashboard while it is hovered", async () => {
   render(<StylePage style={neu} styles={designStyles} />);
   await openPanel();
   expect(screen.queryAllByTestId("anatomy-marker")).toHaveLength(0);
-  await user.hover(screen.getByText(neu.traits[1].title));
+  const trait = neu.traits[1];
+  if (!trait) throw new Error("neumorphism needs a second trait");
+  await user.hover(screen.getByText(trait.title));
   expect(screen.getAllByTestId("anatomy-marker")).toHaveLength(1);
   await user.click(screen.getByRole("switch", { name: "특징 번호 모두 표시" }));
-  await user.unhover(screen.getByText(neu.traits[1].title));
+  await user.unhover(screen.getByText(trait.title));
   expect(screen.getAllByTestId("anatomy-marker")).toHaveLength(
     neu.traits.length,
   );
