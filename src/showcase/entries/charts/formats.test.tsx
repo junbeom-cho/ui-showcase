@@ -354,6 +354,21 @@ describe("heatmap", () => {
     );
   });
 
+  it("arrow keys on the grid itself, between the cells, move nothing", async () => {
+    const u = user();
+    render(<HeatmapFormat />);
+    const grid = screen.getByRole("grid");
+    const tabStop = () =>
+      within(grid)
+        .getAllByRole("gridcell")
+        .filter((c) => c.getAttribute("tabindex") === "0");
+    const before = tabStop();
+    act(() => grid.focus());
+    await u.keyboard("{ArrowLeft}{Home}");
+    expect(document.activeElement).toBe(grid);
+    expect(tabStop()).toEqual(before);
+  });
+
   it("the table view has a row per week", async () => {
     const u = user();
     render(<HeatmapFormat />);

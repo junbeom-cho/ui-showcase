@@ -93,6 +93,14 @@ it("bursts where the stage is pressed and pops the card from its button", () => 
   expect(card?.style.transform).toBe("");
 });
 
+it("leaves a press on its button to the button's own burst, with no ring where it landed", () => {
+  const scene = fake.mount(animation);
+  frames(1);
+  pointer(celebrateButton(), "pointerdown", { x: 200, y: 150 });
+  frames(1);
+  expect(rings(scene.main().calls)).toEqual([]);
+});
+
 it("ignores presses while paused", () => {
   const scene = fake.mount(animation, { paused: true });
   frames(1);

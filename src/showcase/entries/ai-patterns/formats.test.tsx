@@ -443,6 +443,30 @@ it("attachment: files come in as removable chips, limits are told at once, then 
   expect(status()).toHaveTextContent("답변 완료");
 });
 
+it("attachment: the drop hint stays while a drag moves inside the chat and goes once it leaves", () => {
+  render(<AttachmentFormat />);
+  const chat = screen.getByRole("region", { name: "여행 도우미" });
+  const drop = chat.parentElement;
+  if (!drop) throw new Error("no drop target");
+  const hint = () => screen.queryByText("여기에 놓으면 첨부돼요");
+  // jsdom has no DragEvent; its MouseEvent base carries relatedTarget the same way
+  const leave = (relatedTarget: EventTarget | null) =>
+    fireEvent(
+      drop,
+      new MouseEvent("dragleave", { bubbles: true, relatedTarget }),
+    );
+
+  fireEvent.dragOver(drop);
+  leave(chat);
+  expect(hint()).toBeInTheDocument();
+  leave(document.body);
+  expect(hint()).toBeNull();
+  fireEvent.dragOver(drop);
+  // a drag that leaves the window has nowhere it went
+  leave(null);
+  expect(hint()).toBeNull();
+});
+
 it("agent steps: ticks off each tool step, shows what ran, and replays", async () => {
   const u = timedUser();
   render(<AgentStepsFormat />);

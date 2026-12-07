@@ -185,6 +185,9 @@ it("placement: side and align can change while the popover stays open", async ()
   expect(status()).toHaveTextContent(
     'side="left" align="end": 버튼 왼쪽에 열리고, 끝 쪽 가장자리를 맞춥니다.',
   );
+  // anywhere else outside still closes it
+  await u.click(status());
+  expect(screen.queryByRole("dialog")).toBeNull();
 });
 
 it("comparison: the popover keeps working inside, the dialog must be answered", async () => {

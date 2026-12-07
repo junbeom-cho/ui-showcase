@@ -1,4 +1,10 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
   AccordionView,
@@ -65,6 +71,47 @@ it("carousel: one slide at a time with arrows and dots", async () => {
   await u.click(screen.getByRole("button", { name: "12번째 장소로" }));
   expect(status()).toHaveTextContent("12 / 12");
   expect(screen.getByRole("button", { name: "다음 장소" })).toBeDisabled();
+});
+
+it("carousel: a swipe makes the slide nearest the middle current; a child that isn't an HTML element is skipped", async () => {
+  const u = user();
+  render(<CarouselView />);
+  const track = screen.getByRole("region", {
+    name: "추천 장소",
+  }).firstElementChild;
+  if (!(track instanceof HTMLElement)) throw new Error("no track");
+  // jsdom lays nothing out: slides 80px wide every 90px in a 100px-wide track
+  Array.from(track.children).forEach((slide, i) =>
+    Object.defineProperties(slide, {
+      offsetLeft: { value: i * 90 },
+      clientWidth: { value: 80 },
+    }),
+  );
+  Object.defineProperties(track, {
+    clientWidth: { value: 100 },
+    scrollLeft: { value: 0, writable: true },
+  });
+  const swipeTo = (left: number) => {
+    track.scrollLeft = left;
+    fireEvent.scroll(track);
+  };
+  const scrollTo = vi.fn();
+  track.scrollTo = scrollTo;
+
+  swipeTo(260); // the middle, 310, is the 4th slide's middle
+  expect(status()).toHaveTextContent("4 / 12");
+
+  // e.g. a node a browser extension put in the last slide's place
+  track.lastElementChild?.replaceWith(
+    document.createElementNS("http://www.w3.org/2000/svg", "svg"),
+  );
+  swipeTo(980);
+  expect(status()).toHaveTextContent("11 / 12");
+  await u.click(screen.getByRole("button", { name: "12번째 장소로" }));
+  expect(status()).toHaveTextContent("12 / 12");
+  expect(scrollTo).not.toHaveBeenCalled();
+  await u.click(screen.getByRole("button", { name: "1번째 장소로" }));
+  expect(scrollTo).toHaveBeenCalledWith({ left: -10, behavior: "smooth" });
 });
 
 it("table: sortable columns and row selection", async () => {
