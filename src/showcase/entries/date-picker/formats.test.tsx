@@ -103,8 +103,9 @@ it("time slots: taken and closed slots cannot be booked", async () => {
 
   await u.click(within(dates).getByRole("radio", { name: /11월 13일 \(금\)/ }));
   const free = within(times)
-    .getAllByRole("radio")
-    .find((slot) => !(slot as HTMLButtonElement).disabled)!;
+    .getAllByRole<HTMLButtonElement>("radio")
+    .find((slot) => !slot.disabled);
+  if (!free) throw new Error("no free time slot");
   await u.click(free);
   expect(status()).toHaveTextContent(`11월 13일 (금) ${free.textContent}`);
 });

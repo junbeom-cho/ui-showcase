@@ -19,6 +19,16 @@ import { cn } from "@/lib/utils";
 import { StateGrid } from "../state-grid";
 import type { ShowcaseEntry } from "../types";
 
+/** The option with this value; the lists are fixed, so a miss is a bug. */
+function byValue<T extends { value: string }>(
+  list: readonly T[],
+  value: string,
+) {
+  const option = list.find((x) => x.value === value);
+  if (!option) throw new Error(`unknown option: ${value}`);
+  return option;
+}
+
 // Items sit on graph paper, so give them a solid surface. "On" keeps shadcn's grey fill.
 const item = "bg-background";
 
@@ -219,7 +229,7 @@ function ToggleGroupSpecimen() {
 
 function Alignment() {
   const [align, setAlign] = useState("left");
-  const current = aligns.find((a) => a.value === align)!;
+  const current = byValue(aligns, align);
 
   return (
     <div className="flex w-full max-w-80 flex-col gap-3">
@@ -409,8 +419,7 @@ const requests = [
   { value: "door", label: "문 앞에 두기" },
   { value: "guard", label: "경비실에 맡기기" },
 ];
-const requestLabel = (value: string) =>
-  requests.find((r) => r.value === value)!.label;
+const requestLabel = (value: string) => byValue(requests, value).label;
 
 function WhichControl() {
   const id = useId();

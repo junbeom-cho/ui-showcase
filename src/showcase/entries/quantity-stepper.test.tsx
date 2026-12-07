@@ -4,8 +4,11 @@ import { filterEntries } from "../filter-entries";
 import { quantityStepperEntry } from "./quantity-stepper";
 
 const user = () => userEvent.setup();
-const demo = (title: string) =>
-  quantityStepperEntry.examples.find((x) => x.title === title)!.Demo;
+const demo = (title: string) => {
+  const example = quantityStepperEntry.examples.find((x) => x.title === title);
+  if (!example) throw new Error(`no example: ${title}`);
+  return example.Demo;
+};
 const status = () => screen.getByRole("status");
 const field = (name: string) => screen.getByRole("spinbutton", { name });
 const button = (name: string) => screen.getByRole("button", { name });

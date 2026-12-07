@@ -1,8 +1,74 @@
+// oxlint 표준 설정. 프로젝트 루트에 복사해 그 프로젝트의 파일로 쓴다.
+// 타입 기반 규칙은 oxlint-tsgolint가 필요하다(npm i -D oxlint oxlint-tsgolint). 린트 명령은 `oxlint --deny-warnings`로 경고도 실패로 본다.
+// typescript-eslint recommended-type-checked, eslint-plugin-react-hooks recommended, eslint-plugin-jsx-a11y recommended,
+// @eslint/js recommended의 규칙 중 oxlint에 있는 것을 켠다. 대부분은 correctness 범주에 들고, 나머지는 rules에 적었다.
+// React가 없는 프로젝트는 plugins에서 react, jsx-a11y를 지우고 rules의 react/, jsx-a11y/ 줄을 지운다.
+// 이 설정은 oxlint 1.96.0, oxlint-tsgolint 7.0.2009, TypeScript 7.0.2에서 확인했다.
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
+  // shadcn CLI가 만들고 다시 받으면 덮어쓰는 코드(AGENTS.md 예외)
+  "ignorePatterns": ["src/components/ui/**"],
+  "plugins": ["typescript", "react", "jsx-a11y", "import", "oxc"],
+  "categories": {
+    "correctness": "error"
+  },
+  "options": {
+    "typeAware": true
+  },
   "rules": {
+    // typescript-eslint recommended-type-checked 중 correctness 밖의 규칙
+    "typescript/ban-ts-comment": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/no-namespace": "error",
+    "typescript/no-require-imports": "error",
+    "typescript/no-unnecessary-type-assertion": "error",
+    "typescript/no-unnecessary-type-constraint": "error",
+    "typescript/no-unsafe-argument": "error",
+    "typescript/no-unsafe-assignment": "error",
+    "typescript/no-unsafe-call": "error",
+    "typescript/no-unsafe-enum-comparison": "error",
+    "typescript/no-unsafe-function-type": "error",
+    "typescript/no-unsafe-member-access": "error",
+    "typescript/no-unsafe-return": "error",
+    "typescript/only-throw-error": "error",
+    "typescript/prefer-promise-reject-errors": "error",
+    "typescript/require-await": "error",
+    "typescript/restrict-plus-operands": "error",
+    "no-array-constructor": "error",
+    "prefer-rest-params": "error",
+    "prefer-spread": "error",
+    // @eslint/js recommended 중 correctness 밖의 규칙(TypeScript가 검사해 typescript-eslint가 끄는 no-redeclare, no-undef는 뺀다)
+    "no-case-declarations": "error",
+    "no-empty": "error",
+    "no-fallthrough": "error",
+    "no-prototype-builtins": "error",
+    "no-regex-spaces": "error",
+    "no-unexpected-multiline": "error",
+    "preserve-caught-error": "error",
+    // 표준이 더한 규칙
+    "eqeqeq": ["error", "always", { "null": "ignore" }],
+    "no-var": "error",
+    "prefer-const": "error",
+    "no-console": "warn",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/switch-exhaustiveness-check": "error",
+    "import/no-default-export": "error",
+    // eslint-plugin-react-hooks recommended 중 correctness 밖의 규칙. 의존성 누락은 오류로 본다(react.dev 'Removing Effect Dependencies')
     "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+    "react/unsupported-syntax": "error",
+    "react/exhaustive-deps": "error",
+    // eslint-plugin-jsx-a11y의 recommended, strict 어디에도 없는 규칙
+    "jsx-a11y/prefer-tag-over-role": "off"
+  },
+  "overrides": [
+    {
+      // 도구가 default export를 요구하는 설정 파일
+      "files": ["*.config.ts", "*.config.mjs", "*.config.js"],
+      "rules": {
+        "import/no-default-export": "off"
+      }
+    }
+  ]
 }

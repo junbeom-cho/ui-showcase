@@ -22,8 +22,11 @@ beforeAll(() => {
 });
 
 const user = () => userEvent.setup();
-const demo = (title: string) =>
-  hoverCardEntry.examples.find((x) => x.title === title)!.Demo;
+const demo = (title: string) => {
+  const example = hoverCardEntry.examples.find((x) => x.title === title);
+  if (!example) throw new Error(`no example: ${title}`);
+  return example.Demo;
+};
 const status = () => screen.getByRole("status");
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

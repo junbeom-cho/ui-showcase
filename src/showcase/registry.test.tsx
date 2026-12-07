@@ -4,7 +4,11 @@ import { filterEntries } from "./filter-entries";
 import { entries } from "./registry";
 
 const ids = () => entries.map((e) => e.id);
-const byId = (id: string) => entries.find((e) => e.id === id)!;
+const byId = (id: string) => {
+  const entry = entries.find((e) => e.id === id);
+  if (!entry) throw new Error(`no entry ${id}`);
+  return entry;
+};
 
 it("has all 49 components with unique kebab-case ids and non-empty text", () => {
   expect(entries).toHaveLength(49);
@@ -88,10 +92,13 @@ it("shows every button state, pinning the pointer and keyboard ones", () => {
     "오류",
     "선택됨",
   ]);
-  const button = (label: string) =>
-    items
-      .find((li) => li.lastElementChild?.textContent === label)!
-      .querySelector("button")!;
+  const button = (label: string) => {
+    const found = items
+      .find((li) => li.lastElementChild?.textContent === label)
+      ?.querySelector("button");
+    if (!found) throw new Error(`no button labelled ${label}`);
+    return found;
+  };
   expect(button("호버")).toHaveAttribute("data-demo-state", "hover");
   expect(button("눌림")).toHaveAttribute("data-demo-state", "hover active");
   expect(button("포커스")).toHaveAttribute("data-demo-state", "focus");

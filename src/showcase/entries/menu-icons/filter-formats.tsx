@@ -158,7 +158,8 @@ const SORTS: {
 /** 08. Left-aligned lines stepping down: opens the sort order. */
 export function StairsFormat() {
   const [sortId, setSortId] = useState("new");
-  const sort = SORTS.find((s) => s.id === sortId)!;
+  const sort = SORTS.find((s) => s.id === sortId);
+  if (!sort) return null;
   const sorted = [...PRODUCTS].sort(sort.compare);
 
   return (

@@ -3,8 +3,11 @@ import userEvent from "@testing-library/user-event";
 import { toggleGroupEntry } from "./toggle-group";
 
 const user = () => userEvent.setup();
-const demo = (title: string) =>
-  toggleGroupEntry.examples.find((x) => x.title === title)!.Demo;
+const demo = (title: string) => {
+  const example = toggleGroupEntry.examples.find((x) => x.title === title);
+  if (!example) throw new Error(`no example: ${title}`);
+  return example.Demo;
+};
 const status = () => screen.getByRole("status");
 const cells = () => [
   ...screen

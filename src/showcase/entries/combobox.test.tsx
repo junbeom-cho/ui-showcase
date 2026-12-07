@@ -17,8 +17,11 @@ beforeAll(() => {
 });
 
 const user = () => userEvent.setup();
-const demo = (title: string) =>
-  comboboxEntry.examples.find((x) => x.title === title)!.Demo;
+const demo = (title: string) => {
+  const example = comboboxEntry.examples.find((x) => x.title === title);
+  if (!example) throw new Error(`no example: ${title}`);
+  return example.Demo;
+};
 const status = () => screen.getByRole("status");
 const optionNames = () =>
   screen.queryAllByRole("option").map((o) => o.textContent);

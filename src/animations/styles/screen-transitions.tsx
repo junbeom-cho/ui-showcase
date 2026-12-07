@@ -175,6 +175,7 @@ function ScreenTransitionsScene({ params, paused, thumb }: SceneProps) {
               key={r.name}
               type="button"
               tabIndex={thumb ? -1 : 0}
+              aria-label={`${r.name} ${r.area}`}
               onClick={() => go(true, true, i)}
               className="absolute inset-x-0 flex items-center gap-[4%] px-[5%] text-left outline-none focus-visible:bg-neutral-100"
               style={{ top: `${HEADER + i * ROW_H}%`, height: `${ROW_H}%` }}

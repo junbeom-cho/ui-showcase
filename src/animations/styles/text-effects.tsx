@@ -3,6 +3,10 @@ import { seeded } from "../engine/noise";
 import { useLoop } from "../engine/use-loop";
 import type { AnimationStyle, SceneProps } from "../types";
 
+/** user-perceived characters, so emoji and combined letters stay whole */
+const graphemes = (text: string) =>
+  Array.from(new Intl.Segmenter().segment(text), (g) => g.segment);
+
 const SENTENCES = [
   "안녕하세요, 반갑습니다",
   "한 글자씩 또박또박",
@@ -67,7 +71,7 @@ function keystrokes(text: string): string[] {
 function typewriter(time: number, sentences: string[], rate: number) {
   const plans = sentences.map((s) => {
     const strokes = keystrokes(s);
-    const chars = [...s];
+    const chars = graphemes(s);
     const type = strokes.length / rate;
     const erase = chars.length / (rate * DELETE_RATE);
     return {
@@ -115,7 +119,7 @@ function scramble(time: number, phrases: string[], length: number): Glyph[] {
   const per = length + SETTLE_HOLD;
   const index = Math.floor(time / per) % phrases.length;
   const t = time % per;
-  const chars = [...(phrases[index] ?? "")].slice(0, MAX_CHARS);
+  const chars = graphemes(phrases[index] ?? "").slice(0, MAX_CHARS);
   const n = chars.length;
   const bucket = Math.floor(time * 18);
   return chars.map((ch, i): Glyph => {

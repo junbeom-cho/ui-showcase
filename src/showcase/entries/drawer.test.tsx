@@ -15,7 +15,7 @@ beforeAll(() => {
   for (const [name, stub] of Object.entries(stubs)) {
     if (typeof proto[name] !== "function") proto[name] = stub;
   }
-  window.scrollTo = (() => {}) as typeof window.scrollTo;
+  window.scrollTo = () => {};
 
   // vaul slides the drawer out with a CSS animation that jsdom never plays, so Radix would
   // keep the closed drawer (and the aria-hidden page behind it) waiting for animationend.
@@ -26,8 +26,11 @@ beforeAll(() => {
 });
 
 const user = () => userEvent.setup();
-const demo = (title: string) =>
-  drawerEntry.examples.find((x) => x.title === title)!.Demo;
+const demo = (title: string) => {
+  const example = drawerEntry.examples.find((x) => x.title === title);
+  if (!example) throw new Error(`no example: ${title}`);
+  return example.Demo;
+};
 // While a modal drawer is open, Radix hides the page behind it from the accessibility tree.
 const status = () => screen.getByRole("status", { hidden: true });
 const gone = (name: string) =>

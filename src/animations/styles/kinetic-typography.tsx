@@ -8,6 +8,10 @@ const SECONDS_PER_MOVE = 4;
 
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
+/** user-perceived characters, so emoji and combined letters stay whole */
+const graphemes = (text: string) =>
+  Array.from(new Intl.Segmenter().segment(text), (g) => g.segment);
+
 /**
  * Each letter is its own span whose transform is set every frame. The three moves
  * take turns and blend into each other, so the text never snaps.
@@ -17,7 +21,7 @@ function KineticTypographyScene({ params, paused, thumb }: SceneProps) {
   const box = useRef<HTMLDivElement>(null);
   const letters = useRef<(HTMLSpanElement | null)[]>([]);
   const label = useRef<HTMLSpanElement>(null);
-  const chars = [...text];
+  const chars = graphemes(text);
 
   useLoop(
     box,

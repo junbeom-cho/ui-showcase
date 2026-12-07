@@ -31,7 +31,7 @@ beforeEach(() => {
     right: 240,
     bottom: 400,
     toJSON: () => ({}),
-  } as DOMRect);
+  });
 });
 afterEach(() => {
   vi.restoreAllMocks();
@@ -164,7 +164,9 @@ it("tap: counts taps and misses, and widens the small target", () => {
   render(<TapFormat />);
   fireEvent.click(screen.getByRole("button", { name: "좋아요" }));
   expect(status()).toHaveTextContent("좋아요 1 · 저장 0 · 빗나감 0");
-  fireEvent.click(screen.getByRole("button", { name: "저장" }).parentElement!);
+  const saveRow = screen.getByRole("button", { name: "저장" }).parentElement;
+  if (!saveRow) throw new Error("no row around 저장");
+  fireEvent.click(saveRow);
   expect(status()).toHaveTextContent("빗나감 1");
   fireEvent.click(screen.getByRole("switch"));
   fireEvent.click(screen.getByRole("button", { name: "저장" }));
@@ -174,19 +176,26 @@ it("tap: counts taps and misses, and widens the small target", () => {
 it("long press: holding opens the menu, moving cancels it, ⋯ opens it from the keyboard", () => {
   vi.useFakeTimers();
   render(<LongPressFormat />);
-  const row = screen.getByText("회의 메모").closest("button")!;
+  const row = screen.getByText("회의 메모").closest("button");
+  if (!row) throw new Error("no 회의 메모 row");
 
   down(row, 50, 50);
-  act(() => vi.advanceTimersByTime(300));
+  act(() => {
+    vi.advanceTimersByTime(300);
+  });
   expect(screen.queryByRole("menu")).toBeNull();
   move(row, 50, 80);
-  act(() => vi.advanceTimersByTime(500));
+  act(() => {
+    vi.advanceTimersByTime(500);
+  });
   expect(screen.queryByRole("menu")).toBeNull();
   expect(status()).toHaveTextContent("취소");
   up(row, 50, 80);
 
   down(row, 50, 50);
-  act(() => vi.advanceTimersByTime(500));
+  act(() => {
+    vi.advanceTimersByTime(500);
+  });
   up(row, 50, 50);
   const menu = screen.getByRole("menu", { name: "‘회의 메모’ 메뉴" });
   expect(within(menu).getAllByRole("menuitem")[0]).toHaveFocus();
@@ -209,7 +218,9 @@ it("swipe: a long drag or the buttons and keys turn the card; a short slow drag 
   expect(status()).toHaveTextContent("2 / 4");
   expect(status()).toHaveTextContent("덜 밀어 제자리로");
   fireEvent.click(screen.getByRole("button", { name: "다음 카드" }));
-  fireEvent.keyDown(carousel, { key: "ArrowRight" });
+  fireEvent.keyDown(screen.getByRole("tab", { name: "3번 카드" }), {
+    key: "ArrowRight",
+  });
   expect(status()).toHaveTextContent("4 / 4");
   expect(screen.getByRole("button", { name: "다음 카드" })).toBeDisabled();
 });
@@ -217,21 +228,31 @@ it("swipe: a long drag or the buttons and keys turn the card; a short slow drag 
 it("swipe to delete: past half deletes with undo, a short slide opens the button, Delete works too", () => {
   vi.useFakeTimers();
   render(<SwipeToDeleteFormat />);
-  const row = (text: string) => screen.getByText(text).closest("button")!;
+  const row = (text: string) => {
+    const button = screen.getByText(text).closest("button");
+    if (!button) throw new Error(`no row: ${text}`);
+    return button;
+  };
 
   stroke(row("회의 자료 공유드려요"), [200, 20], [40, 20]);
-  act(() => vi.advanceTimersByTime(200));
+  act(() => {
+    vi.advanceTimersByTime(200);
+  });
   expect(screen.queryByText("회의 자료 공유드려요")).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "되돌리기" }));
   expect(screen.getByText("회의 자료 공유드려요")).toBeInTheDocument();
 
   stroke(row("주말에 등산 갈래?"), [200, 20], [140, 20]);
   fireEvent.click(screen.getByRole("button", { name: "삭제" }));
-  act(() => vi.advanceTimersByTime(200));
+  act(() => {
+    vi.advanceTimersByTime(200);
+  });
   expect(screen.queryByText("주말에 등산 갈래?")).toBeNull();
 
   fireEvent.keyDown(row("사진 보냈어요"), { key: "Delete" });
-  act(() => vi.advanceTimersByTime(200));
+  act(() => {
+    vi.advanceTimersByTime(200);
+  });
   expect(screen.queryByText("사진 보냈어요")).toBeNull();
   expect(status()).toHaveTextContent("Delete 키");
 });
@@ -260,7 +281,7 @@ it("drag: the handle carries a row, ↑↓ moves it from the keyboard", () => {
 
 it("pinch: two fingers, Shift-drag, ctrl+wheel and buttons all zoom", () => {
   render(<PinchFormat />);
-  const photo = screen.getByRole("group", { name: /확대할 사진/ });
+  const photo = screen.getByRole("slider", { name: /확대할 사진/ });
 
   down(photo, 100, 200);
   down(photo, 140, 200, { pointerId: 2 });
@@ -301,7 +322,9 @@ it("double tap: two quick taps like the photo, one tap waits before it acts", ()
     "aria-pressed",
     "false",
   );
-  act(() => vi.advanceTimersByTime(300));
+  act(() => {
+    vi.advanceTimersByTime(300);
+  });
   expect(screen.getByRole("button", { name: "사진 정보" })).toHaveAttribute(
     "aria-pressed",
     "true",
@@ -316,19 +339,24 @@ it("double tap: two quick taps like the photo, one tap waits before it acts", ()
 it("pull to refresh: a long pull loads 3 new deals, a short one cancels", () => {
   vi.useFakeTimers();
   render(<PullToRefreshFormat />);
-  const list = screen.getByText("드립 포트 15%").closest("ul")!.parentElement!;
+  const list = screen.getByText("드립 포트 15%").closest("ul")?.parentElement;
+  if (!list) throw new Error("no deal list");
 
   stroke(list, [100, 50], [100, 90]);
   expect(status()).toHaveTextContent("덜 당겨서 취소");
 
   stroke(list, [100, 50], [100, 250]);
   expect(status()).toHaveTextContent("불러오는 중");
-  act(() => vi.advanceTimersByTime(1200));
+  act(() => {
+    vi.advanceTimersByTime(1200);
+  });
   expect(status()).toHaveTextContent("새 특가 3개를 불러옴 (당겨서)");
   expect(screen.getAllByText("새로")).toHaveLength(3);
 
   fireEvent.click(screen.getByRole("button", { name: "새로고침" }));
-  act(() => vi.advanceTimersByTime(1200));
+  act(() => {
+    vi.advanceTimersByTime(1200);
+  });
   expect(status()).toHaveTextContent("(새로고침 버튼)");
 });
 

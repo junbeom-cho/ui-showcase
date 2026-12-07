@@ -40,8 +40,7 @@ const signed = (n: number, unit: string) =>
 const monthName = (d: MonthValue) => `${d.year}년 ${d.month}월`;
 
 /** The month before `d` in the full data, if there is one. */
-const previousOf = (d: MonthValue) =>
-  VISITS[VISITS.indexOf(d) - 1] as MonthValue | undefined;
+const previousOf = (d: MonthValue) => VISITS[VISITS.indexOf(d) - 1];
 
 /** Draws a bar with a 4px rounded top and a square foot on the baseline. */
 function Bar({ x, width, top }: { x: string; width: string; top: number }) {

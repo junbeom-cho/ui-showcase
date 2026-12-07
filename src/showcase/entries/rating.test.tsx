@@ -3,9 +3,17 @@ import userEvent from "@testing-library/user-event";
 import { ratingEntry } from "./rating";
 
 const user = () => userEvent.setup();
-const demo = (title: string) =>
-  ratingEntry.examples.find((x) => x.title === title)!.Demo;
+const demo = (title: string) => {
+  const example = ratingEntry.examples.find((x) => x.title === title);
+  if (!example) throw new Error(`no example: ${title}`);
+  return example.Demo;
+};
 const status = () => screen.getByRole("status");
+const labelOf = (el: HTMLElement) => {
+  const label = el.closest("label");
+  if (!label) throw new Error("no label");
+  return label;
+};
 const fills = (group: HTMLElement) =>
   [...group.querySelectorAll('[data-slot="rating-item"]')].map((el) =>
     el.getAttribute("data-fill"),
@@ -130,14 +138,14 @@ it("leave a rating: hover previews, a click sets it, arrow keys move it, clear e
     within(group).getByRole("radio", { name: `${n}점` });
   expect(status()).toHaveTextContent("아직 고르지 않았습니다.");
 
-  await u.hover(star(2).closest("label")!);
+  await u.hover(labelOf(star(2)));
   expect(fills(group)).toEqual(["preview", "preview", "off", "off", "off"]);
   expect(screen.getByText("그저 그래요")).toBeInTheDocument();
   expect(status()).toHaveTextContent("아직 고르지 않았습니다."); // only a preview
   await u.unhover(group);
   expect(fills(group)).toEqual(["off", "off", "off", "off", "off"]);
 
-  await u.click(star(4).closest("label")!);
+  await u.click(labelOf(star(4)));
   expect(star(4)).toBeChecked();
   expect(status()).toHaveTextContent("고른 별점: 4점 (좋아요)");
   expect(star(4)).toHaveFocus();

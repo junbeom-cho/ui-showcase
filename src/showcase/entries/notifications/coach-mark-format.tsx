@@ -70,7 +70,7 @@ export function CoachMarkFormat() {
     screenHeight: 0,
   });
   const screenRef = useRef<HTMLDivElement>(null);
-  const bubbleRef = useRef<HTMLDivElement>(null);
+  const bubbleRef = useRef<HTMLDialogElement>(null);
   const replayRef = useRef<HTMLButtonElement>(null);
   const targets = useRef<Partial<Record<Target, HTMLElement | null>>>({});
   const target = (name: Target) => (el: HTMLElement | null) => {
@@ -198,15 +198,15 @@ export function CoachMarkFormat() {
                   height: spot.height,
                 }}
               />
-              <div
+              <dialog
+                open
                 ref={bubbleRef}
-                role="dialog"
                 aria-modal="true"
                 aria-labelledby={`${id}-title`}
                 aria-describedby={`${id}-body`}
                 tabIndex={-1}
                 onKeyDown={onKeyDown}
-                className="absolute inset-x-3 flex flex-col gap-2 rounded-xl bg-popover p-3 text-popover-foreground shadow-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="absolute inset-x-3 flex w-auto flex-col gap-2 rounded-xl bg-popover p-3 text-popover-foreground shadow-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
                 style={
                   current.place === "below"
                     ? { top: spot.top + spot.height + 12 }
@@ -260,7 +260,7 @@ export function CoachMarkFormat() {
                     {step === STEPS.length - 1 ? "시작하기" : "다음"}
                   </Button>
                 </div>
-              </div>
+              </dialog>
             </div>
           )}
         </div>

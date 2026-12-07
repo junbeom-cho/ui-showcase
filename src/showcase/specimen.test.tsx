@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import { BreadcrumbLink } from "@/components/ui/breadcrumb";
 import { Specimen } from "./specimen";
 
 it("renders its children", () => {
@@ -13,7 +14,7 @@ it("renders its children", () => {
 it('keeps "#" demo links from navigating away', () => {
   render(
     <Specimen>
-      <a href="#">3</a>
+      <BreadcrumbLink href="#">3</BreadcrumbLink>
     </Specimen>,
   );
   expect(fireEvent.click(screen.getByRole("link", { name: "3" }))).toBe(false);

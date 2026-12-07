@@ -336,7 +336,7 @@ function FormSelect() {
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setTried(true);
-    setSent(topic ? topics.find((t) => t.value === topic)!.label : null);
+    setSent(topics.find((t) => t.value === topic)?.label ?? null);
   };
 
   return (

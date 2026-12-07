@@ -282,7 +282,7 @@ function SectionNav({
           onNavigate={onNavigate}
         />
       );
-    default:
+    case "components":
       return (
         <ComponentNav entries={entries} route={route} onNavigate={onNavigate} />
       );
@@ -365,7 +365,7 @@ export function AppHeader({
         <SheetContent side="left" className="w-72 overflow-y-auto bg-paper p-5">
           <SheetHeader className="p-0">
             <SheetTitle>
-              {SECTIONS.find((s) => s.id === section)!.listTitle}
+              {SECTIONS.find((s) => s.id === section)?.listTitle}
             </SheetTitle>
             <SheetDescription className="sr-only">목록과 검색</SheetDescription>
           </SheetHeader>

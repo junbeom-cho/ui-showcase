@@ -399,7 +399,8 @@ it("attachment: files come in as removable chips, limits are told at once, then 
 
   await u.click(samples.getByRole("button", { name: "여행-영수증.pdf" }));
   const picker =
-    container.querySelector<HTMLInputElement>('input[type="file"]')!;
+    container.querySelector<HTMLInputElement>('input[type="file"]');
+  if (!picker) throw new Error("no file input");
   await u.upload(
     picker,
     new File(["메모"], "메모.txt", { type: "text/plain" }),
@@ -416,7 +417,8 @@ it("attachment: files come in as removable chips, limits are told at once, then 
   // dropping on the chat attaches too
   const drop = screen.getByRole("region", {
     name: "여행 도우미",
-  }).parentElement!;
+  }).parentElement;
+  if (!drop) throw new Error("no drop target");
   fireEvent.dragOver(drop);
   expect(screen.getByText("여기에 놓으면 첨부돼요")).toBeInTheDocument();
   fireEvent.drop(drop, {

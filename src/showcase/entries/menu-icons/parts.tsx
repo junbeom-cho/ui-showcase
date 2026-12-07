@@ -152,8 +152,11 @@ export const MENU_ICONS: MenuIconInfo[] = [
   },
 ];
 
-export const menuIcon = (id: string) =>
-  MENU_ICONS.find((icon) => icon.id === id)!;
+export const menuIcon = (id: string) => {
+  const icon = MENU_ICONS.find((each) => each.id === id);
+  if (!icon) throw new Error(`unknown menu icon: ${id}`);
+  return icon;
+};
 
 /**
  * An icon-only button. The name comes from `label` (what it does), not the glyph's nickname;

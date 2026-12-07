@@ -1,4 +1,10 @@
-import { useRef, useState, type PointerEvent } from "react";
+import {
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type PointerEvent,
+} from "react";
 import { ChevronLeftIcon, ChevronRightIcon, Trash2Icon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ContentSketch } from "../navigation-patterns/frames";
@@ -77,11 +83,23 @@ export function SwipeFormat() {
   const [dx, setDx] = useState(0);
   const [note, setNote] = useState("");
   const track = useRef<Track | null>(null);
+  const dots = useRef<(HTMLButtonElement | null)[]>([]);
+  const id = useId();
   const last = SLIDES.length - 1;
 
   const go = (to: number, how: string) => {
     setIndex(clamp(to, 0, last));
     setNote(how);
+  };
+  // the dots are a tablist: ←→ turn the card and keep the focus on its dot
+  const onDotKey = (e: KeyboardEvent<HTMLButtonElement>) => {
+    const steps: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
+    const step = steps[e.key];
+    if (step === undefined) return;
+    e.preventDefault();
+    const to = clamp(index + step, 0, last);
+    go(to, step > 0 ? "→ 키" : "← 키");
+    dots.current[to]?.focus();
   };
 
   const onPointerMove = (e: PointerEvent<HTMLElement>) => {
@@ -143,12 +161,7 @@ export function SwipeFormat() {
         <div
           role="region"
           aria-roledescription="캐러셀"
-          aria-label="특가 카드, ←→ 키로 넘기기"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === "ArrowRight") go(index + 1, "→ 키");
-            else if (e.key === "ArrowLeft") go(index - 1, "← 키");
-          }}
+          aria-label="특가 카드"
           onPointerDown={(e) => {
             if (e.button === 0) track.current = startTrack(e);
           }}
@@ -172,7 +185,8 @@ export function SwipeFormat() {
             {SLIDES.map((s, i) => (
               <div
                 key={s.title}
-                role="group"
+                id={`${id}-slide-${i}`}
+                role="tabpanel"
                 aria-roledescription="슬라이드"
                 aria-label={`${i + 1} / ${SLIDES.length}`}
                 aria-hidden={i !== index}
@@ -187,13 +201,24 @@ export function SwipeFormat() {
             ))}
           </div>
         </div>
-        <div className="flex justify-center">
+        <div
+          role="tablist"
+          aria-label="카드 고르기, ←→ 키로 넘기기"
+          className="flex justify-center"
+        >
           {SLIDES.map((s, i) => (
             <button
               key={s.title}
+              ref={(el) => {
+                dots.current[i] = el;
+              }}
               type="button"
+              role="tab"
               aria-label={`${i + 1}번 카드`}
-              aria-current={i === index || undefined}
+              aria-selected={i === index}
+              aria-controls={`${id}-slide-${i}`}
+              tabIndex={i === index ? 0 : -1}
+              onKeyDown={onDotKey}
               onClick={() => go(i, "점 누름")}
               className="group grid size-6 place-items-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
             >

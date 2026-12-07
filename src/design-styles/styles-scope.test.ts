@@ -1,8 +1,8 @@
-const files = import.meta.glob("./styles/*.css", {
+const files = import.meta.glob<string>("./styles/*.css", {
   query: "?raw",
   import: "default",
   eager: true,
-}) as Record<string, string>;
+});
 
 const stripComments = (css: string) =>
   css.replace(/\/\*[\s\S]*?\*\//g, "").trim();
@@ -42,7 +42,11 @@ function ruleSelectors(css: string): string[] {
 const styleFiles = Object.entries(files).filter(
   ([path]) => !path.endsWith("/index.css"),
 );
-const idOf = (path: string) => /styles\/(.+)\.css$/.exec(path)![1];
+const idOf = (path: string) => {
+  const id = /styles\/(.+)\.css$/.exec(path)?.[1];
+  if (id === undefined) throw new Error(`not a style file: ${path}`);
+  return id;
+};
 
 it("has a CSS file for each of the 15 styles", () => {
   expect(styleFiles).toHaveLength(15);

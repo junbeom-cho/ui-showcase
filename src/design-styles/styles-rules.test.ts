@@ -1,8 +1,8 @@
-const files = import.meta.glob("./styles/*.css", {
+const files = import.meta.glob<string>("./styles/*.css", {
   query: "?raw",
   import: "default",
   eager: true,
-}) as Record<string, string>;
+});
 
 /** Declarations of the rule whose selector list is exactly `selector`. */
 function declarations(

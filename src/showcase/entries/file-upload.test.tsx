@@ -3,13 +3,19 @@ import userEvent from "@testing-library/user-event";
 import { fileUploadEntry } from "./file-upload";
 
 const user = () => userEvent.setup();
-const demo = (title: string) =>
-  fileUploadEntry.examples.find((x) => x.title === title)!.Demo;
+const demo = (title: string) => {
+  const example = fileUploadEntry.examples.find((x) => x.title === title);
+  if (!example) throw new Error(`no example: ${title}`);
+  return example.Demo;
+};
 const status = () => screen.getByRole("status");
 const PICK = "파일을 끌어다 놓거나 눌러서 고르세요";
-const picker = () => screen.getByLabelText(PICK) as HTMLInputElement;
-const zoneOf = (input: HTMLElement) =>
-  input.closest('[data-slot="file-upload-dropzone"]')!;
+const picker = () => screen.getByLabelText<HTMLInputElement>(PICK);
+const zoneOf = (input: HTMLElement) => {
+  const zone = input.closest('[data-slot="file-upload-dropzone"]');
+  if (!zone) throw new Error("no dropzone");
+  return zone;
+};
 const names = (list: HTMLElement) =>
   within(list)
     .getAllByRole("listitem")
@@ -24,11 +30,12 @@ function file(name: string, type: string, size?: number) {
 const drop = (target: Element, files: File[]) =>
   fireEvent.drop(target, { dataTransfer: { files, types: ["Files"] } });
 
+// jsdom has no blob: URLs
+const revokeObjectURL = vi.fn();
 beforeAll(() => {
-  // jsdom has no blob: URLs
   let made = 0;
   URL.createObjectURL = vi.fn(() => `blob:preview-${++made}`);
-  URL.revokeObjectURL = vi.fn();
+  URL.revokeObjectURL = revokeObjectURL;
 });
 
 it("is an input findable as a dropzone or file input", () => {
@@ -193,7 +200,7 @@ it("image preview: a chosen photo gets a blob thumbnail that is freed on removal
 
   const url = thumb.getAttribute("src");
   await u.click(screen.getByRole("button", { name: "고양이.png 삭제" }));
-  expect(URL.revokeObjectURL).toHaveBeenCalledWith(url);
+  expect(revokeObjectURL).toHaveBeenCalledWith(url);
   expect(screen.queryByRole("img", { name: "고양이.png" })).toBeNull();
 
   drop(zoneOf(picker()), [
@@ -256,7 +263,9 @@ it("upload progress: each file moves on its own, and a canceled one can start ag
     expect(status()).toHaveTextContent("올리는 중 3 · 완료 0 · 취소 0");
     expect(bar("회의록.pdf")).toHaveAttribute("aria-valuenow", "0");
 
-    act(() => vi.advanceTimersByTime(400));
+    act(() => {
+      vi.advanceTimersByTime(400);
+    });
     // the small file runs ahead of the big one
     expect(
       Number(bar("회의록.pdf").getAttribute("aria-valuenow")),
@@ -267,7 +276,9 @@ it("upload progress: each file moves on its own, and a canceled one can start ag
     await u.click(
       screen.getByRole("button", { name: "발표 자료.pptx 올리기 취소" }),
     );
-    act(() => vi.advanceTimersByTime(2000));
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
     expect(status()).toHaveTextContent("올리는 중 0 · 완료 2 · 취소 1");
     expect(screen.queryByRole("progressbar")).toBeNull();
     expect(screen.getByText("발표 자료.pptx").closest("li")).toHaveAttribute(
@@ -279,7 +290,9 @@ it("upload progress: each file moves on its own, and a canceled one can start ag
       screen.getByRole("button", { name: "발표 자료.pptx 다시 올리기" }),
     );
     expect(bar("발표 자료.pptx")).toHaveAttribute("aria-valuenow", "0");
-    act(() => vi.advanceTimersByTime(4000));
+    act(() => {
+      vi.advanceTimersByTime(4000);
+    });
     expect(status()).toHaveTextContent("올리는 중 0 · 완료 3 · 취소 0");
   } finally {
     vi.useRealTimers();

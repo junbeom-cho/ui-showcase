@@ -18,14 +18,18 @@ import { cn } from "@/lib/utils";
 import { BrowserFrame, ContentSketch } from "./frames";
 import { Logo, navItemClass, stay, useScrollDirection } from "./parts";
 
-const SECTIONS = [
+type Section = { id: string; label: string; path: string };
+
+const SECTIONS: [Section, ...Section[]] = [
   { id: "info", label: "상세 정보", path: "" },
   { id: "reviews", label: "리뷰 128", path: "/reviews" },
   { id: "qna", label: "문의", path: "/qna" },
   { id: "delivery", label: "배송·교환", path: "/delivery" },
 ];
 
-const SETTINGS_TABS = [
+type SettingsTab = { id: string; label: string; lines: number };
+
+const SETTINGS_TABS: [SettingsTab, ...SettingsTab[]] = [
   { id: "general", label: "일반", lines: 3 },
   { id: "alerts", label: "알림", lines: 4 },
   { id: "privacy", label: "개인정보", lines: 2 },
@@ -39,12 +43,14 @@ export function TabNavFormat() {
   const [note, setNote] = useState(
     "위는 주소가 바뀌는 탭 내비게이션, 아래는 주소가 그대로인 탭입니다.",
   );
-  const current = SECTIONS.find((s) => s.id === history[history.length - 1])!;
+  const sectionOf = (id: string | undefined) =>
+    SECTIONS.find((s) => s.id === id) ?? SECTIONS[0];
+  const current = sectionOf(history.at(-1));
   const url = `shop.example/products/12${current.path}`;
 
   const go = (id: string) => {
     if (id === current.id) return;
-    const next = SECTIONS.find((s) => s.id === id)!;
+    const next = sectionOf(id);
     setHistory((h) => [...h, id]);
     setNote(
       `링크 ‘${next.label}’: 주소가 /products/12${next.path}로 바뀌었습니다. 뒤로 가기로 돌아올 수 있어요.`,
@@ -52,7 +58,7 @@ export function TabNavFormat() {
   };
 
   const back = () => {
-    const prev = SECTIONS.find((s) => s.id === history[history.length - 2])!;
+    const prev = sectionOf(history.at(-2));
     setHistory((h) => h.slice(0, -1));
     setNote(`뒤로 가기: ‘${prev.label}’ 페이지로 돌아왔습니다.`);
   };
@@ -79,7 +85,7 @@ export function TabNavFormat() {
               {SECTIONS.map((s) => (
                 <li key={s.id}>
                   <a
-                    href="#"
+                    href={`#${s.id}`}
                     aria-current={s.id === current.id ? "page" : undefined}
                     onClick={(event) => {
                       stay(event);
@@ -120,7 +126,8 @@ export function TabNavFormat() {
             value={panel}
             onValueChange={(v) => {
               setPanel(v);
-              const tab = SETTINGS_TABS.find((t) => t.id === v)!;
+              const tab =
+                SETTINGS_TABS.find((t) => t.id === v) ?? SETTINGS_TABS[0];
               setNote(
                 `탭 ‘${tab.label}’: 같은 페이지에서 내용만 바꿨습니다. 주소와 방문 기록은 그대로예요.`,
               );
@@ -230,7 +237,7 @@ export function OverflowMenuFormat() {
                 {shown.map((c) => (
                   <li key={c} className="w-16 shrink-0">
                     <a
-                      href="#"
+                      href={`#${c}`}
                       aria-current={c === current ? "page" : undefined}
                       onClick={(event) => {
                         stay(event);

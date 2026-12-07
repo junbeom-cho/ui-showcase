@@ -23,6 +23,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
+import { hrefFor } from "../route";
 import { StateGrid } from "../state-grid";
 import type { ShowcaseEntry } from "../types";
 
@@ -107,7 +108,7 @@ function UserLink({
   return (
     <HoverCard openDelay={300} closeDelay={200} onOpenChange={onOpenChange}>
       <HoverCardTrigger asChild>
-        <a href="#" className={linkClass} {...link}>
+        <a href={hrefFor("hover-card")} className={linkClass} {...link}>
           @{user.handle}
         </a>
       </HoverCardTrigger>
@@ -281,7 +282,12 @@ function LinkPreview() {
               onOpenChange={follow(article)}
             >
               <HoverCardTrigger asChild>
-                <a href="#" className={cn(linkClass, "font-normal")}>
+                <a
+                  href={`https://${article.url}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={cn(linkClass, "font-normal")}
+                >
                   {article.url}
                 </a>
               </HoverCardTrigger>
@@ -329,7 +335,10 @@ function Delays() {
               onOpenChange={(open) => open && setLast(d.open)}
             >
               <HoverCardTrigger asChild>
-                <a href="#" className={cn(linkClass, "text-sm")}>
+                <a
+                  href={hrefFor("hover-card")}
+                  className={cn(linkClass, "text-sm")}
+                >
                   {d.open}ms
                 </a>
               </HoverCardTrigger>

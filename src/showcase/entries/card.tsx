@@ -270,6 +270,7 @@ function SelectableCards() {
             type="button"
             role="radio"
             aria-checked={checked}
+            aria-label={`${plan.name} · ${plan.price} · ${plan.note}`}
             onClick={() => setSelected(plan.id)}
             className="rounded-xl text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >

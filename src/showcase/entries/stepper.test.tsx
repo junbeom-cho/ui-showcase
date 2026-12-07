@@ -3,8 +3,11 @@ import userEvent from "@testing-library/user-event";
 import { stepperEntry } from "./stepper";
 
 const user = () => userEvent.setup();
-const demo = (title: string) =>
-  stepperEntry.examples.find((x) => x.title === title)!.Demo;
+const demo = (title: string) => {
+  const example = stepperEntry.examples.find((x) => x.title === title);
+  if (!example) throw new Error(`no example: ${title}`);
+  return example.Demo;
+};
 const status = () => screen.getByRole("status");
 const children = (list: HTMLElement) => [
   ...list.querySelectorAll<HTMLElement>(":scope > li"),

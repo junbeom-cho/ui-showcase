@@ -4,10 +4,14 @@ import { usePointer } from "../engine/pointer";
 import { useLoop } from "../engine/use-loop";
 import type { AnimationStyle, SceneProps } from "../types";
 
+/** user-perceived characters, so emoji and combined letters stay whole */
+const graphemes = (text: string) =>
+  Array.from(new Intl.Segmenter().segment(text), (g) => g.segment);
+
 // Every glowing part is a "tube" with its own --on (0 = unlit glass, 1 = fully lit).
 // ids: 0–3 OPEN, 4–9 열려 있어요 (6 is the space), 10 frame, 11 heart, 12 inner heart
-const OPEN = [..."OPEN"].map((ch, i) => ({ ch, id: i }));
-const KOREAN = [..."열려 있어요"].map((ch, i) => ({ ch, id: 4 + i }));
+const OPEN = graphemes("OPEN").map((ch, i) => ({ ch, id: i }));
+const KOREAN = graphemes("열려 있어요").map((ch, i) => ({ ch, id: 4 + i }));
 const FRAME = 10;
 const HEART = 11;
 const INNER_HEART = 12;

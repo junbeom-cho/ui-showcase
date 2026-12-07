@@ -20,7 +20,7 @@ const FRUITS = [
   { id: "f4", name: "수박", emoji: "🍉" },
   { id: "f5", name: "포도", emoji: "🍇" },
 ];
-const nameOf = (id: string) => FRUITS.find((f) => f.id === id)!.name;
+const nameOf = (id: string) => FRUITS.find((f) => f.id === id)?.name ?? "";
 
 /** 5. Drag: press a handle, carry the row, drop it in a new place. */
 export function DragFormat() {
@@ -74,7 +74,8 @@ export function DragFormat() {
       <ScreenHeader title="좋아하는 과일 순위" />
       <ol aria-label="과일 순위" className="relative flex flex-col p-2">
         {order.map((id, i) => {
-          const f = FRUITS.find((x) => x.id === id)!;
+          const f = FRUITS.find((x) => x.id === id);
+          if (!f) return null;
           const lifted = drag?.id === id;
           return (
             <li
@@ -201,7 +202,7 @@ export function PinchFormat() {
   const gesture = useRef<Pinch | null>(null);
   const virtual = useRef<number | null>(null); // the mouse pointer that drags a pretend pair of fingers
 
-  const box = () => view.current!.getBoundingClientRect();
+  const box = () => view.current?.getBoundingClientRect() ?? new DOMRect();
   const center = () => {
     const r = box();
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
@@ -247,7 +248,8 @@ export function PinchFormat() {
 
   // ctrl/⌘ + wheel is also what a trackpad pinch sends; React's wheel listener is passive, so attach our own
   useEffect(() => {
-    const el = view.current!;
+    const el = view.current;
+    if (!el) return;
     const onWheel = (e: WheelEvent) => {
       if (!e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
@@ -338,13 +340,22 @@ export function PinchFormat() {
         {/* touch-action: none, because every finger movement here is ours: pinch, and pan once zoomed */}
         <div
           ref={view}
-          role="group"
+          // a slider over the zoom level: the photo inside is only a picture
+          role="slider"
           tabIndex={0}
           aria-label="확대할 사진. + − 키로 확대·축소, 0으로 원래대로"
+          aria-valuemin={1}
+          aria-valuemax={MAX_ZOOM}
+          aria-valuenow={scale}
+          aria-valuetext={`배율 ${scale.toFixed(1)}×`}
           onKeyDown={(e) => {
             if (e.key === "+" || e.key === "=") zoomTo(scale + 0.5, "+ 키");
             else if (e.key === "-") zoomTo(scale - 0.5, "− 키");
             else if (e.key === "0") zoomTo(1, "0 키");
+            else if (e.key === "ArrowUp" || e.key === "ArrowRight")
+              zoomTo(scale + 0.5, "↑→ 키");
+            else if (e.key === "ArrowDown" || e.key === "ArrowLeft")
+              zoomTo(scale - 0.5, "↓← 키");
           }}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}

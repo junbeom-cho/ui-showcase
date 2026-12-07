@@ -55,7 +55,7 @@ export function HighlightResultsFormat() {
   const [sort, setSort] = useState<Sort>("relevance");
   const q = query.trim();
   const results = sortResults(search(q), sort, q);
-  const sortLabel = SORTS.find((s) => s.id === sort)!.label;
+  const sortLabel = SORTS.find((s) => s.id === sort)?.label ?? "";
 
   return (
     <div className="flex w-full max-w-xl flex-col gap-3">

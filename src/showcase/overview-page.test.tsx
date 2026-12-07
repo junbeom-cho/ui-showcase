@@ -16,7 +16,8 @@ it("links each card to its component page", () => {
   render(<OverviewPage entries={items} />);
   const card = screen
     .getByRole("heading", { level: 3, name: "Dialog" })
-    .closest("article")!;
+    .closest("article");
+  if (!card) throw new Error("Dialog heading is not inside an article");
   expect(within(card).getByRole("link", { name: "Dialog" })).toHaveAttribute(
     "href",
     "#/dialog",

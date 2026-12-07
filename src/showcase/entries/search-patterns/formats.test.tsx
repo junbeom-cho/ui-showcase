@@ -312,8 +312,11 @@ it("facet filter: counts per option follow the other groups, and empty options a
   const u = user();
   render(<FacetFilterFormat />);
   const box = (name: RegExp) => screen.getByRole("checkbox", { name });
-  const countOf = (name: RegExp) =>
-    box(name).parentElement!.querySelector("label span")!.textContent;
+  const countOf = (name: RegExp) => {
+    const count = box(name).parentElement?.querySelector("label span");
+    if (!count) throw new Error(`no count for ${name}`);
+    return count.textContent;
+  };
 
   expect(countOf(/^오디오/)).toBe("5");
   expect(countOf(/^키온/)).toBe("7");
@@ -349,7 +352,7 @@ it("highlighting: marks the query in names and descriptions, and sorts on reques
   const names = () =>
     list()
       .getAllByRole("listitem")
-      .map((li) => li.firstElementChild!.textContent);
+      .map((li) => li.firstElementChild?.textContent);
 
   expect(status()).toHaveTextContent("‘무선’ 결과 6개 · 관련도순");
   expect(names()).toEqual([

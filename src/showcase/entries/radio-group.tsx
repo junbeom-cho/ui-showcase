@@ -8,6 +8,16 @@ import { cn } from "@/lib/utils";
 import { StateGrid } from "../state-grid";
 import type { ShowcaseEntry } from "../types";
 
+/** The option with this value; the lists are fixed, so a miss is a bug. */
+function byValue<T extends { value: string }>(
+  list: readonly T[],
+  value: string,
+) {
+  const option = list.find((x) => x.value === value);
+  if (!option) throw new Error(`unknown option: ${value}`);
+  return option;
+}
+
 const won = (amount: number) => `₩${amount.toLocaleString("ko-KR")}`;
 
 /** One radio in its own group, so each cell shows exactly one state. */
@@ -128,7 +138,7 @@ const shipping = [
 function ShippingOptions() {
   const id = useId();
   const [method, setMethod] = useState("standard");
-  const fee = shipping.find((s) => s.value === method)!.fee;
+  const fee = byValue(shipping, method).fee;
   const feeText = (amount: number) => (amount === 0 ? "무료" : won(amount));
 
   return (
@@ -191,7 +201,7 @@ const plans = [
 function PlanCards() {
   const id = useId();
   const [plan, setPlan] = useState("pro");
-  const chosen = plans.find((p) => p.value === plan)!;
+  const chosen = byValue(plans, plan);
 
   return (
     <div className="flex w-full max-w-xl flex-col gap-3">
@@ -246,7 +256,7 @@ const textSizes = [
 function Horizontal() {
   const id = useId();
   const [size, setSize] = useState("md");
-  const current = textSizes.find((s) => s.value === size)!;
+  const current = byValue(textSizes, size);
 
   return (
     <div className="flex w-full max-w-80 flex-col gap-4">
@@ -326,9 +336,7 @@ function WhichControl() {
             </div>
           ))}
         </RadioGroup>
-        <p className="text-xs">
-          결제 수단: {payments.find((p) => p.value === payment)!.label}
-        </p>
+        <p className="text-xs">결제 수단: {byValue(payments, payment).label}</p>
       </ComparePanel>
 
       <ComparePanel

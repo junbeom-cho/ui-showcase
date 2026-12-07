@@ -38,7 +38,9 @@ import { cn } from "@/lib/utils";
 import { BrowserFrame, ContentSketch, PhoneFrame } from "./frames";
 import { Logo, NavBadge, NavItem, stay } from "./parts";
 
-const SITE_LINKS = [
+type SiteLink = { id: string; label: string; path: string };
+
+const SITE_LINKS: [SiteLink, ...SiteLink[]] = [
   { id: "home", label: "홈", path: "" },
   { id: "features", label: "기능", path: "features" },
   { id: "pricing", label: "요금제", path: "pricing" },
@@ -53,7 +55,7 @@ export function TopNavFormat() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const panelId = useId();
-  const page = SITE_LINKS.find((l) => l.id === current)!;
+  const page = SITE_LINKS.find((l) => l.id === current) ?? SITE_LINKS[0];
 
   const go = (id: string) => {
     setCurrent(id);
@@ -97,6 +99,7 @@ export function TopNavFormat() {
       >
         {/* the bar answers to the width of this frame, not of the whole window */}
         <div
+          role="presentation"
           className="@container flex h-full flex-col"
           onKeyDown={closeOnEscape}
         >
@@ -142,7 +145,7 @@ export function TopNavFormat() {
                     {SITE_LINKS.map((l) => (
                       <li key={l.id}>
                         <a
-                          href="#"
+                          href={`#${l.id}`}
                           aria-current={l.id === current ? "page" : undefined}
                           onClick={(event) => {
                             stay(event);
@@ -192,12 +195,14 @@ export function TopNavFormat() {
   );
 }
 
-const DRAWER_PAGES: {
+type DrawerPage = {
   id: string;
   label: string;
   icon: LucideIcon;
   badge?: number;
-}[] = [
+};
+
+const DRAWER_PAGES: [DrawerPage, ...DrawerPage[]] = [
   { id: "home", label: "홈", icon: HouseIcon },
   { id: "orders", label: "주문 내역", icon: PackageIcon },
   { id: "wish", label: "찜한 상품", icon: HeartIcon },
@@ -211,9 +216,9 @@ export function HamburgerFormat() {
   const [current, setCurrent] = useState("home");
   const [closedBy, setClosedBy] = useState("");
   const menuButton = useRef<HTMLButtonElement>(null);
-  const panel = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDialogElement>(null);
   const returnFocus = useRef(false);
-  const page = DRAWER_PAGES.find((p) => p.id === current)!;
+  const page = DRAWER_PAGES.find((p) => p.id === current) ?? DRAWER_PAGES[0];
 
   useEffect(() => {
     if (open) {
@@ -233,7 +238,7 @@ export function HamburgerFormat() {
     setClosedBy(how);
   };
 
-  const onPanelKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+  const onPanelKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
     if (event.key === "Escape") {
       event.stopPropagation();
       close("Esc 키로 닫음");
@@ -291,12 +296,12 @@ export function HamburgerFormat() {
               className="absolute inset-0 z-10 bg-black/40 motion-safe:animate-in motion-safe:fade-in-0"
               onClick={() => close("바깥을 눌러 닫음")}
             />
-            <div
+            <dialog
+              open
               ref={panel}
-              role="dialog"
               aria-label="메뉴"
               onKeyDown={onPanelKeyDown}
-              className="absolute inset-y-0 left-0 z-20 flex w-[78%] flex-col bg-background shadow-xl motion-safe:animate-in motion-safe:duration-200 motion-safe:slide-in-from-left"
+              className="absolute inset-y-0 left-0 z-20 flex h-auto w-[78%] flex-col bg-background text-foreground shadow-xl motion-safe:animate-in motion-safe:duration-200 motion-safe:slide-in-from-left"
             >
               <div className="flex items-center gap-2.5 border-b px-3 py-3">
                 <span
@@ -325,7 +330,7 @@ export function HamburgerFormat() {
                   {DRAWER_PAGES.map((p) => (
                     <li key={p.id}>
                       <a
-                        href="#"
+                        href={`#${p.id}`}
                         aria-current={p.id === current ? "page" : undefined}
                         aria-label={
                           p.badge
@@ -357,7 +362,7 @@ export function HamburgerFormat() {
                   로그아웃
                 </Button>
               </div>
-            </div>
+            </dialog>
           </>
         )}
       </PhoneFrame>
@@ -549,130 +554,133 @@ export function MegaMenuFormat() {
         <nav
           ref={navRef}
           aria-label="주 메뉴"
-          onKeyDown={onNavKeyDown}
-          onBlur={(event) => {
-            // tabbing out of the bar and its panel closes the panel
-            if (
-              !event.currentTarget.contains(
-                event.relatedTarget as Node | null,
-              ) &&
-              event.relatedTarget
-            )
-              setOpenId(null);
-          }}
           className="@container relative z-10 border-b bg-background"
         >
-          <div className="flex h-12 items-center gap-2 px-3">
-            <Logo className="mr-2" />
-            <ul className="flex min-w-0 items-center gap-0.5">
-              {MEGA_MENUS.map((m) => (
-                <li key={m.id}>
-                  <button
-                    ref={(el) => {
-                      triggers.current[m.id] = el;
-                    }}
-                    type="button"
-                    aria-expanded={openId === m.id}
-                    aria-controls={openId === m.id ? panelId : undefined}
-                    onClick={() => setOpenId((o) => (o === m.id ? null : m.id))}
-                    onKeyDown={(event) => onTriggerKeyDown(event, m.id)}
-                    className="inline-flex h-9 items-center gap-1 rounded-md px-3 text-sm whitespace-nowrap text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-expanded:bg-muted aria-expanded:text-foreground"
-                  >
-                    {m.label}
-                    <ChevronDownIcon
-                      aria-hidden
-                      className={cn(
-                        "size-3.5 transition-transform motion-reduce:transition-none",
-                        openId === m.id && "rotate-180",
-                      )}
-                    />
-                  </button>
+          {/* catches Esc and focus leaving as they bubble up from the bar and its panel */}
+          <div
+            role="presentation"
+            onKeyDown={onNavKeyDown}
+            onBlur={(event) => {
+              // tabbing out of the bar and its panel closes the panel
+              if (
+                !event.currentTarget.contains(event.relatedTarget) &&
+                event.relatedTarget
+              )
+                setOpenId(null);
+            }}
+          >
+            <div className="flex h-12 items-center gap-2 px-3">
+              <Logo className="mr-2" />
+              <ul className="flex min-w-0 items-center gap-0.5">
+                {MEGA_MENUS.map((m) => (
+                  <li key={m.id}>
+                    <button
+                      ref={(el) => {
+                        triggers.current[m.id] = el;
+                      }}
+                      type="button"
+                      aria-expanded={openId === m.id}
+                      aria-controls={openId === m.id ? panelId : undefined}
+                      onClick={() =>
+                        setOpenId((o) => (o === m.id ? null : m.id))
+                      }
+                      onKeyDown={(event) => onTriggerKeyDown(event, m.id)}
+                      className="inline-flex h-9 items-center gap-1 rounded-md px-3 text-sm whitespace-nowrap text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-expanded:bg-muted aria-expanded:text-foreground"
+                    >
+                      {m.label}
+                      <ChevronDownIcon
+                        aria-hidden
+                        className={cn(
+                          "size-3.5 transition-transform motion-reduce:transition-none",
+                          openId === m.id && "rotate-180",
+                        )}
+                      />
+                    </button>
+                  </li>
+                ))}
+                <li className="hidden @md:block">
+                  <NavItem onSelect={() => setChosen("요금제")}>요금제</NavItem>
                 </li>
-              ))}
-              <li className="hidden @md:block">
-                <NavItem onSelect={() => setChosen("요금제")}>요금제</NavItem>
-              </li>
-            </ul>
-            <Button size="sm" className="ml-auto">
-              시작하기
-            </Button>
-          </div>
+              </ul>
+              <Button size="sm" className="ml-auto">
+                시작하기
+              </Button>
+            </div>
 
-          {open && (
-            <div
-              id={panelId}
-              className="absolute inset-x-0 top-full grid max-h-80 gap-4 overflow-y-auto border-b bg-background p-4 shadow-lg motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-1 @lg:grid-cols-[repeat(var(--cols),minmax(0,1fr))_minmax(0,1.15fr)]"
-              style={{ "--cols": open.columns.length } as CSSProperties}
-            >
-              {open.columns.map((col) => (
-                <section
-                  key={col.heading}
-                  aria-label={col.heading}
-                  className="flex flex-col gap-1"
-                >
-                  <h4 className="px-2 pb-1 text-xs font-medium text-muted-foreground">
-                    {col.heading}
-                  </h4>
-                  <ul className="flex flex-col gap-0.5">
-                    {col.links.map((link) => (
-                      <li key={link.label}>
-                        <a
-                          href="#"
-                          onClick={(event) => {
-                            stay(event);
-                            setChosen(`${open.label} › ${link.label}`);
-                            setOpenId(null);
-                            triggers.current[open.id]?.focus();
-                          }}
-                          className="flex items-start gap-2.5 rounded-md p-2 outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
-                        >
-                          <link.icon
-                            aria-hidden
-                            className="mt-0.5 size-4 shrink-0 text-muted-foreground"
-                          />
-                          <span className="flex min-w-0 flex-col">
+            {open && (
+              <div
+                id={panelId}
+                className="absolute inset-x-0 top-full grid max-h-80 gap-4 overflow-y-auto border-b bg-background p-4 shadow-lg motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-1 @lg:grid-cols-[repeat(var(--cols),minmax(0,1fr))_minmax(0,1.15fr)]"
+                style={{ "--cols": open.columns.length } as CSSProperties}
+              >
+                {open.columns.map((col) => (
+                  <section
+                    key={col.heading}
+                    aria-label={col.heading}
+                    className="flex flex-col gap-1"
+                  >
+                    <h4 className="px-2 pb-1 text-xs font-medium text-muted-foreground">
+                      {col.heading}
+                    </h4>
+                    <ul className="flex flex-col gap-0.5">
+                      {col.links.map((link) => (
+                        <li key={link.label}>
+                          <a
+                            href={`#${open.id}`}
+                            onClick={(event) => {
+                              stay(event);
+                              setChosen(`${open.label} › ${link.label}`);
+                              setOpenId(null);
+                              triggers.current[open.id]?.focus();
+                            }}
+                            className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-2.5 rounded-md p-2 outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+                          >
+                            <link.icon
+                              aria-hidden
+                              className="row-span-2 mt-0.5 size-4 shrink-0 text-muted-foreground"
+                            />
                             <span className="text-sm font-medium">
                               {link.label}
                             </span>
                             <span className="text-xs text-muted-foreground">
                               {link.description}
                             </span>
-                          </span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
-              <aside
-                aria-label="추천"
-                className="flex flex-col justify-between gap-3 rounded-lg bg-gradient-to-br from-blue-50 to-violet-100 p-4 dark:from-blue-500/15 dark:to-violet-500/20"
-              >
-                <div className="flex flex-col gap-1.5">
-                  <SparklesIcon
-                    aria-hidden
-                    className="size-5 text-violet-600 dark:text-violet-300"
-                  />
-                  <p className="text-sm font-semibold">{open.promo.title}</p>
-                  <p className="text-xs leading-relaxed text-muted-foreground">
-                    {open.promo.text}
-                  </p>
-                </div>
-                <a
-                  href="#"
-                  onClick={(event) => {
-                    stay(event);
-                    setChosen(`${open.label} › ${open.promo.title}`);
-                    setOpenId(null);
-                    triggers.current[open.id]?.focus();
-                  }}
-                  className="text-sm font-medium underline underline-offset-3 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+                <aside
+                  aria-label="추천"
+                  className="flex flex-col justify-between gap-3 rounded-lg bg-gradient-to-br from-blue-50 to-violet-100 p-4 dark:from-blue-500/15 dark:to-violet-500/20"
                 >
-                  {open.promo.cta} →
-                </a>
-              </aside>
-            </div>
-          )}
+                  <div className="flex flex-col gap-1.5">
+                    <SparklesIcon
+                      aria-hidden
+                      className="size-5 text-violet-600 dark:text-violet-300"
+                    />
+                    <p className="text-sm font-semibold">{open.promo.title}</p>
+                    <p className="text-xs leading-relaxed text-muted-foreground">
+                      {open.promo.text}
+                    </p>
+                  </div>
+                  <a
+                    href={`#${open.id}`}
+                    onClick={(event) => {
+                      stay(event);
+                      setChosen(`${open.label} › ${open.promo.title}`);
+                      setOpenId(null);
+                      triggers.current[open.id]?.focus();
+                    }}
+                    className="text-sm font-medium underline underline-offset-3 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                  >
+                    {open.promo.cta} →
+                  </a>
+                </aside>
+              </div>
+            )}
+          </div>
         </nav>
         <main className="relative flex flex-1 flex-col gap-3 p-5">
           <p className="text-lg font-semibold">

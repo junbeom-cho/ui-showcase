@@ -188,8 +188,7 @@ function SvgLineDrawingScene({ params, paused, thumb }: SceneProps) {
       if (!lengths.current) {
         const measured = PATHS.map((_, i) => measure(paths.current[i] ?? null));
         // keep the numbers only once every path could be measured; until then guess
-        if (measured.every((l) => l !== null))
-          lengths.current = measured as number[];
+        if (measured.every((l) => l !== null)) lengths.current = measured;
       }
       const lens = lengths.current ?? PATHS.map(() => 400);
 

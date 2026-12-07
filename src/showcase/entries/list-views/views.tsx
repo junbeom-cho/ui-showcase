@@ -419,14 +419,15 @@ export function TableView() {
                 />
               </TableHead>
               {COLUMNS.map((col) => {
-                const active = col.key && sort?.key === col.key;
+                const { key } = col;
+                const dir = key && sort?.key === key ? sort.dir : null;
                 return (
                   <TableHead
                     key={col.label}
                     aria-sort={
-                      col.key
-                        ? active
-                          ? sort!.dir === "asc"
+                      key
+                        ? dir
+                          ? dir === "asc"
                             ? "ascending"
                             : "descending"
                           : "none"
@@ -434,16 +435,16 @@ export function TableView() {
                     }
                     className={cn(col.key === "rating" && "text-right")}
                   >
-                    {col.key ? (
+                    {key ? (
                       <Button
                         variant="ghost"
                         size="sm"
                         className="-mx-2"
-                        onClick={() => sortBy(col.key!)}
+                        onClick={() => sortBy(key)}
                       >
                         {col.label}
-                        {active ? (
-                          sort!.dir === "asc" ? (
+                        {dir ? (
+                          dir === "asc" ? (
                             <ArrowUpIcon data-icon="inline-end" />
                           ) : (
                             <ArrowDownIcon data-icon="inline-end" />

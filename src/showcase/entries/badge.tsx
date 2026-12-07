@@ -4,6 +4,7 @@ import { BellIcon, CheckIcon, XIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { hrefFor } from "../route";
 import { StateGrid } from "../state-grid";
 import type { ShowcaseEntry } from "../types";
 
@@ -45,7 +46,7 @@ function States() {
           label: "링크 호버",
           node: (
             <Badge asChild variant="secondary">
-              <a href="#" data-demo-state="hover">
+              <a href={hrefFor("badge")} data-demo-state="hover">
                 #디자인
               </a>
             </Badge>
@@ -55,7 +56,7 @@ function States() {
           label: "포커스",
           node: (
             <Badge asChild variant="outline">
-              <a href="#" data-demo-state="focus">
+              <a href={hrefFor("badge")} data-demo-state="focus">
                 #리액트
               </a>
             </Badge>

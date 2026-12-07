@@ -21,6 +21,11 @@ function nth<T>(items: readonly T[], i: number): T {
   if (item === undefined) throw new Error(`no item at ${i}`);
   return item;
 }
+/** Fails the test with `what` when `value` is missing. */
+function present<T>(value: T | null | undefined, what: string): T {
+  if (value == null) throw new Error(`no ${what}`);
+  return value;
+}
 const status = () => screen.getByRole("status");
 const bars = () => screen.getAllByRole("img", { name: /^\d+월 [\d,]+명$/ });
 
@@ -76,7 +81,10 @@ describe("entry", () => {
       "오류",
     ]);
     const card = (label: string) =>
-      items.find((li) => li.lastElementChild?.textContent === label)!;
+      present(
+        items.find((li) => li.lastElementChild?.textContent === label),
+        `card ${label}`,
+      );
     expect(within(card("툴팁 표시")).getByRole("tooltip")).toHaveTextContent(
       "280명",
     );
@@ -169,9 +177,10 @@ describe("bar chart", () => {
     await u.click(screen.getByRole("button", { name: "표로 보기" }));
     const table = screen.getByRole("table", { name: "월별 방문자" });
     expect(within(table).getAllByRole("row")).toHaveLength(13);
-    const march = within(table)
-      .getByRole("cell", { name: "2026년 3월" })
-      .closest("tr")!;
+    const march = present(
+      within(table).getByRole("cell", { name: "2026년 3월" }).closest("tr"),
+      "March row",
+    );
     expect(march).toHaveTextContent("1,240");
     expect(march).toHaveTextContent("▲ 330명");
   });
@@ -236,9 +245,12 @@ describe("donut chart", () => {
     render(<DonutChartFormat />);
     const slice = screen.getByRole("img", { name: "교통 168,000원, 14%" });
     act(() => slice.focus());
-    const row = within(screen.getByRole("list", { name: "범례" }))
-      .getByText("교통")
-      .closest("li")!;
+    const row = present(
+      within(screen.getByRole("list", { name: "범례" }))
+        .getByText("교통")
+        .closest("li"),
+      "legend row",
+    );
     expect(row).toHaveAttribute("data-active", "true");
     expect(status()).toHaveTextContent("교통: 168,000원, 전체의 14%");
     expect(
@@ -255,9 +267,12 @@ describe("sparklines", () => {
       screen.getAllByRole("img", { name: /최근 30일: 최저/ }),
     ).toHaveLength(5);
     const upCell = () =>
-      screen
-        .getByRole("row", { name: /한빛전자/ })
-        .querySelector("[data-change]")!;
+      present(
+        screen
+          .getByRole("row", { name: /한빛전자/ })
+          .querySelector("[data-change]"),
+        "change cell",
+      );
     expect(upCell()).toHaveAttribute("data-change", "up");
     expect(upCell()).toHaveTextContent("상승");
     expect(upCell().className).toContain("text-[#d03b3b]");
@@ -295,12 +310,12 @@ describe("heatmap", () => {
   it("names every cell by its date and count; one cell is in the tab order", () => {
     render(<HeatmapFormat />);
     const days = heatmapDays();
-    const cells = screen.getAllByRole("img", {
+    const cells = screen.getAllByRole("gridcell", {
       name: /^2026년 \d+월 \d+일 \(.\) · 커밋 \d+개$/,
     });
     expect(cells).toHaveLength(days.length);
     expect(
-      screen.getByRole("img", {
+      screen.getByRole("gridcell", {
         name: `2026년 7월 6일 (월) · 커밋 ${nth(days, 0).count}개`,
       }),
     ).toBeInTheDocument();
@@ -316,7 +331,7 @@ describe("heatmap", () => {
     const last = nth(days, -1);
     act(() =>
       screen
-        .getByRole("img", {
+        .getByRole("gridcell", {
           name: new RegExp(`^${dayLabel(last.time).replace(/[()]/g, "\\$&")}`),
         })
         .focus(),

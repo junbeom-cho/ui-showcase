@@ -1,6 +1,12 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { ICON_NAMES, StyleIcon } from "./style-icon";
 
+/** Fails the test with a clear message when `value` is missing. */
+function must<T>(value: T | null | undefined, what: string): T {
+  if (value === null || value === undefined) throw new Error(`no ${what}`);
+  return value;
+}
+
 it("offers twelve icons", () => {
   expect(ICON_NAMES).toEqual([
     "search",
@@ -20,7 +26,7 @@ it("offers twelve icons", () => {
 
 it("draws a line icon in a box the style CSS can dress", () => {
   const { container } = render(<StyleIcon name="heart" styleId="flat" />);
-  const box = container.firstElementChild!;
+  const box = must(container.firstElementChild, "icon box");
   expect(box).toHaveAttribute("data-style-icon", "heart");
   expect(box.querySelector("svg")).not.toBeNull();
 });

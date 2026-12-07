@@ -536,7 +536,7 @@ function PhoneKeyboard({ format }: { format: Format }) {
         <div className="flex flex-col gap-1">
           {LETTER_ROWS.map((row) => (
             <div key={row} className="flex justify-center gap-1">
-              {[...row].map((letter) => (
+              {Array.from(row).map((letter) => (
                 <Key key={letter} className="w-[calc((100%_-_36px)/10)]">
                   {letter}
                 </Key>

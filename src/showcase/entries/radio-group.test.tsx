@@ -3,8 +3,11 @@ import userEvent from "@testing-library/user-event";
 import { radioGroupEntry } from "./radio-group";
 
 const user = () => userEvent.setup();
-const demo = (title: string) =>
-  radioGroupEntry.examples.find((x) => x.title === title)!.Demo;
+const demo = (title: string) => {
+  const example = radioGroupEntry.examples.find((x) => x.title === title);
+  if (!example) throw new Error(`no example: ${title}`);
+  return example.Demo;
+};
 const status = () => screen.getByRole("status");
 
 it("is an input with other names, a Korean sentence and distinct examples", () => {

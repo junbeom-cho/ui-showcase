@@ -137,7 +137,9 @@ describe("entry", () => {
 
   it("compares all nine and names the one picked", async () => {
     const u = user();
-    const Compare = menuIconsEntry.examples.at(-1)!.Demo;
+    const last = menuIconsEntry.examples.at(-1);
+    if (!last) throw new Error("no examples");
+    const Compare = last.Demo;
     render(<Compare />);
     const cards = within(
       screen.getByRole("list", { name: "메뉴 아이콘 9가지" }),

@@ -180,7 +180,9 @@ export function ToastFormat() {
       <div className="relative h-80 overflow-hidden rounded-lg border bg-background">
         <PageSketch />
         <section aria-label="알림" aria-live="polite">
-          <ol
+          {/* hovering or focusing any toast pauses them all; the events bubble up to here */}
+          <div
+            role="presentation"
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
             onFocus={() => setFocused(true)}
@@ -188,25 +190,28 @@ export function ToastFormat() {
               if (!event.currentTarget.contains(event.relatedTarget))
                 setFocused(false);
             }}
-            className={cn(
-              "absolute z-10 flex w-72 max-w-[calc(100%-1.5rem)] gap-2",
-              place === "bottom-right"
-                ? "right-3 bottom-3 flex-col"
-                : "top-3 left-1/2 -translate-x-1/2 flex-col-reverse",
-            )}
           >
-            {toasts.map((toast) => (
-              <ToastItem
-                key={toast.id}
-                toast={toast}
-                paused={paused}
-                place={place}
-                onDismiss={dismiss}
-                onClose={close}
-                onAction={retry}
-              />
-            ))}
-          </ol>
+            <ol
+              className={cn(
+                "absolute z-10 flex w-72 max-w-[calc(100%-1.5rem)] gap-2",
+                place === "bottom-right"
+                  ? "right-3 bottom-3 flex-col"
+                  : "top-3 left-1/2 -translate-x-1/2 flex-col-reverse",
+              )}
+            >
+              {toasts.map((toast) => (
+                <ToastItem
+                  key={toast.id}
+                  toast={toast}
+                  paused={paused}
+                  place={place}
+                  onDismiss={dismiss}
+                  onClose={close}
+                  onAction={retry}
+                />
+              ))}
+            </ol>
+          </div>
         </section>
       </div>
 

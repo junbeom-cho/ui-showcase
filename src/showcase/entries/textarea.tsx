@@ -20,7 +20,8 @@ import type { ShowcaseEntry } from "../types";
 const field = "bg-background hover:border-foreground/30";
 
 /** Characters as people count them: an emoji counts once, not as two code units. */
-const countChars = (text: string) => [...text].length;
+const graphemes = new Intl.Segmenter();
+const countChars = (text: string) => Array.from(graphemes.segment(text)).length;
 
 /** One state cell: the field, then an optional line of text. */
 function Cell({ children, note }: { children: ReactNode; note?: ReactNode }) {

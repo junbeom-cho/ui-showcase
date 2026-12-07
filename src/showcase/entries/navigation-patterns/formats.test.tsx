@@ -341,7 +341,8 @@ it("sticky header: stays on top with a shadow once scrolled, and can step aside 
   const u = user();
   render(<StickyHeaderFormat />);
   const page = screen.getByTestId("product-page");
-  const bar = screen.getByRole("group", { name: "종류" }).parentElement!;
+  const bar = screen.getByRole("group", { name: "종류" }).parentElement;
+  if (!bar) throw new Error("no sticky bar");
   const scrollTo = (top: number) =>
     fireEvent.scroll(page, { target: { scrollTop: top } });
   expect(bar).toHaveClass("sticky", "top-0", "border-transparent");

@@ -239,7 +239,8 @@ export const PRICE_RANGES: {
 ];
 
 export const inPriceRange = (price: number, range: PriceRange) =>
-  range === "all" || PRICE_RANGES.find((r) => r.id === range)!.test(price);
+  range === "all" ||
+  (PRICE_RANGES.find((r) => r.id === range)?.test(price) ?? true);
 
 export const priceLabel = (range: PriceRange) =>
   PRICE_RANGES.find((r) => r.id === range)?.label ?? "전체";

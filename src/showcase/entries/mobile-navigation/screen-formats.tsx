@@ -66,6 +66,7 @@ export function FabFormat() {
     <div className="flex w-full max-w-sm flex-col items-center gap-3">
       <PhoneFrame>
         <div
+          role="presentation"
           className="contents"
           onKeyDown={(event) => {
             if (event.key === "Escape" && open) close("Esc로 닫음");

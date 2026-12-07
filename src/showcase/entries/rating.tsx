@@ -95,55 +95,73 @@ function Rating({
       aria-describedby={describedBy}
       aria-disabled={disabled || undefined}
       data-slot="rating"
-      onMouseLeave={() => point(0)}
       className={cn("flex w-fit items-center", disabled && "opacity-50")}
     >
-      {Array.from({ length: MAX }, (_, i) => {
-        const n = i + 1;
-        const fill =
-          n > shown ? "off" : preview && n > value ? "preview" : "on";
-        return (
-          <label
-            key={n}
-            data-slot="rating-item"
-            data-fill={fill}
-            data-demo-state={
-              n === demoHover ? "hover" : n === demoFocus ? "focus" : undefined
-            }
-            onMouseEnter={() => point(n)}
-            className={cn(
-              "relative rounded-md p-0.5 motion-safe:transition-transform",
-              disabled
-                ? "cursor-not-allowed"
-                : "cursor-pointer hover:scale-115",
-              // the radio itself is hidden, so its keyboard focus is drawn around the star
-              "focus-visible:ring-3 focus-visible:ring-ring/50 has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
-            )}
-          >
-            <input
-              type="radio"
-              name={name}
-              value={n}
-              checked={value === n}
-              disabled={disabled}
-              aria-label={itemLabel(n)}
-              onChange={() => onValueChange?.(n)}
-              className="sr-only"
-            />
-            <Icon
-              aria-hidden
+      {/* the hover preview is mouse-only (the radios carry the keyboard), so one
+          listener catches it as it bubbles up from the stars */}
+      <div
+        role="presentation"
+        className="flex items-center"
+        onMouseMove={(event) => {
+          if (!(event.target instanceof Element)) return;
+          const item = event.target.closest<HTMLElement>(
+            '[data-slot="rating-item"]',
+          );
+          if (item) point(Number(item.dataset.n));
+        }}
+        onMouseLeave={() => point(0)}
+      >
+        {Array.from({ length: MAX }, (_, i) => {
+          const n = i + 1;
+          const fill =
+            n > shown ? "off" : preview && n > value ? "preview" : "on";
+          return (
+            <label
+              key={n}
+              data-slot="rating-item"
+              data-n={n}
+              data-fill={fill}
+              data-demo-state={
+                n === demoHover
+                  ? "hover"
+                  : n === demoFocus
+                    ? "focus"
+                    : undefined
+              }
               className={cn(
-                size,
-                fill === "on"
-                  ? colors.on
-                  : fill === "preview"
-                    ? colors.preview
-                    : "text-muted-foreground/40",
+                "relative rounded-md p-0.5 motion-safe:transition-transform",
+                disabled
+                  ? "cursor-not-allowed"
+                  : "cursor-pointer hover:scale-115",
+                // the radio itself is hidden, so its keyboard focus is drawn around the star
+                "focus-visible:ring-3 focus-visible:ring-ring/50 has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
               )}
-            />
-          </label>
-        );
-      })}
+            >
+              <input
+                type="radio"
+                name={name}
+                value={n}
+                checked={value === n}
+                disabled={disabled}
+                aria-label={itemLabel(n)}
+                onChange={() => onValueChange?.(n)}
+                className="sr-only"
+              />
+              <Icon
+                aria-hidden
+                className={cn(
+                  size,
+                  fill === "on"
+                    ? colors.on
+                    : fill === "preview"
+                      ? colors.preview
+                      : "text-muted-foreground/40",
+                )}
+              />
+            </label>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -347,7 +365,7 @@ const products: [Product, ...Product[]] = [
 
 function HalfStars() {
   const [productId, setProductId] = useState(products[0].id);
-  const product = products.find((p) => p.id === productId)!;
+  const product = products.find((p) => p.id === productId) ?? products[0];
   const drawn = Math.round(product.average * 2) / 2;
 
   return (

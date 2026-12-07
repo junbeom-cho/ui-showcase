@@ -109,7 +109,7 @@ export function useCallouts(parts: AnatomyPart[]) {
       attributes: true,
     });
     window.addEventListener("resize", schedule);
-    document.fonts?.ready.then(schedule);
+    void document.fonts?.ready.then(schedule);
     return () => {
       cancelAnimationFrame(frame);
       resize.disconnect();
@@ -233,31 +233,32 @@ export function PartList({
   return (
     <ol aria-label={label} className={cn("grid", className)}>
       {parts.map((part, i) => (
-        <li
-          key={part.slot}
-          tabIndex={0}
-          onMouseEnter={() => onActiveChange(i)}
-          onMouseLeave={() => onActiveChange(null)}
-          onFocus={() => onActiveChange(i)}
-          onBlur={() => onActiveChange(null)}
-          className={cn(
-            "grid cursor-default grid-cols-[auto_1fr] gap-x-2.5 gap-y-0.5 rounded-md px-2 py-2 outline-none focus-visible:ring-2 focus-visible:ring-blueprint/40",
-            active === i && "bg-blueprint-soft",
-          )}
-        >
-          <Chip n={i + 1} className="row-span-2 mt-px" />
-          {nameStyle === "code" ? (
-            <code className="font-mono text-[13px] font-medium text-ink">
-              {part.name}
-            </code>
-          ) : (
-            <span className="text-[14px] leading-snug font-medium text-ink">
-              {part.name}
+        <li key={part.slot}>
+          <button
+            type="button"
+            onMouseEnter={() => onActiveChange(i)}
+            onMouseLeave={() => onActiveChange(null)}
+            onFocus={() => onActiveChange(i)}
+            onBlur={() => onActiveChange(null)}
+            className={cn(
+              "grid w-full cursor-default grid-cols-[auto_1fr] gap-x-2.5 gap-y-0.5 rounded-md px-2 py-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-blueprint/40",
+              active === i && "bg-blueprint-soft",
+            )}
+          >
+            <Chip n={i + 1} className="row-span-2 mt-px" />
+            {nameStyle === "code" ? (
+              <code className="font-mono text-[13px] font-medium text-ink">
+                {part.name}
+              </code>
+            ) : (
+              <span className="text-[14px] leading-snug font-medium text-ink">
+                {part.name}
+              </span>
+            )}
+            <span className="text-[13px] leading-snug text-ink-muted">
+              {part.description}
             </span>
-          )}
-          <span className="text-[13px] leading-snug text-ink-muted">
-            {part.description}
-          </span>
+          </button>
         </li>
       ))}
     </ol>

@@ -105,6 +105,14 @@ function Wheel({
         tabIndex={0}
         onScroll={onScroll}
         onKeyDown={onKeyDown}
+        // a click picks the option under it; the focus stays on the listbox (aria-activedescendant)
+        onClick={(e) => {
+          const option =
+            e.target instanceof Element
+              ? e.target.closest("[data-value]")
+              : null;
+          if (option) onChange(Number(option.getAttribute("data-value")));
+        }}
         style={{ paddingBlock: PAD }}
         className="relative h-full snap-y snap-mandatory [scrollbar-width:none] overflow-y-auto overscroll-contain rounded-lg [mask-image:linear-gradient(transparent,black_30%,black_70%,transparent)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-scrollbar]:hidden"
       >
@@ -114,7 +122,7 @@ function Wheel({
             id={`${id}-${option}`}
             role="option"
             aria-selected={option === value}
-            onClick={() => onChange(option)}
+            data-value={option}
             className="flex h-9 cursor-pointer snap-center items-center justify-center text-base text-muted-foreground tabular-nums select-none aria-selected:font-semibold aria-selected:text-foreground"
           >
             {option}

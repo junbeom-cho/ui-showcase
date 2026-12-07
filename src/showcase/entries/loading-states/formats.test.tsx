@@ -101,8 +101,13 @@ describe("entry", () => {
       "다시 시도 중",
       "빈 결과",
     ]);
-    const card = (label: string) =>
-      items.find((li) => li.lastElementChild?.textContent === label)!;
+    const card = (label: string) => {
+      const item = items.find(
+        (li) => li.lastElementChild?.textContent === label,
+      );
+      if (!item) throw new Error(`no card: ${label}`);
+      return item;
+    };
     expect(
       card("불러오는 중").querySelector('[aria-busy="true"]'),
     ).not.toBeNull();
@@ -325,7 +330,7 @@ it("top loading bar: creeps toward 90%, completes to 100% when the page lands, t
   await u.click(screen.getByRole("button", { name: /고객센터/ }));
   expect(status()).toHaveTextContent("고객센터 페이지를 여는 중…");
   later(3000);
-  const creeping = Number(bar()!.getAttribute("aria-valuenow"));
+  const creeping = Number(bar()?.getAttribute("aria-valuenow"));
   expect(creeping).toBeGreaterThan(80);
   expect(creeping).toBeLessThan(90);
   expect(screen.getByRole("heading", { name: "홈" })).toBeInTheDocument();

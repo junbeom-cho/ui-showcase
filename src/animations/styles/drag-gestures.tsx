@@ -768,7 +768,7 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
     m.state = "open";
   };
   const onActionsBlur = (e: FocusEvent<HTMLDivElement>, id: string) => {
-    if (e.currentTarget.contains(e.relatedTarget as Node | null)) return;
+    if (e.currentTarget.contains(e.relatedTarget)) return;
     const m = mailOf(id);
     if (m.state === "open") m.state = "rest";
   };

@@ -113,7 +113,9 @@ export function TapFormat() {
           aria-hidden
           className="aspect-[4/3] rounded-lg bg-gradient-to-br from-sky-200 to-indigo-300 dark:from-sky-500/30 dark:to-indigo-500/40"
         />
+        {/* pointer-only miss counter: a keyboard user cannot miss, the buttons inside stay the controls */}
         <div
+          role="presentation"
           className="flex items-center gap-3 rounded-lg px-1 py-1"
           onClick={(e) => {
             if (e.target !== e.currentTarget) return;
@@ -179,7 +181,7 @@ export function LongPressFormat() {
   const moreButtons = useRef<Record<string, HTMLButtonElement | null>>({});
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const titleOf = (id: string) => NOTES.find((n) => n.id === id)!.title;
+  const titleOf = (id: string) => NOTES.find((n) => n.id === id)?.title ?? "";
   const sorted = [...notes].sort(
     (a, b) => Number(pinned.includes(b.id)) - Number(pinned.includes(a.id)),
   );
@@ -190,7 +192,8 @@ export function LongPressFormat() {
     clientY: number,
     how: string,
   ) => {
-    const r = area.current!.getBoundingClientRect();
+    const r = area.current?.getBoundingClientRect();
+    if (!r) return;
     setMenu({
       id,
       x: clamp(clientX - r.left, 8, r.width - 148),
@@ -222,7 +225,7 @@ export function LongPressFormat() {
       start: { x: clientX, y: clientY },
       done: false,
       timer: timers.later(() => {
-        press.current!.done = true;
+        if (press.current) press.current.done = true;
         swallowClick.current = true;
         setHolding(null);
         openMenu(id, clientX, clientY, `${HOLD_MS}ms 길게 누름`);
@@ -385,6 +388,8 @@ export function LongPressFormat() {
             <div
               ref={menuRef}
               role="menu"
+              // focus lives on the items; the menu is focusable only by script
+              tabIndex={-1}
               aria-label={`‘${titleOf(menu.id)}’ 메뉴`}
               onKeyDown={onMenuKey}
               style={{ left: menu.x, top: menu.y }}

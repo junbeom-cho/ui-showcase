@@ -3,6 +3,7 @@ import {
   useRef,
   useState,
   type ComponentProps,
+  type KeyboardEvent,
   type ReactNode,
 } from "react";
 import {
@@ -58,13 +59,34 @@ import type { ShowcaseEntry } from "../types";
 const areaClass =
   "flex items-start justify-start rounded-lg border border-dashed border-foreground/25 bg-background p-3 text-sm text-muted-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-[state=open]:border-ring data-[state=open]:bg-muted/60";
 
+/**
+ * Enter and Space open the context menu of a focused trigger, as Shift+F10 and the menu key
+ * already do: the browser turns those into the same contextmenu event at the element.
+ */
+function openMenuFromKey(event: KeyboardEvent<HTMLElement>) {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  event.preventDefault();
+  const r = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.dispatchEvent(
+    new MouseEvent("contextmenu", {
+      bubbles: true,
+      cancelable: true,
+      clientX: r.left,
+      clientY: r.bottom,
+    }),
+  );
+}
+
 /** A live right-click area with a page menu; area props (pinned state) go to the trigger element. */
 function AreaMenu({ className, ...area }: ComponentProps<"div">) {
   return (
     <ContextMenu>
       <ContextMenuTrigger asChild>
         <div
+          role="button"
+          aria-haspopup="menu"
           tabIndex={0}
+          onKeyDown={openMenuFromKey}
           className={cn(areaClass, "h-20 w-40", className)}
           {...area}
         >
@@ -357,7 +379,13 @@ function FileMenu() {
             <li key={file.id} className="min-w-0">
               <ContextMenu>
                 <ContextMenuTrigger asChild>
-                  <div tabIndex={0} className={tileClass}>
+                  <div
+                    role="button"
+                    aria-haspopup="menu"
+                    tabIndex={0}
+                    onKeyDown={openMenuFromKey}
+                    className={tileClass}
+                  >
                     <Icon className="size-8 stroke-[1.25] text-muted-foreground" />
                     <span className="w-full truncate">{file.name}</span>
                   </div>
@@ -485,19 +513,22 @@ function ViewOptions() {
   const shown = folderFiles
     .filter((f) => showHidden || !f.hidden)
     .sort(compare[sort]);
-  const sortLabel = sorts.find((s) => s.value === sort)!.label;
+  const sortLabel = sorts.find((s) => s.value === sort)?.label;
 
   return (
     <div className="flex w-full max-w-sm flex-col gap-3">
       <ContextMenu>
         <ContextMenuTrigger asChild>
-          <div
-            tabIndex={0}
-            className="flex flex-col gap-1 rounded-lg border bg-background p-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-[state=open]:border-ring"
-          >
-            <p className="px-2 py-1 text-xs text-muted-foreground">
+          <div className="flex flex-col gap-1 rounded-lg border bg-background p-2 has-focus-visible:ring-3 has-focus-visible:ring-ring/50 data-[state=open]:border-ring">
+            {/* the keyboard way in: Shift+F10, the menu key, Enter or Space here opens the folder menu */}
+            <button
+              type="button"
+              aria-haspopup="menu"
+              onKeyDown={openMenuFromKey}
+              className="px-2 py-1 text-left text-xs text-muted-foreground outline-none"
+            >
               내 문서 · {shown.length}개
-            </p>
+            </button>
             <ul aria-label="폴더 내용" className="flex flex-col">
               {shown.map((f) => (
                 <li
@@ -686,10 +717,8 @@ function BothWays() {
     <div className="flex w-full max-w-xs flex-col gap-3">
       <ContextMenu>
         <ContextMenuTrigger asChild>
-          <div
-            tabIndex={0}
-            className="flex items-start gap-3 rounded-lg border bg-background p-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-[state=open]:border-ring"
-          >
+          {/* no tab stop of its own: the ⋯ button is the keyboard way to the same actions */}
+          <div className="flex items-start gap-3 rounded-lg border bg-background p-4 data-[state=open]:border-ring">
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <p className="text-sm font-medium">디자인 검토</p>
               <p className="text-xs text-muted-foreground">

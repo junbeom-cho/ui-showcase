@@ -96,12 +96,15 @@ function SingleCombobox({
   searchLabel: string;
 } & TriggerProps) {
   const [open, setOpen] = useState(false);
+  const listId = useId();
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button
           variant="outline"
           role="combobox"
+          aria-expanded={open}
+          aria-controls={listId}
           className={cn(triggerClass, className)}
           {...trigger}
         >
@@ -114,7 +117,7 @@ function SingleCombobox({
           />
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="start" className={contentClass}>
+      <PopoverContent id={listId} align="start" className={contentClass}>
         <Command label={searchLabel}>
           <CommandInput placeholder={searchLabel} />
           <CommandList label="선택지">
@@ -462,6 +465,8 @@ function PickMany() {
                 variant="ghost"
                 size="sm"
                 role="combobox"
+                aria-expanded={open}
+                aria-controls={`${id}-list`}
                 className="ml-auto font-normal text-muted-foreground"
               >
                 {chosen.length > 0 ? "더 고르기" : "분야 고르기"}
@@ -470,7 +475,11 @@ function PickMany() {
             </PopoverTrigger>
           </div>
         </PopoverAnchor>
-        <PopoverContent align="start" className={contentClass}>
+        <PopoverContent
+          id={`${id}-list`}
+          align="start"
+          className={contentClass}
+        >
           <Command label="분야 검색">
             <CommandInput placeholder="분야 검색" />
             <CommandList label="분야">
@@ -536,6 +545,8 @@ function GroupsAndRecent() {
             id={id}
             variant="outline"
             role="combobox"
+            aria-expanded={open}
+            aria-controls={`${id}-list`}
             className={triggerClass}
           >
             <span className={cn("truncate", !value && "text-muted-foreground")}>
@@ -547,7 +558,11 @@ function GroupsAndRecent() {
             />
           </Button>
         </PopoverTrigger>
-        <PopoverContent align="start" className={contentClass}>
+        <PopoverContent
+          id={`${id}-list`}
+          align="start"
+          className={contentClass}
+        >
           <Command label="역 이름 검색">
             <CommandInput
               placeholder="역 이름 검색"
@@ -635,6 +650,8 @@ function CreateNew() {
             id={id}
             variant="outline"
             role="combobox"
+            aria-expanded={open}
+            aria-controls={`${id}-list`}
             className={triggerClass}
           >
             <span
@@ -652,7 +669,11 @@ function CreateNew() {
             />
           </Button>
         </PopoverTrigger>
-        <PopoverContent align="start" className={contentClass}>
+        <PopoverContent
+          id={`${id}-list`}
+          align="start"
+          className={contentClass}
+        >
           <Command label="라벨 검색">
             <CommandInput
               placeholder="찾거나 새 이름 쓰기"
@@ -774,6 +795,8 @@ function ServerSearch() {
             id={id}
             variant="outline"
             role="combobox"
+            aria-expanded={open}
+            aria-controls={`${id}-list`}
             className={triggerClass}
           >
             <span
@@ -787,7 +810,11 @@ function ServerSearch() {
             />
           </Button>
         </PopoverTrigger>
-        <PopoverContent align="start" className={contentClass}>
+        <PopoverContent
+          id={`${id}-list`}
+          align="start"
+          className={contentClass}
+        >
           {/* shouldFilter={false}: the server already filtered, the list shows what came back */}
           <Command label="이름이나 팀 검색" shouldFilter={false}>
             <CommandInput

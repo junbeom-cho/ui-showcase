@@ -156,6 +156,8 @@ function TagField({
       data-invalid={error ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
       data-demo-state={demoFocus ? "focus" : undefined}
+      // a pointer convenience only: the field itself is in the tab order
+      role="presentation"
       // clicking the empty part of the box puts the caret in the field, as in a normal input
       onClick={(e) => {
         if (e.target === e.currentTarget) inputRef.current?.focus();
@@ -482,7 +484,7 @@ function Suggestions() {
           },
         }}
       />
-      <ul
+      <div
         role="listbox"
         id={listId}
         aria-label="추천 기술"
@@ -490,14 +492,18 @@ function Suggestions() {
         className="flex flex-col gap-0.5 rounded-lg border bg-popover p-1 text-popover-foreground shadow-md"
       >
         {matches.map((skill, i) => (
-          <li
+          <div
             key={skill}
             id={`${listId}-${i}`}
             role="option"
+            // the field keeps the focus and points here with aria-activedescendant
+            tabIndex={-1}
             aria-selected={i === active}
-            // keep the caret in the field while clicking
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={() => pick(skill)}
+            // pick on press and keep the caret in the field
+            onMouseDown={(e) => {
+              e.preventDefault();
+              pick(skill);
+            }}
             onMouseEnter={() => setActive(i)}
             className={cn(
               "cursor-pointer rounded-md px-2 py-1.5 text-sm",
@@ -505,9 +511,9 @@ function Suggestions() {
             )}
           >
             <Highlighted text={skill} query={query} />
-          </li>
+          </div>
         ))}
-      </ul>
+      </div>
       {query && matches.length === 0 && (
         <p className="text-xs text-muted-foreground">
           추천에 없는 이름입니다. 엔터를 누르면 그대로 추가합니다.

@@ -3,8 +3,19 @@ import userEvent from "@testing-library/user-event";
 import { designStyles } from "./registry";
 import { StylePage } from "./style-page";
 
+/** Fails the test with a clear message when `value` is missing. */
+function must<T>(value: T | null | undefined, what: string): T {
+  if (value === null || value === undefined) throw new Error(`no ${what}`);
+  return value;
+}
+
 const user = userEvent.setup();
-const neu = designStyles.find((s) => s.id === "neumorphism")!;
+const styleOf = (id: string) =>
+  must(
+    designStyles.find((s) => s.id === id),
+    `${id} style`,
+  );
+const neu = styleOf("neumorphism");
 const openPanel = () =>
   user.click(screen.getByRole("button", { name: "특징 보기" }));
 
@@ -20,9 +31,11 @@ it("shows name, other names and context above the page", () => {
 
 it("draws the whole dashboard in this style", () => {
   const { container } = render(<StylePage style={neu} styles={designStyles} />);
-  const demo = container.querySelector('[data-design-style="neumorphism"]');
-  expect(demo).not.toBeNull();
-  expect(demo!.querySelector('[data-slot="demo-sidebar"]')).not.toBeNull();
+  const demo = must(
+    container.querySelector('[data-design-style="neumorphism"]'),
+    "neumorphism demo",
+  );
+  expect(demo.querySelector('[data-slot="demo-sidebar"]')).not.toBeNull();
 });
 
 it("shows a collection of components drawn in this style", () => {
@@ -47,12 +60,7 @@ it("shows a collection of components drawn in this style", () => {
 });
 
 it("uses the 3D images in the collection for the 3d-icons style", () => {
-  render(
-    <StylePage
-      style={designStyles.find((s) => s.id === "3d-icons")!}
-      styles={designStyles}
-    />,
-  );
+  render(<StylePage style={styleOf("3d-icons")} styles={designStyles} />);
   const icons = screen.getByRole("list", { name: "아이콘 모음" });
   expect(icons.querySelectorAll("img")).toHaveLength(12);
 });
@@ -84,13 +92,14 @@ it("marks one trait on the dashboard while it is hovered", async () => {
 });
 
 it("brings the dashboard back home when traits are shown, so every trait has its part", async () => {
-  const icons3d = designStyles.find((s) => s.id === "3d-icons")!;
+  const icons3d = styleOf("3d-icons");
   const { container } = render(
     <StylePage style={icons3d} styles={designStyles} />,
   );
-  const sidebar = container.querySelector<HTMLElement>(
-    '[data-slot="demo-sidebar"]',
-  )!;
+  const sidebar = must(
+    container.querySelector<HTMLElement>('[data-slot="demo-sidebar"]'),
+    "demo sidebar",
+  );
   await user.click(within(sidebar).getByRole("button", { name: "팀" }));
   expect(container.querySelector('[data-slot="demo-icon-storage"]')).toBeNull();
   await openPanel();
@@ -128,12 +137,7 @@ it("shows the browser note only for liquid glass", () => {
     ),
   ).toBeNull();
   unmount();
-  render(
-    <StylePage
-      style={designStyles.find((s) => s.id === "liquid-glass")!}
-      styles={designStyles}
-    />,
-  );
+  render(<StylePage style={styleOf("liquid-glass")} styles={designStyles} />);
   expect(
     screen.getByText("굴절 효과는 Chrome 계열 브라우저에서 가장 잘 보입니다."),
   ).toBeInTheDocument();

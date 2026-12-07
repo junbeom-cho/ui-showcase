@@ -80,7 +80,7 @@ export function FirstUseFormat() {
               {projects.map((p) => (
                 <li key={p.id}>
                   <a
-                    href="#"
+                    href={`https://app.example/projects/${p.id}`}
                     data-project-id={p.id}
                     onClick={(e) => e.preventDefault()}
                     className="flex items-center gap-3 rounded-lg border px-3 py-2.5 outline-none hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-1"
@@ -228,7 +228,7 @@ const TODOS: Todo[] = [
 /** 3. Everything done: the empty list is a reward, not a dead end. */
 export function AllDoneFormat() {
   const [todos, setTodos] = useState(TODOS);
-  const [focusTarget, setFocusTarget] = useState<number | "title" | null>(null);
+  const focusTarget = useRef<number | "title" | null>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const nextId = useRef(TODOS.length + 1);
   const id = useId();
@@ -236,25 +236,26 @@ export function AllDoneFormat() {
   const finished = todos.filter((t) => t.done);
 
   // a ticked box moves to the other list; send the focus somewhere that still exists
+  // runs after the render the todo change caused, once the target exists
   useEffect(() => {
-    if (focusTarget === null) return;
-    if (focusTarget === "title") title.current?.focus();
-    else document.getElementById(`${id}-${focusTarget}`)?.focus();
-    setFocusTarget(null);
-  }, [focusTarget, id]);
+    const target = focusTarget.current;
+    if (target === null) return;
+    focusTarget.current = null;
+    if (target === "title") title.current?.focus();
+    else document.getElementById(`${id}-${target}`)?.focus();
+  });
 
   const setDone = (todo: Todo, done: boolean) => {
     const next = todos.map((t) => (t.id === todo.id ? { ...t, done } : t));
     setTodos(next);
     const left = next.filter((t) => !t.done);
-    if (done) setFocusTarget(left[0]?.id ?? "title");
-    else setFocusTarget(todo.id);
+    focusTarget.current = done ? (left[0]?.id ?? "title") : todo.id;
   };
 
   const add = () => {
     const todo = { id: nextId.current++, text: "새 할 일", done: false };
     setTodos((prev) => [...prev, todo]);
-    setFocusTarget(todo.id);
+    focusTarget.current = todo.id;
   };
 
   const row = (t: Todo) => (

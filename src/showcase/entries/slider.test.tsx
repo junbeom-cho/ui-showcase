@@ -3,8 +3,11 @@ import userEvent from "@testing-library/user-event";
 import { sliderEntry } from "./slider";
 
 const user = () => userEvent.setup();
-const demo = (title: string) =>
-  sliderEntry.examples.find((x) => x.title === title)!.Demo;
+const demo = (title: string) => {
+  const example = sliderEntry.examples.find((x) => x.title === title);
+  if (!example) throw new Error(`no example: ${title}`);
+  return example.Demo;
+};
 const status = () => screen.getByRole("status");
 const thumb = (name: string) => screen.getByRole("slider", { name });
 const focus = (el: HTMLElement) => act(() => el.focus());

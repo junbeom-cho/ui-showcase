@@ -41,7 +41,7 @@ export function ComponentPage({
   entry: ShowcaseEntry;
   entries: ShowcaseEntry[];
 }) {
-  const category = categories.find((c) => c.id === entry.category)!;
+  const category = categories.find((c) => c.id === entry.category);
 
   return (
     <article className="flex flex-col gap-14">
@@ -52,7 +52,7 @@ export function ComponentPage({
               <BreadcrumbLink href={hrefFor(null)}>개요</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
-            <BreadcrumbItem>{category.label}</BreadcrumbItem>
+            <BreadcrumbItem>{category?.label ?? entry.category}</BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
               <BreadcrumbPage>{entry.name}</BreadcrumbPage>

@@ -2,6 +2,12 @@ import { render, screen, within } from "@testing-library/react";
 import { designStyles } from "./registry";
 import { StylesIndexPage } from "./styles-index-page";
 
+/** Fails the test with a clear message when `value` is missing. */
+function must<T>(value: T | null | undefined, what: string): T {
+  if (value === null || value === undefined) throw new Error(`no ${what}`);
+  return value;
+}
+
 it("shows a linked card for each of the 9 styles", () => {
   render(<StylesIndexPage styles={designStyles} />);
   expect(
@@ -21,8 +27,10 @@ it("shows a linked card for each of the 9 styles", () => {
 it("draws each thumbnail with its own style and keeps it inert", () => {
   const { container } = render(<StylesIndexPage styles={designStyles} />);
   for (const s of designStyles) {
-    const demo = container.querySelector(`[data-design-style="${s.id}"]`);
-    expect(demo, s.id).not.toBeNull();
-    expect(demo!.closest("[inert]"), s.id).not.toBeNull();
+    const demo = must(
+      container.querySelector(`[data-design-style="${s.id}"]`),
+      `${s.id} demo`,
+    );
+    expect(demo.closest("[inert]"), s.id).not.toBeNull();
   }
 });

@@ -17,8 +17,11 @@ beforeAll(() => {
 });
 
 const user = () => userEvent.setup();
-const demo = (title: string) =>
-  popoverEntry.examples.find((x) => x.title === title)!.Demo;
+const demo = (title: string) => {
+  const example = popoverEntry.examples.find((x) => x.title === title);
+  if (!example) throw new Error(`no example: ${title}`);
+  return example.Demo;
+};
 const status = () => screen.getByRole("status");
 
 it("is an overlay findable by other names, with a Korean sentence", () => {
@@ -49,10 +52,13 @@ it("opens with a labelled state gallery, pinning hover and focus", () => {
     "비활성",
     "열림",
   ]);
-  const button = (label: string) =>
-    items
-      .find((li) => li.lastElementChild?.textContent === label)!
-      .querySelector("button")!;
+  const button = (label: string) => {
+    const el = items
+      .find((li) => li.lastElementChild?.textContent === label)
+      ?.querySelector("button");
+    if (!el) throw new Error(`no button: ${label}`);
+    return el;
+  };
   expect(button("닫힘")).toHaveAttribute("aria-expanded", "false");
   expect(button("호버")).toHaveAttribute("data-demo-state", "hover");
   expect(button("포커스")).toHaveAttribute("data-demo-state", "focus");

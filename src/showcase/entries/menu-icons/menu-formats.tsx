@@ -84,7 +84,7 @@ export function HamburgerFormat() {
                       {SCREENS.map(({ label, icon: Icon }) => (
                         <li key={label}>
                           <a
-                            href="#"
+                            href={`#${label}`}
                             aria-current={
                               label === current ? "page" : undefined
                             }

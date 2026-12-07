@@ -71,7 +71,7 @@ export function RecurrenceFormat() {
           : { type: "never" },
   };
   const upcoming = repeats ? nextOccurrences(rule, today, 5) : [today];
-  const unit = FREQUENCIES.find((f) => f.value === frequency)!.unit;
+  const unit = FREQUENCIES.find((f) => f.value === frequency)?.unit ?? "";
 
   return (
     <div className="flex w-full max-w-md flex-col gap-4">

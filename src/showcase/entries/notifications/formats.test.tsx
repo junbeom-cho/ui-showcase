@@ -326,6 +326,7 @@ it("coach mark: steps through the tour with buttons and arrow keys, focus in the
   const u = userEvent.setup();
   render(<CoachMarkFormat />);
   const bubble = () => screen.queryByRole("dialog");
+  const openBubble = () => screen.getByRole("dialog");
   const replay = screen.getByRole("button", { name: "코치마크 다시 보기" });
   // open when the page loads, but it does not grab focus until used
   expect(bubble()).toHaveAccessibleName("여기서 계좌를 연결해요");
@@ -336,7 +337,7 @@ it("coach mark: steps through the tour with buttons and arrow keys, focus in the
     document.querySelector('[data-slot="coach-spotlight"]'),
   ).not.toBeNull();
 
-  await u.click(within(bubble()!).getByRole("button", { name: "다음" }));
+  await u.click(within(openBubble()).getByRole("button", { name: "다음" }));
   expect(bubble()).toHaveAccessibleName("잔액을 한곳에서 봐요");
   expect(bubble()).toHaveFocus();
   expect(status()).toHaveTextContent("안내 2/3");
@@ -344,7 +345,7 @@ it("coach mark: steps through the tour with buttons and arrow keys, focus in the
   await u.keyboard("{ArrowRight}");
   expect(bubble()).toHaveAccessibleName("입출금 알림은 여기에");
   expect(
-    within(bubble()!).getByRole("button", { name: "시작하기" }),
+    within(openBubble()).getByRole("button", { name: "시작하기" }),
   ).toBeInTheDocument();
   await u.keyboard("{ArrowLeft}");
   expect(bubble()).toHaveTextContent("2/3");
@@ -358,7 +359,7 @@ it("coach mark: steps through the tour with buttons and arrow keys, focus in the
   expect(bubble()).toHaveAccessibleName("여기서 계좌를 연결해요");
   expect(bubble()).toHaveFocus();
   for (const name of ["다음", "다음", "시작하기"])
-    await u.click(within(bubble()!).getByRole("button", { name }));
+    await u.click(within(openBubble()).getByRole("button", { name }));
   expect(bubble()).toBeNull();
   expect(status()).toHaveTextContent("안내를 모두 봤습니다");
 

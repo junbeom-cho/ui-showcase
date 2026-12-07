@@ -76,7 +76,10 @@ export function BannerFormat() {
             <p className="flex-1">
               11월 20일(금) 새벽 2시~4시에 점검합니다. 이 시간에는 결제가 되지
               않습니다.{" "}
-              <a href="#" className="font-medium underline underline-offset-3">
+              <a
+                href="#maintenance"
+                className="font-medium underline underline-offset-3"
+              >
                 자세히
               </a>
             </p>

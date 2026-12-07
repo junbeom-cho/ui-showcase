@@ -35,14 +35,15 @@ const SETTINGS: RailPage = {
 export function SideRailFormat() {
   const [expanded, setExpanded] = useState(false);
   const [current, setCurrent] = useState("mail");
-  const page = [...RAIL_PAGES, SETTINGS].find((p) => p.id === current)!;
+  const page =
+    [...RAIL_PAGES, SETTINGS].find((p) => p.id === current) ?? SETTINGS;
 
   const item = (p: RailPage) => {
     const selected = p.id === current;
     return (
       <li key={p.id}>
         <a
-          href="#"
+          href={`#${p.id}`}
           aria-current={selected ? "page" : undefined}
           aria-label={
             p.badge ? `${p.label}, 읽지 않음 ${p.badge}개` : undefined

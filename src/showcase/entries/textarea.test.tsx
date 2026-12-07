@@ -3,8 +3,11 @@ import userEvent from "@testing-library/user-event";
 import { textareaEntry } from "./textarea";
 
 const user = () => userEvent.setup();
-const demo = (title: string) =>
-  textareaEntry.examples.find((x) => x.title === title)!.Demo;
+const demo = (title: string) => {
+  const example = textareaEntry.examples.find((x) => x.title === title);
+  if (!example) throw new Error(`no example: ${title}`);
+  return example.Demo;
+};
 
 it("is a multi-line field in the input category, findable by other names", () => {
   expect(textareaEntry).toMatchObject({
@@ -51,10 +54,11 @@ it("opens with a labelled state gallery, pinning hover and focus", () => {
 
   const over = items.find(
     (li) => li.lastElementChild?.textContent === "글자 수 초과",
-  )!;
+  );
+  if (!over) throw new Error("no over-limit item");
   const [count, limit] = within(over)
     .getByText(/\/ 20$/)
-    .textContent!.split(" / ")
+    .textContent.split(" / ")
     .map(Number);
   if (count === undefined || limit === undefined)
     throw new Error("no character count");

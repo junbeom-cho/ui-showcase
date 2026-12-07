@@ -197,8 +197,8 @@ export function nextOccurrences(
       if (date.getDate() !== start.getDate()) continue;
       if (!push(date)) break;
     }
-    if (until && out.length > 0 && isAfter(addDays(out.at(-1)!, 1), until))
-      break;
+    const last = out.at(-1);
+    if (until && last && isAfter(addDays(last, 1), until)) break;
   }
   return out.slice(0, max);
 }

@@ -1,3 +1,4 @@
+import { BreadcrumbLink } from "@/components/ui/breadcrumb";
 import type { CategoryId, ShowcaseEntry } from "./types";
 
 const make = (
@@ -33,7 +34,7 @@ const make = (
     {
       title: "응용",
       description: `${name} 응용 예시`,
-      Demo: () => <a href="#">link in {id}</a>,
+      Demo: () => <BreadcrumbLink href="#">link in {id}</BreadcrumbLink>,
     },
   ],
 });

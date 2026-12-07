@@ -47,6 +47,16 @@ import { cn } from "@/lib/utils";
 import { StateGrid } from "../state-grid";
 import type { ShowcaseEntry } from "../types";
 
+/** The option with this value; the lists are fixed, so a miss is a bug. */
+function byValue<T extends { value: string }>(
+  list: readonly T[],
+  value: string,
+) {
+  const option = list.find((x) => x.value === value);
+  if (!option) throw new Error(`unknown option: ${value}`);
+  return option;
+}
+
 const shareUrl = "https://example.com/d/2026-plan";
 
 /*
@@ -400,8 +410,8 @@ function Placement() {
   const [open, setOpen] = useState(false);
   const [side, setSide] = useState<Side>("bottom");
   const [align, setAlign] = useState<Align>("center");
-  const sideInfo = sides.find((s) => s.value === side)!;
-  const alignInfo = aligns.find((a) => a.value === align)!;
+  const sideInfo = byValue(sides, side);
+  const alignInfo = byValue(aligns, align);
 
   return (
     <div className="flex w-full max-w-lg flex-col items-center gap-4">

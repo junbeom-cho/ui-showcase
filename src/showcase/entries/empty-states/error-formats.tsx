@@ -105,7 +105,7 @@ export function NotFoundFormat() {
                 <p className="text-xs text-muted-foreground">
                   혹시 이 페이지인가요?{" "}
                   <a
-                    href="#"
+                    href="https://shop.example/events/winter-sale"
                     onClick={(e) => {
                       e.preventDefault();
                       go({

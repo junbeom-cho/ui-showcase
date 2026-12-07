@@ -159,7 +159,7 @@ function CollapsibleSidebar() {
 
 function ActiveItemSidebar() {
   const [current, setCurrent] = useState("home");
-  const page = pages.find((p) => p.id === current)!;
+  const page = pages.find((p) => p.id === current);
   return (
     <Frame width="9rem" className="h-56">
       <Sidebar collapsible="none">
@@ -182,7 +182,7 @@ function ActiveItemSidebar() {
         </SidebarContent>
       </Sidebar>
       <div className="flex-1 p-4">
-        <p className="text-sm font-semibold">{page.label}</p>
+        <p className="text-sm font-semibold">{page?.label}</p>
         <p className="mt-1 text-xs text-muted-foreground">
           메뉴를 누르면 이 영역이 바뀝니다.
         </p>

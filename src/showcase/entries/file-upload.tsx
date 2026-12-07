@@ -70,11 +70,9 @@ function Dropzone({
   };
 
   return (
-    <label
-      data-slot="file-upload-dropzone"
-      data-dragging={isDragging || undefined}
-      data-disabled={disabled || undefined}
-      data-demo-state={demo === "focus" ? "focus" : undefined}
+    // the drop target is only for a pointer carrying files; the keyboard uses the input inside
+    <div
+      className="w-full"
       onDragEnter={(e) => {
         hold(e);
         if (disabled) return;
@@ -96,50 +94,57 @@ function Dropzone({
         setDragging(false);
         if (!disabled) onFiles(Array.from(e.dataTransfer?.files ?? []));
       }}
-      className={cn(
-        "relative flex w-full flex-col items-center gap-1.5 rounded-xl border-2 border-dashed border-input bg-background px-4 text-center outline-none motion-safe:transition-colors",
-        compact ? "py-4" : "py-7",
-        disabled
-          ? "cursor-not-allowed opacity-50"
-          : "cursor-pointer hover:border-foreground/30 hover:bg-muted/40",
-        // the real input is hidden, so its keyboard focus is drawn on the whole zone
-        "has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50",
-        "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
-        "data-dragging:border-primary data-dragging:bg-primary/5",
-      )}
     >
-      <input
-        type="file"
-        data-slot="file-upload-input"
-        className="sr-only"
-        accept={accept}
-        multiple={multiple}
-        disabled={disabled}
-        aria-labelledby={`${id}-text`}
-        aria-describedby={hint ? `${id}-hint` : undefined}
-        onChange={(e) => {
-          onFiles(Array.from(e.target.files ?? []));
-          e.target.value = ""; // so choosing the same file again still counts
-        }}
-      />
-      <CloudUploadIcon
-        aria-hidden
+      <label
+        data-slot="file-upload-dropzone"
+        data-dragging={isDragging || undefined}
+        data-disabled={disabled || undefined}
+        data-demo-state={demo === "focus" ? "focus" : undefined}
         className={cn(
-          "size-7 text-muted-foreground",
-          isDragging && "text-primary",
+          "relative flex w-full flex-col items-center gap-1.5 rounded-xl border-2 border-dashed border-input bg-background px-4 text-center outline-none motion-safe:transition-colors",
+          compact ? "py-4" : "py-7",
+          disabled
+            ? "cursor-not-allowed opacity-50"
+            : "cursor-pointer hover:border-foreground/30 hover:bg-muted/40",
+          // the real input is hidden, so its keyboard focus is drawn on the whole zone
+          "has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50",
+          "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+          "data-dragging:border-primary data-dragging:bg-primary/5",
         )}
-      />
-      <span id={`${id}-text`} className="text-sm font-medium">
-        {isDragging
-          ? "여기에 놓으세요"
-          : "파일을 끌어다 놓거나 눌러서 고르세요"}
-      </span>
-      {hint && (
-        <span id={`${id}-hint`} className="text-xs text-muted-foreground">
-          {hint}
+      >
+        <input
+          type="file"
+          data-slot="file-upload-input"
+          className="sr-only"
+          accept={accept}
+          multiple={multiple}
+          disabled={disabled}
+          aria-labelledby={`${id}-text`}
+          aria-describedby={hint ? `${id}-hint` : undefined}
+          onChange={(e) => {
+            onFiles(Array.from(e.target.files ?? []));
+            e.target.value = ""; // so choosing the same file again still counts
+          }}
+        />
+        <CloudUploadIcon
+          aria-hidden
+          className={cn(
+            "size-7 text-muted-foreground",
+            isDragging && "text-primary",
+          )}
+        />
+        <span id={`${id}-text`} className="text-sm font-medium">
+          {isDragging
+            ? "여기에 놓으세요"
+            : "파일을 끌어다 놓거나 눌러서 고르세요"}
         </span>
-      )}
-    </label>
+        {hint && (
+          <span id={`${id}-hint`} className="text-xs text-muted-foreground">
+            {hint}
+          </span>
+        )}
+      </label>
+    </div>
   );
 }
 

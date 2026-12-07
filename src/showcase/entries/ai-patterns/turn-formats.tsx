@@ -227,7 +227,13 @@ export function EditPromptFormat() {
   const reply = replies[index];
   const [draft, setDraft] = useState<string | null>(null);
   const editButton = useRef<HTMLButtonElement>(null);
+  const editBox = useRef<HTMLTextAreaElement>(null);
 
+  const edit = () => {
+    setDraft(questions[index] ?? "");
+    // into the editor once it has rendered
+    window.setTimeout(() => editBox.current?.focus());
+  };
   const cancel = () => {
     setDraft(null);
     // back to the button that opened the editor
@@ -284,7 +290,7 @@ export function EditPromptFormat() {
                   size="icon-xs"
                   aria-label="질문 고치기"
                   disabled={busy}
-                  onClick={() => setDraft(questions[index] ?? "")}
+                  onClick={edit}
                 >
                   <PencilIcon />
                 </Button>
@@ -302,8 +308,8 @@ export function EditPromptFormat() {
             className="ml-auto flex w-[85%] flex-col gap-2 rounded-2xl border bg-muted/40 p-2"
           >
             <Textarea
+              ref={editBox}
               aria-label="질문 고치기"
-              autoFocus
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               onFocus={(e) =>

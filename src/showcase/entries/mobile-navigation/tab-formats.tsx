@@ -83,7 +83,9 @@ export function TabBarItem({
 
 type Tab = "home" | "search" | "cart" | "wish" | "me";
 
-const TABS: { id: Tab; label: string; icon: LucideIcon }[] = [
+type TabItem = { id: Tab; label: string; icon: LucideIcon };
+
+const TABS: [TabItem, ...TabItem[]] = [
   { id: "home", label: "홈", icon: HouseIcon },
   { id: "search", label: "검색", icon: SearchIcon },
   { id: "cart", label: "장바구니", icon: ShoppingBagIcon },
@@ -229,7 +231,7 @@ export function BottomTabFormat() {
   const [tab, setTab] = useState<Tab>("home");
   const [cart, setCart] = useState(2);
   const [note, setNote] = useState("");
-  const current = TABS.find((t) => t.id === tab)!;
+  const current = TABS.find((t) => t.id === tab) ?? TABS[0];
 
   return (
     <div className="flex w-full max-w-sm flex-col items-center gap-3">

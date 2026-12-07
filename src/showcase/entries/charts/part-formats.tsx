@@ -556,41 +556,51 @@ export function HeatmapFormat() {
             <div className="relative min-w-0 flex-1">
               <svg
                 ref={svgRef}
-                role="group"
+                role="grid"
+                // the cells hold the tab stop; the grid itself is only focusable by script
+                tabIndex={-1}
                 aria-label="날짜별 커밋 수 격자. 방향키로 칸을 옮깁니다"
                 viewBox={`0 0 ${GRID_W} ${GRID_H}`}
                 width="100%"
-                className="block h-auto overflow-visible"
+                className="block h-auto overflow-visible outline-none"
                 onKeyDown={move}
                 onPointerLeave={() => setActive((a) => (a?.focus ? a : null))}
               >
-                {days.map((d, i) => (
-                  <rect
-                    key={d.time}
-                    data-index={i}
-                    data-level={heatLevel(d.count)}
-                    x={d.week * PITCH}
-                    y={d.weekday * PITCH}
-                    width={CELL}
-                    height={CELL}
-                    rx={2.5}
-                    // a transparent stroke widens the hit area over the gap around the cell
-                    strokeWidth={GAP}
-                    tabIndex={i === current ? 0 : -1}
-                    role="img"
-                    aria-label={`${dayLabel(d.time)} · 커밋 ${d.count}개`}
-                    className="cursor-pointer outline-none"
-                    style={{
-                      fill: `var(--heat-${heatLevel(d.count)})`,
-                      stroke: "transparent",
-                    }}
-                    onPointerEnter={() => setActive({ index: i, focus: false })}
-                    onFocus={() => {
-                      setCurrent(i);
-                      setActive({ index: i, focus: true });
-                    }}
-                    onBlur={() => setActive(null)}
-                  />
+                {WEEKDAY_NAMES.map((name, weekday) => (
+                  <g key={name} role="row">
+                    {days.map((d, i) =>
+                      d.weekday !== weekday ? null : (
+                        <rect
+                          key={d.time}
+                          data-index={i}
+                          data-level={heatLevel(d.count)}
+                          x={d.week * PITCH}
+                          y={d.weekday * PITCH}
+                          width={CELL}
+                          height={CELL}
+                          rx={2.5}
+                          // a transparent stroke widens the hit area over the gap around the cell
+                          strokeWidth={GAP}
+                          tabIndex={i === current ? 0 : -1}
+                          role="gridcell"
+                          aria-label={`${dayLabel(d.time)} · 커밋 ${d.count}개`}
+                          className="cursor-pointer outline-none"
+                          style={{
+                            fill: `var(--heat-${heatLevel(d.count)})`,
+                            stroke: "transparent",
+                          }}
+                          onPointerEnter={() =>
+                            setActive({ index: i, focus: false })
+                          }
+                          onFocus={() => {
+                            setCurrent(i);
+                            setActive({ index: i, focus: true });
+                          }}
+                          onBlur={() => setActive(null)}
+                        />
+                      ),
+                    )}
+                  </g>
                 ))}
                 {shown && (
                   <rect

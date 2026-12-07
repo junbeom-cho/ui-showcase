@@ -102,7 +102,7 @@ function TouchScreen({
   const box = useRef<HTMLDivElement>(null);
   const [fingers, setFingers] = useState<(Point & { id: number })[]>([]);
   const at = (e: PointerEvent) => {
-    const r = box.current!.getBoundingClientRect();
+    const r = box.current?.getBoundingClientRect() ?? new DOMRect();
     return { id: e.pointerId, x: e.clientX - r.left, y: e.clientY - r.top };
   };
 

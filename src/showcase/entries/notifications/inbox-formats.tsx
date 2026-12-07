@@ -35,7 +35,9 @@ import { CountBadge } from "./parts";
 
 type Tab = "home" | "chat" | "news" | "me";
 
-const TABS: { id: Tab; label: string; icon: LucideIcon }[] = [
+type TabItem = { id: Tab; label: string; icon: LucideIcon };
+
+const TABS: [TabItem, ...TabItem[]] = [
   { id: "home", label: "홈", icon: HouseIcon },
   { id: "chat", label: "채팅", icon: MessageCircleIcon },
   { id: "news", label: "소식", icon: BellIcon },
@@ -78,7 +80,7 @@ export function BadgeCountFormat() {
     return t.label;
   };
 
-  const current = TABS.find((t) => t.id === tab)!;
+  const current = TABS.find((t) => t.id === tab) ?? TABS[0];
 
   return (
     <div className="flex w-full max-w-sm flex-col gap-3">

@@ -277,7 +277,7 @@ export function AutocompleteFormat() {
                 <SearchIcon aria-hidden />
               </InputGroupAddon>
             </InputGroup>
-            <ul
+            <div
               id={listId}
               role="listbox"
               aria-label="검색어 제안"
@@ -285,17 +285,21 @@ export function AutocompleteFormat() {
               className="absolute inset-x-0 top-full z-10 mt-1 rounded-lg border bg-popover p-1 shadow-md"
             >
               {suggestions.map((p, i) => (
-                <li
+                <div
                   key={p.id}
                   id={optionId(i)}
                   role="option"
+                  // the field keeps the focus and points here with aria-activedescendant
+                  tabIndex={-1}
                   // one clean name; the bold piece would otherwise split the words for some readers
                   aria-label={`${p.name}, ${p.category}`}
                   aria-selected={i === active}
-                  // keep the focus in the field while the pointer picks
-                  onMouseDown={(e) => e.preventDefault()}
+                  // pick on press and keep the focus in the field
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    pick(p.name);
+                  }}
                   onMouseMove={() => setActive(i)}
-                  onClick={() => pick(p.name)}
                   className={cn(
                     "flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-sm",
                     i === active && "bg-muted",
@@ -311,9 +315,9 @@ export function AutocompleteFormat() {
                   <span className="text-xs text-muted-foreground">
                     {p.category}
                   </span>
-                </li>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
           {chosen && (
             <ul aria-label="검색 결과" className="divide-y">
@@ -374,8 +378,7 @@ export function RecentSearchesFormat() {
 
   // the panel stays while the focus moves between the field and its own buttons
   const onBlur = (event: FocusEvent<HTMLDivElement>) => {
-    if (!event.currentTarget.contains(event.relatedTarget as Node | null))
-      setFocused(false);
+    if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
   };
 
   return (

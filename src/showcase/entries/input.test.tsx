@@ -3,8 +3,11 @@ import userEvent from "@testing-library/user-event";
 import { inputEntry } from "./input";
 
 const user = () => userEvent.setup();
-const demo = (title: string) =>
-  inputEntry.examples.find((x) => x.title === title)!.Demo;
+const demo = (title: string) => {
+  const example = inputEntry.examples.find((x) => x.title === title);
+  if (!example) throw new Error(`no example: ${title}`);
+  return example.Demo;
+};
 
 it("is a text field in the input category, findable by other names", () => {
   expect(inputEntry).toMatchObject({

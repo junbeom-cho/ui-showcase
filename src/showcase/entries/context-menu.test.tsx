@@ -23,8 +23,11 @@ beforeAll(() => {
 });
 
 const user = () => userEvent.setup();
-const demo = (title: string) =>
-  contextMenuEntry.examples.find((x) => x.title === title)!.Demo;
+const demo = (title: string) => {
+  const example = contextMenuEntry.examples.find((x) => x.title === title);
+  if (!example) throw new Error(`no example: ${title}`);
+  return example.Demo;
+};
 const status = () => screen.getByRole("status");
 const rightClick = (element: Element) => fireEvent.contextMenu(element);
 
@@ -153,6 +156,13 @@ it("file menu: items act on the right-clicked file, including a submenu", async 
   ]);
   expect(status()).toHaveTextContent('"보고서.pdf"을(를) 복제했습니다.');
 
+  // a file is a button that opens its menu from the keyboard too
+  const tile = screen.getByRole("button", { name: "예산.xlsx" });
+  tile.focus();
+  await u.keyboard("{Enter}");
+  expect(screen.getByRole("menu")).toHaveTextContent("예산.xlsx");
+  await u.keyboard("{Escape}");
+
   // jsdom has no layout, so Radix cannot trace a pointer sliding into the submenu
   // (it closes it); the arrow keys reach it the same way a keyboard user does.
   rightClick(screen.getByText("여행 사진.png"));
@@ -180,7 +190,7 @@ it("view options: checkbox and radio items keep the menu open and change the lis
   const names = () =>
     within(screen.getByRole("list", { name: "폴더 내용" }))
       .getAllByRole("listitem")
-      .map((li) => li.querySelector("span")!.textContent);
+      .map((li) => li.querySelector("span")?.textContent);
   expect(names()).toEqual([
     "디자인 시안.fig",
     "사진 모음.zip",
@@ -223,9 +233,9 @@ it("text edit menu: cut and copy need a selection, paste needs something copied"
   const u = user();
   const TextEdit = demo("텍스트 편집 메뉴");
   render(<TextEdit />);
-  const memo = screen.getByRole("textbox", {
+  const memo = screen.getByRole<HTMLTextAreaElement>("textbox", {
     name: "메모",
-  }) as HTMLTextAreaElement;
+  });
   const original = memo.value;
 
   memo.setSelectionRange(original.length, original.length);

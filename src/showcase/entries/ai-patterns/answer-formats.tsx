@@ -452,8 +452,9 @@ export function CitationsFormat() {
                     “{source.quote}”
                   </blockquote>
                   <a
-                    href="#"
-                    onClick={(e) => e.preventDefault()}
+                    href={`https://${source.site}`}
+                    target="_blank"
+                    rel="noreferrer"
                     className="inline-flex w-fit items-center gap-1 text-primary underline-offset-4 hover:underline"
                   >
                     원문 열기

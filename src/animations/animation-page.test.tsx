@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type { Params } from "./types";
 import { AnimationPage } from "./animation-page";
 import { AnimationsIndexPage } from "./animations-index-page";
 import { testAnimations } from "./test-animations";
@@ -13,7 +14,20 @@ const pick = (index: number) => {
 const wave = pick(0);
 const dots = pick(1);
 const scene = () => screen.getByTestId("scene");
-const sceneParams = () => JSON.parse(scene().dataset.params!);
+const sceneParams = (): Params => {
+  const json = scene().dataset.params;
+  if (json === undefined) throw new Error("scene has no data-params");
+  const parsed: unknown = JSON.parse(json);
+  if (typeof parsed !== "object" || parsed === null)
+    throw new Error("data-params is not an object");
+  return Object.fromEntries(
+    Object.entries(parsed).map(([key, value]: [string, unknown]) => {
+      if (typeof value !== "number")
+        throw new Error(`param ${key} is not a number`);
+      return [key, value];
+    }),
+  );
+};
 
 describe("AnimationPage", () => {
   it("names the style and links back to the animation index", () => {

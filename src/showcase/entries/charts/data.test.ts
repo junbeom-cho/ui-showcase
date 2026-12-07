@@ -47,7 +47,9 @@ it("trendTo: ends exactly at the given value", () => {
 it("stocks: 30 prices each, moving the way their change says", () => {
   for (const s of STOCKS) expect(s.prices).toHaveLength(30);
   const change = (name: string) => {
-    const p = STOCKS.find((s) => s.name === name)!.prices;
+    const stock = STOCKS.find((s) => s.name === name);
+    if (!stock) throw new Error(`no stock ${name}`);
+    const p = stock.prices;
     return percentChange(nth(p, 28), nth(p, 29));
   };
   expect(change("한빛전자")).toBeCloseTo(2.3, 0);

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { TimerIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -152,6 +152,7 @@ function States() {
 }
 
 function DarkPatternsSpecimen() {
+  const insuranceId = useId();
   return (
     <div className="flex w-80 flex-col gap-3 rounded-xl border bg-background p-4">
       <div className="flex items-start justify-between gap-2">
@@ -168,13 +169,13 @@ function DarkPatternsSpecimen() {
           00:09
         </span>
       </div>
-      <label
+      <div
         data-slot="dark-pattern-trick"
         className="flex items-center gap-2 rounded-md bg-muted px-2 py-1.5 text-xs"
       >
-        <Checkbox checked tabIndex={-1} />
-        여행자 보험 추가 (+12,900원)
-      </label>
+        <Checkbox id={insuranceId} checked tabIndex={-1} />
+        <label htmlFor={insuranceId}>여행자 보험 추가 (+12,900원)</label>
+      </div>
       <Button data-slot="dark-pattern-primary" size="lg" tabIndex={-1}>
         201,900원 결제하기
       </Button>

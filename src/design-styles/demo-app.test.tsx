@@ -2,6 +2,12 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { DemoApp } from "./demo-app";
 
+/** Fails the test with a clear message when `value` is missing. */
+function must<T>(value: T | null | undefined, what: string): T {
+  if (value === null || value === undefined) throw new Error(`no ${what}`);
+  return value;
+}
+
 it("scopes the demo with data-design-style", () => {
   const { container } = render(<DemoApp styleId="flat" />);
   expect(container.firstElementChild).toHaveAttribute(
@@ -41,9 +47,10 @@ it("labels its controls", () => {
 
 it("marks the current item in the side menu", () => {
   const { container } = render(<DemoApp styleId="flat" />);
-  const sidebar = container.querySelector<HTMLElement>(
-    '[data-slot="demo-sidebar"]',
-  )!;
+  const sidebar = must(
+    container.querySelector<HTMLElement>('[data-slot="demo-sidebar"]'),
+    "demo sidebar",
+  );
   expect(
     within(sidebar).getByText("홈").closest("[aria-current]"),
   ).toHaveAttribute("aria-current", "page");
@@ -52,7 +59,10 @@ it("marks the current item in the side menu", () => {
 describe("things to try on the dashboard (D-019)", () => {
   const user = userEvent.setup();
   const sidebar = (container: HTMLElement) =>
-    container.querySelector<HTMLElement>('[data-slot="demo-sidebar"]')!;
+    must(
+      container.querySelector<HTMLElement>('[data-slot="demo-sidebar"]'),
+      "demo sidebar",
+    );
 
   it("switches views from the side menu", async () => {
     const { container } = render(<DemoApp styleId="flat" />);
@@ -166,13 +176,18 @@ it("uses 3D images only in the 3d-icons style", () => {
 
 it("bends the liquid-glass backdrop only near the card edges", () => {
   const { container } = render(<DemoApp styleId="liquid-glass" />);
-  const filter = container.querySelector("filter#liquid-glass-refraction")!;
-  const edgeMap = filter.querySelector("feImage");
-  expect(edgeMap, "edge displacement map").not.toBeNull();
+  const filter = must(
+    container.querySelector("filter#liquid-glass-refraction"),
+    "refraction filter",
+  );
+  const edgeMap = must(
+    filter.querySelector("feImage"),
+    "edge displacement map",
+  );
   expect(filter.querySelector("feTurbulence"), "whole-card noise").toBeNull();
   expect(filter.querySelector("feDisplacementMap")).toHaveAttribute(
     "in2",
-    edgeMap!.getAttribute("result")!,
+    must(edgeMap.getAttribute("result"), "edge map result"),
   );
 });
 

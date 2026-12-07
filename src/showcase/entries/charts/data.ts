@@ -28,7 +28,8 @@ export function niceTicks(max: number, count = 5): number[] {
   if (!(max > 0)) return [0, 1];
   const rough = max / count;
   const power = 10 ** Math.floor(Math.log10(rough));
-  const step = [1, 2, 5, 10].map((m) => m * power).find((s) => s >= rough)!;
+  const step =
+    [1, 2, 5, 10].map((m) => m * power).find((s) => s >= rough) ?? 10 * power;
   const top = Math.ceil(max / step) * step;
   return Array.from({ length: Math.round(top / step) + 1 }, (_, i) =>
     Number((i * step).toPrecision(12)),
