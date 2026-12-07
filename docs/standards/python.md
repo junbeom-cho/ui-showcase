@@ -14,10 +14,11 @@
 ## 금지
 - `pip`으로 직접 설치하지 않고 `requirements.txt`를 직접 고치지 않는다. 필요하면 `uv export`로 만든다.
 - Ruff 설정에 `quote-style`, `indent-width`를 넣지 않는다.
+- 외부 입력(JSON 등)을 확인 없이 타입으로 단정하지 않는다. 모양이 정해진 응답은 `TypedDict`로 정의하고, 필요한 키를 확인한 뒤 그 타입으로 다룬다.
 
 ## 도구가 검사하는 것
 - Ruff: `E`, `W`, `F`, `I`, `N`, `B`, `UP`, `SIM`, `C4`, `PTH`, `G`, `DTZ`. 줄 길이 99(`E501`), 주석·docstring 72(`W505`). PEP 8이 99자를 허용하는 조건이다.
-- mypy `strict`: 공개 함수 타입 힌트 포함
+- mypy `strict`(공개 함수 타입 힌트 포함)와 `disallow_any_explicit = true`(명시적 `Any` 금지, `strict`에 들지 않는다). `pyproject.toml`의 `[tool.mypy]`에 둔다.
 - pytest-cov: 라인 커버리지 80%(`uv run pytest --cov`, `fail_under = 80`)
 
-기준 버전: Python 3.14, PEP 8, PEP 257, Ruff 0.17, mypy 2.4 (2026-12-07 확인)
+기준 버전: Python 3.14, PEP 8, PEP 257, Ruff 0.17, mypy 2.4 (2026-12-08 확인)

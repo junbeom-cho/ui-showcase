@@ -11,15 +11,16 @@
 - 형식은 Prettier 기본값을 쓰고, 설정 파일에는 `plugins`만 둔다.
 - 린트는 oxlint, 타입 검사는 TypeScript 7의 `tsc --noEmit`(또는 프로젝트의 `tsc -b`)로 한다.
 - 테스트는 Vitest로 대상 파일 옆 `<이름>.test.ts(x)`에 두고, `describe`에 대상을, `it`에 한국어 문장을 쓴다.
+- 타입은 타입 가드, `instanceof`, zod로 좁힌다.
+- `as` 단언은 `src/test/`의 테스트 대역·준비 코드에서만 허용한다. 브라우저·DOM 인터페이스의 일부만 구현할 때 쓰고 이유를 주석으로 적는다.
 
 ## 금지
 - 서버 코드에서 이벤트 루프를 막는 동기 호출을 쓰지 않는다. 오래 걸리면 작업 큐나 `worker_threads`로 보낸다.
 - Prettier 설정에 `singleQuote` 같은 스타일 옵션을 넣지 않는다.
-- 타입 오류를 타입 단언(`as`)으로 덮지 않는다. 타입 가드나 zod로 좁힌다.
 
 ## 도구가 검사하는 것
 - `tsc`: `strict`, `noUncheckedIndexedAccess`, `noImplicitOverride`, `noFallthroughCasesInSwitch`, `erasableSyntaxOnly`(`enum` 금지 포함), `verbatimModuleSyntax`(타입만 가져올 때 `import type`). `configs/tsconfig.json`
-- oxlint(`--deny-warnings`, 경고도 실패): typescript-eslint `recommended-type-checked`의 규칙 전부(`no-explicit-any`, `only-throw-error`, `no-floating-promises`, `no-unsafe-*` 등), `no-non-null-assertion`, `switch-exhaustiveness-check`, `import/no-default-export`(설정 파일 제외), `eqeqeq`, `prefer-const`, `no-var`, `no-console`. `configs/.oxlintrc.json`
+- oxlint(`--deny-warnings`, 경고도 실패): typescript-eslint `recommended-type-checked`의 규칙 전부(`no-explicit-any`, `only-throw-error`, `no-floating-promises`, `no-unsafe-*` 등), `no-non-null-assertion`, `consistent-type-assertions`(`as` 단언 금지, `as const`는 허용, `src/test/` 제외), `switch-exhaustiveness-check`, `import/no-default-export`(설정 파일 제외), `eqeqeq`, `prefer-const`, `no-var`, `no-console`. `configs/.oxlintrc.json`
 - Vitest: 라인 커버리지가 80%보다 낮으면 `vitest run --coverage`가 실패한다. 생성 코드만 뺀다. `configs/vitest.config.mjs`
 
 기준 버전: TypeScript 7.0, oxlint 1.93, Vitest 5.1, Google TypeScript Style Guide (2026-12-07 확인)
