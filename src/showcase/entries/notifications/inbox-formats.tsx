@@ -224,7 +224,7 @@ const INBOX_FILTERS = ["all", "unread"] as const;
 /** 6. A bell that opens every past notification, grouped by day, with unread marks. */
 export function NotificationCenterFormat() {
   const [notices, setNotices] = useState(NOTICES);
-  const [filter, setFilter] = useState<"all" | "unread">("all");
+  const [filter, setFilter] = useState<(typeof INBOX_FILTERS)[number]>("all");
   const [open, setOpen] = useState(false);
   const unread = notices.filter((n) => n.unread).length;
   const visible = notices.filter((n) => filter === "all" || n.unread);

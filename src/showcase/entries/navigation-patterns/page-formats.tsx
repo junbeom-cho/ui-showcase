@@ -329,11 +329,11 @@ const FURNITURE = [
 
 const KINDS = ["전체", "의자", "책상", "조명"];
 
-const LABEL_MODES = ["always", "auto"] as const;
+const HEADER_MODES = ["always", "auto"] as const;
 
 /** 9. The header stays on top of a scrolling page, or steps aside while you scroll down. */
 export function StickyHeaderFormat() {
-  const [mode, setMode] = useState<"always" | "auto">("always");
+  const [mode, setMode] = useState<(typeof HEADER_MODES)[number]>("always");
   const [kind, setKind] = useState("전체");
   const [scroll, onScroll] = useScrollDirection();
   const hidden = mode === "auto" && scroll.down && scroll.top > 64;
@@ -349,7 +349,7 @@ export function StickyHeaderFormat() {
         size="sm"
         aria-label="헤더 동작"
         value={mode}
-        onValueChange={whenOneOf(LABEL_MODES, setMode)}
+        onValueChange={whenOneOf(HEADER_MODES, setMode)}
       >
         <ToggleGroupItem value="always" className="px-3">
           항상 고정

@@ -45,7 +45,7 @@ const WIDTHS = ["wide", "narrow"] as const;
 
 /** 1. Logo, links and actions in one bar; below 576px of width the links fold into ☰. */
 export function TopNavFormat() {
-  const [width, setWidth] = useState<"wide" | "narrow">("wide");
+  const [width, setWidth] = useState<(typeof WIDTHS)[number]>("wide");
   const [current, setCurrent] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
