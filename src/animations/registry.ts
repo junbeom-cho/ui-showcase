@@ -37,9 +37,9 @@ export const ANIMATION_ORDER = [
   "cursor-effects",
 ] as const;
 
-/** Every file in ./styles exports `animation`; the file name is its id. */
+/** Every file in ./styles exports `animation`; the file name is its id. Tests live beside them and are left out. */
 export const animationModules = import.meta.glob<{ animation: AnimationStyle }>(
-  "./styles/*.tsx",
+  ["./styles/*.tsx", "!./styles/*.test.tsx"],
   { eager: true },
 );
 

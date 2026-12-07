@@ -24,6 +24,7 @@ export default defineConfig({
       include: ["src/**"],
       exclude: ["src/components/ui/**"],
       reporter: ["text", "html"],
+      thresholds: { lines: 80 },
     },
     // Vitest blanks CSS by default; the design-style scope test needs the real text.
     css: {
