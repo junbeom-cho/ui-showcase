@@ -397,7 +397,7 @@ export function StickyHeaderFormat() {
                   type="button"
                   aria-pressed={k === kind}
                   onClick={() => setKind(k)}
-                  className="h-7 shrink-0 rounded-full border px-3 text-xs outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
+                  className="h-7 shrink-0 rounded-full border px-3 text-xs outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
                 >
                   {k}
                 </button>

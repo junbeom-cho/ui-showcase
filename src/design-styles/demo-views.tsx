@@ -195,7 +195,7 @@ export function NotificationsMenu({
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={unread > 0 ? `알림 ${unread}개` : "알림"}
-        className="relative ml-auto flex shrink-0 rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="relative ml-auto flex shrink-0 rounded-full outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid"
       >
         <StyleIcon name="bell" styleId={styleId} slot="demo-icon-bell" />
         {unread > 0 && (

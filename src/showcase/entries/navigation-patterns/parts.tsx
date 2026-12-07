@@ -95,7 +95,7 @@ export function NavBadge({
 }
 
 export const navItemClass =
-  "relative inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md px-3 text-sm whitespace-nowrap text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:font-medium aria-[current=page]:text-foreground";
+  "relative inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md px-3 text-sm whitespace-nowrap text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-ring aria-[current=page]:font-medium aria-[current=page]:text-foreground";
 
 /**
  * One link in a horizontal bar that is 48px tall (h-12); the current page gets a bar

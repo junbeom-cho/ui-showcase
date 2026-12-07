@@ -453,7 +453,7 @@ function PickMany() {
                   type="button"
                   aria-label={`${topic} 빼기`}
                   onClick={() => toggle(topic)}
-                  className="grid size-5 place-items-center rounded-full outline-none hover:bg-foreground/10 focus-visible:ring-2 focus-visible:ring-ring/50"
+                  className="grid size-5 place-items-center rounded-full outline-none hover:bg-foreground/10 focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid"
                 >
                   <XIcon className="size-3" />
                 </button>

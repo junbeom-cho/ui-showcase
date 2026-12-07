@@ -93,7 +93,7 @@ export function HamburgerFormat() {
                               setCurrent(label);
                               setOpen(false);
                             }}
-                            className="flex h-9 items-center gap-3 rounded-md px-3 text-sm text-muted-foreground outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:bg-muted aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+                            className="flex h-9 items-center gap-3 rounded-md px-3 text-sm text-muted-foreground outline-none hover:bg-muted focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid aria-[current=page]:bg-muted aria-[current=page]:font-medium aria-[current=page]:text-foreground"
                           >
                             <Icon aria-hidden className="size-4" />
                             {label}
@@ -370,7 +370,7 @@ export function VeggieBurgerFormat() {
                       "손잡이는 메뉴를 열지 않습니다. 끌거나 ↑↓ 키로 순서를 바꿉니다",
                     )
                   }
-                  className="grid size-7 cursor-grab place-items-center rounded-md text-muted-foreground outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="grid size-7 cursor-grab place-items-center rounded-md text-muted-foreground outline-none hover:bg-muted focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid"
                 >
                   <EqualIcon aria-hidden className="size-4" />
                 </button>

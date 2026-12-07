@@ -219,7 +219,7 @@ export function DemoApp({
                 onClick={() => setView(item.view)}
                 className={cn(
                   // narrow: four tabs with the label under the icon; wide: icon and label side by side
-                  "flex min-w-0 flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-xs transition-colors outline-none hover:bg-foreground/[.04] focus-visible:ring-3 focus-visible:ring-ring/50 @xl:flex-row @xl:gap-2 @xl:px-3 @xl:text-sm @3xl:justify-start",
+                  "flex min-w-0 flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-xs transition-colors outline-none hover:bg-foreground/[.04] focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid @xl:flex-row @xl:gap-2 @xl:px-3 @xl:text-sm @3xl:justify-start",
                   view === item.view
                     ? "bg-foreground/[.06] font-semibold"
                     : "opacity-75 hover:opacity-100",

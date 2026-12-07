@@ -151,7 +151,7 @@ export function TopNavFormat() {
                             stay(event);
                             go(l.id);
                           }}
-                          className="flex h-10 items-center rounded-md px-3 text-sm text-muted-foreground outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:bg-muted aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+                          className="flex h-10 items-center rounded-md px-3 text-sm text-muted-foreground outline-none hover:bg-muted focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid aria-[current=page]:bg-muted aria-[current=page]:font-medium aria-[current=page]:text-foreground"
                         >
                           {l.label}
                         </a>
@@ -342,7 +342,7 @@ export function HamburgerFormat() {
                           setCurrent(p.id);
                           close("항목을 골라 닫음");
                         }}
-                        className="flex h-10 items-center gap-3 rounded-md px-3 text-sm text-muted-foreground outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:bg-muted aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+                        className="flex h-10 items-center gap-3 rounded-md px-3 text-sm text-muted-foreground outline-none hover:bg-muted focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid aria-[current=page]:bg-muted aria-[current=page]:font-medium aria-[current=page]:text-foreground"
                       >
                         <p.icon aria-hidden className="size-4" />
                         <span className="flex-1">{p.label}</span>
@@ -585,7 +585,7 @@ export function MegaMenuFormat() {
                         setOpenId((o) => (o === m.id ? null : m.id))
                       }
                       onKeyDown={(event) => onTriggerKeyDown(event, m.id)}
-                      className="inline-flex h-9 items-center gap-1 rounded-md px-3 text-sm whitespace-nowrap text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-expanded:bg-muted aria-expanded:text-foreground"
+                      className="inline-flex h-9 items-center gap-1 rounded-md px-3 text-sm whitespace-nowrap text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid aria-expanded:bg-muted aria-expanded:text-foreground"
                     >
                       {m.label}
                       <ChevronDownIcon
@@ -633,7 +633,7 @@ export function MegaMenuFormat() {
                               setOpenId(null);
                               triggers.current[open.id]?.focus();
                             }}
-                            className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-2.5 rounded-md p-2 outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+                            className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-2.5 rounded-md p-2 outline-none hover:bg-muted focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid"
                           >
                             <link.icon
                               aria-hidden
@@ -673,7 +673,7 @@ export function MegaMenuFormat() {
                       setOpenId(null);
                       triggers.current[open.id]?.focus();
                     }}
-                    className="text-sm font-medium underline underline-offset-3 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                    className="text-sm font-medium underline underline-offset-3 outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid"
                   >
                     {open.promo.cta} →
                   </a>

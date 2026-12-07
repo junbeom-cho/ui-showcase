@@ -107,8 +107,8 @@ function Dropzone({
             ? "cursor-not-allowed opacity-50"
             : "cursor-pointer hover:border-foreground/30 hover:bg-muted/40",
           // the real input is hidden, so its keyboard focus is drawn on the whole zone
-          "has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50",
-          "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+          "has-[input:focus-visible]:border-ring has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-ring has-[input:focus-visible]:outline-solid",
+          "focus-visible:border-ring focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid",
           "data-dragging:border-primary data-dragging:bg-primary/5",
         )}
       >

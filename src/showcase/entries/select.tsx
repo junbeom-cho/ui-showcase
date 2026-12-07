@@ -457,7 +457,7 @@ function NativeComparison() {
             id={`${id}-native`}
             value={native}
             onChange={(event) => setNative(event.target.value)}
-            className="h-8 w-full rounded-lg border border-input bg-transparent px-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="h-8 w-full rounded-lg border border-input bg-transparent px-2 text-sm outline-none focus-visible:border-ring focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid"
           >
             {requests.map((r) => (
               <option key={r} value={r}>

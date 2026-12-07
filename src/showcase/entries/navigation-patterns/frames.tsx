@@ -41,7 +41,7 @@ export function BrowserFrame({
             aria-label="뒤로"
             disabled={!canGoBack}
             onClick={onBack}
-            className="grid size-6 shrink-0 place-items-center rounded-md text-muted-foreground outline-none hover:bg-background focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-40"
+            className="grid size-6 shrink-0 place-items-center rounded-md text-muted-foreground outline-none hover:bg-background focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid disabled:opacity-40"
           >
             <ArrowLeftIcon aria-hidden className="size-3.5" />
           </button>

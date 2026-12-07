@@ -152,7 +152,7 @@ function StaggerScene({ params, paused, thumb }: SceneProps) {
           onClick={() => {
             startedAt.current = now.current;
           }}
-          className="absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-neutral-900 px-3 py-1 text-xs font-medium text-white shadow outline-none focus-visible:ring-3 focus-visible:ring-indigo-300"
+          className="absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-neutral-900 px-3 py-1 text-xs font-medium text-white shadow outline-none focus-visible:outline-3 focus-visible:outline-indigo-300 focus-visible:outline-solid"
         >
           <RotateCcwIcon className="size-3.5" />
           다시 등장

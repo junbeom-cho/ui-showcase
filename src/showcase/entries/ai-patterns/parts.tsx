@@ -218,7 +218,7 @@ export function Composer({
         e.preventDefault();
         if (ready) onSend();
       }}
-      className="flex flex-col gap-1.5 rounded-2xl border bg-background p-1.5 focus-within:ring-3 focus-within:ring-ring/50"
+      className="flex flex-col gap-1.5 rounded-2xl border bg-background p-1.5 focus-within:outline-3 focus-within:outline-ring focus-within:outline-solid"
     >
       {above}
       <Textarea
@@ -235,7 +235,7 @@ export function Composer({
             e.currentTarget.form?.requestSubmit();
           }
         }}
-        className="max-h-24 min-h-8 resize-none border-0 bg-transparent px-2 py-1 shadow-none focus-visible:ring-0 dark:bg-transparent"
+        className="max-h-24 min-h-8 resize-none border-0 bg-transparent px-2 py-1 shadow-none focus-visible:[box-shadow:none] dark:bg-transparent"
       />
       <div className="flex items-center gap-1">
         {leading}
@@ -292,7 +292,7 @@ export function SuggestionChips({
   className?: string;
 }) {
   const chip =
-    "h-8 text-xs outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50";
+    "h-8 text-xs outline-none hover:bg-muted focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50";
   return (
     <ul
       aria-label={label}
@@ -367,7 +367,7 @@ export function CitationMarker({
         if (e.key === "Escape") onClose?.();
       }}
       className={cn(
-        "mx-0.5 inline-grid h-4 min-w-4 -translate-y-1 place-items-center rounded-full bg-muted px-1 text-[10px] font-semibold tabular-nums outline-none hover:bg-primary hover:text-primary-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
+        "mx-0.5 inline-grid h-4 min-w-4 -translate-y-1 place-items-center rounded-full bg-muted px-1 text-[10px] font-semibold tabular-nums outline-none hover:bg-primary hover:text-primary-foreground focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid",
         active && "bg-primary text-primary-foreground",
       )}
     >

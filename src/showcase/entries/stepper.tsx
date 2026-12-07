@@ -139,7 +139,7 @@ function HorizontalStep({
           type="button"
           onClick={step.onSelect}
           data-demo-state={demoFocus ? "focus" : undefined}
-          className="flex flex-col items-center gap-1.5 rounded-md p-1 outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:transition-colors"
+          className="flex flex-col items-center gap-1.5 rounded-md p-1 outline-none hover:bg-muted focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid motion-safe:transition-colors"
         >
           {body}
         </button>

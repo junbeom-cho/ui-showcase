@@ -533,7 +533,7 @@ function ActionSheet() {
                   <button
                     type="button"
                     onClick={() => choose(label)}
-                    className="flex flex-col items-center gap-1.5 rounded-lg py-2 text-xs outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+                    className="flex flex-col items-center gap-1.5 rounded-lg py-2 text-xs outline-none hover:bg-muted focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid"
                   >
                     <span className="grid size-11 place-items-center rounded-full bg-muted">
                       <Icon aria-hidden className="size-5" />

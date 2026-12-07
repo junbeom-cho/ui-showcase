@@ -362,7 +362,7 @@ export function PinchFormat() {
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
           onDoubleClick={() => zoomTo(scale > 1 ? 1 : 2, "두 번 탭")}
-          className="relative aspect-square touch-none overflow-hidden rounded-md outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="relative aspect-square touch-none overflow-hidden rounded-md outline-none select-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid"
         >
           <div
             className={cn(

@@ -45,7 +45,7 @@ function Target({ look }: { look: Look }) {
           pressed ? "active" : look === "focus" ? "focus" : undefined
         }
         className={cn(
-          "relative flex h-12 w-24 items-center justify-center gap-1.5 rounded-xl border bg-background text-sm shadow-xs outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 active:bg-muted disabled:opacity-45",
+          "relative flex h-12 w-24 items-center justify-center gap-1.5 rounded-xl border bg-background text-sm shadow-xs outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid active:scale-95 active:bg-muted disabled:opacity-45",
           look === "dragging" &&
             "-translate-y-1.5 scale-105 rotate-2 shadow-lg",
         )}

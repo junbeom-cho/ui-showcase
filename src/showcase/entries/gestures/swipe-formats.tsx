@@ -171,7 +171,7 @@ export function SwipeFormat() {
             track.current = null;
             setDx(0);
           }}
-          className="touch-pan-y overflow-hidden rounded-xl outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="touch-pan-y overflow-hidden rounded-xl outline-none select-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid"
         >
           <div
             className={cn(
@@ -220,7 +220,7 @@ export function SwipeFormat() {
               tabIndex={i === index ? 0 : -1}
               onKeyDown={onDotKey}
               onClick={() => go(i, "점 누름")}
-              className="group grid size-6 place-items-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="group grid size-6 place-items-center rounded-full outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid"
             >
               <span
                 className={cn(
@@ -418,7 +418,7 @@ export function SwipeToDeleteFormat() {
                     transform: `translateX(${gone ? "-100%" : `${dx}px`})`,
                   }}
                   className={cn(
-                    "relative flex w-full touch-pan-y flex-col gap-0.5 bg-background px-3 py-2.5 text-left outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset",
+                    "relative flex w-full touch-pan-y flex-col gap-0.5 bg-background px-3 py-2.5 text-left outline-none select-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-ring focus-visible:outline-solid",
                     !dragging &&
                       "transition-transform duration-200 ease-out motion-reduce:transition-none",
                   )}
@@ -451,7 +451,7 @@ export function SwipeToDeleteFormat() {
                 setStatus(`‘${undo.mail.subject}’ 되돌림`);
                 setUndo(null);
               }}
-              className="shrink-0 rounded px-1.5 py-1 font-semibold text-sky-300 outline-none focus-visible:ring-2 focus-visible:ring-sky-300 dark:text-sky-600"
+              className="shrink-0 rounded px-1.5 py-1 font-semibold text-sky-300 outline-none focus-visible:outline-2 focus-visible:outline-sky-300 focus-visible:outline-solid dark:text-sky-600"
             >
               되돌리기
             </button>
@@ -579,7 +579,7 @@ export function EdgeSwipeFormat() {
             <button
               type="button"
               onClick={() => back("뒤로 버튼")}
-              className="flex h-9 items-center gap-0.5 rounded-md pr-2 text-sm text-sky-600 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 dark:text-sky-400"
+              className="flex h-9 items-center gap-0.5 rounded-md pr-2 text-sm text-sky-600 outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid dark:text-sky-400"
             >
               <ChevronLeftIcon aria-hidden className="size-5" />
               받은 편지함

@@ -3,7 +3,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 type Neighbour = { href: string; name: string };
 
 const linkClass =
-  "flex flex-col gap-1 rounded-md border border-rule bg-card px-4 py-3 outline-none hover:border-blueprint focus-visible:ring-2 focus-visible:ring-blueprint/40";
+  "flex flex-col gap-1 rounded-md border border-rule bg-card px-4 py-3 outline-none hover:border-blueprint focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-blueprint";
 
 /** "이전 / 다음" cards at the bottom of a component or style page. */
 export function NeighbourLinks({

@@ -32,7 +32,7 @@ import {
 } from "./products";
 
 const chipClass =
-  "inline-flex h-8 shrink-0 items-center gap-1 rounded-full border bg-background px-3 text-xs font-medium whitespace-nowrap outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background";
+  "inline-flex h-8 shrink-0 items-center gap-1 rounded-full border bg-background px-3 text-xs font-medium whitespace-nowrap outline-none hover:bg-muted focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-ring aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background";
 const chipOnClass =
   "border-foreground bg-foreground text-background hover:bg-foreground/85";
 
@@ -311,7 +311,7 @@ export function FacetFilterFormat() {
                   type="button"
                   aria-label={`${option.label} 조건 빼기`}
                   onClick={() => toggle(group, option.value, false)}
-                  className="inline-flex h-6 items-center gap-1 rounded-full bg-muted px-2 text-xs outline-none hover:bg-muted/70 focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="inline-flex h-6 items-center gap-1 rounded-full bg-muted px-2 text-xs outline-none hover:bg-muted/70 focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid"
                 >
                   {option.label}
                   <XIcon aria-hidden className="size-3" />

@@ -261,7 +261,7 @@ function ScreenTransitionsScene({ params, paused, thumb }: SceneProps) {
                 go(!open, true);
               }}
               className={cn(
-                "rounded-full px-3 py-1 text-xs font-medium ring-1 ring-black/10 outline-none focus-visible:ring-2 focus-visible:ring-indigo-400",
+                "rounded-full px-3 py-1 text-xs font-medium ring-1 ring-black/10 outline-none focus-visible:outline-2 focus-visible:outline-indigo-400 focus-visible:outline-solid",
                 kind === k.id
                   ? "bg-neutral-900 text-white"
                   : "bg-white/80 text-neutral-700",

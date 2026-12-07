@@ -29,7 +29,7 @@ import type { ShowcaseEntry } from "../types";
 
 // A link with a faint underline that darkens on hover; focus draws a ring.
 const linkClass =
-  "rounded-sm font-medium underline decoration-foreground/25 underline-offset-4 outline-none hover:decoration-foreground focus-visible:ring-3 focus-visible:ring-ring/50";
+  "rounded-sm font-medium underline decoration-foreground/25 underline-offset-4 outline-none hover:decoration-foreground focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-ring";
 // Drawn links copy the hovered look: the card only opens after a hover.
 const drawnLinkClass =
   "self-start text-sm font-medium underline decoration-foreground underline-offset-4";

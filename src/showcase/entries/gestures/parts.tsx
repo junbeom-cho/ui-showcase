@@ -189,4 +189,4 @@ export function ScreenHeader({
 }
 
 export const iconButton =
-  "grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground outline-none hover:bg-muted active:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-40";
+  "grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground outline-none hover:bg-muted active:bg-muted focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-ring disabled:opacity-40";

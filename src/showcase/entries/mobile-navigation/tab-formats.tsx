@@ -54,7 +54,7 @@ export function TabBarItem({
         if (!disabled) onSelect?.();
       }}
       className={cn(
-        "flex flex-col items-center gap-0.5 rounded-lg pt-2 pb-1 text-[10px] text-muted-foreground transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-inset active:bg-muted/80",
+        "flex flex-col items-center gap-0.5 rounded-lg pt-2 pb-1 text-[10px] text-muted-foreground transition-colors outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid active:bg-muted/80",
         selected && "font-semibold text-foreground",
         disabled && "pointer-events-none opacity-40",
       )}

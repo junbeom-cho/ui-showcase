@@ -44,7 +44,7 @@ function AnimationCard({ animation }: { animation: AnimationStyle }) {
   return (
     <article
       data-slot="app-surface"
-      className="group relative flex flex-col overflow-hidden rounded-md border border-rule bg-card hover:border-blueprint has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-blueprint/40"
+      className="group relative flex flex-col overflow-hidden rounded-md border border-rule bg-card hover:border-blueprint has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-blueprint has-[a:focus-visible]:outline-solid"
     >
       <LiveThumbnail animation={animation} />
       <div className="flex items-start justify-between gap-2 border-t border-rule px-4 py-3">

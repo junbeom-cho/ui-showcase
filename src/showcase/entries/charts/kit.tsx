@@ -312,7 +312,7 @@ export function LegendToggle({
       type="button"
       aria-pressed={pressed}
       onClick={onToggle}
-      className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 aria-[pressed=false]:text-muted-foreground aria-[pressed=false]:line-through"
+      className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs outline-none hover:bg-muted focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid aria-[pressed=false]:text-muted-foreground aria-[pressed=false]:line-through"
     >
       <span className={cn("inline-flex", !pressed && "opacity-30")}>
         <Key color={color} mark={mark} />
@@ -452,7 +452,7 @@ export function CrosshairLayer({
       aria-valuenow={(index ?? count - 1) + 1}
       aria-valuetext={valueText}
       aria-describedby={describedBy}
-      className="absolute inset-x-0 top-0 cursor-crosshair touch-pan-y rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+      className="absolute inset-x-0 top-0 cursor-crosshair touch-pan-y rounded-md outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid"
       style={{ height: PLOT.height }}
       {...handlers}
     />

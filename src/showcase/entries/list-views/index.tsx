@@ -44,7 +44,7 @@ function Row({
       data-demo-state={state}
       aria-current={selected || undefined}
       className={cn(
-        "flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=true]:bg-muted",
+        "flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left hover:bg-muted focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid aria-[current=true]:bg-muted",
         selected && "shadow-[inset_3px_0_0_var(--color-primary)]",
         disabled && "pointer-events-none opacity-45",
       )}

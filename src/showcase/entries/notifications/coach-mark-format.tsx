@@ -146,7 +146,7 @@ export function CoachMarkFormat() {
               ref={target("bell")}
               type="button"
               aria-label="알림"
-              className="grid size-8 place-items-center rounded-full outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="grid size-8 place-items-center rounded-full outline-none hover:bg-muted focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid"
             >
               <BellIcon aria-hidden className="size-4" />
             </button>
@@ -179,7 +179,7 @@ export function CoachMarkFormat() {
             onClick={() =>
               setResult("계좌 연결을 눌렀습니다. (예시라 여기서 멈춥니다)")
             }
-            className="absolute right-4 bottom-4 grid size-12 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="absolute right-4 bottom-4 grid size-12 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid"
           >
             <PlusIcon aria-hidden className="size-5" />
           </button>
@@ -206,7 +206,7 @@ export function CoachMarkFormat() {
                 aria-describedby={`${id}-body`}
                 tabIndex={-1}
                 onKeyDown={onKeyDown}
-                className="absolute inset-x-3 flex w-auto flex-col gap-2 rounded-xl bg-popover p-3 text-popover-foreground shadow-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="absolute inset-x-3 flex w-auto flex-col gap-2 rounded-xl bg-popover p-3 text-popover-foreground shadow-xl outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid"
                 style={
                   current.place === "below"
                     ? { top: spot.top + spot.height + 12 }

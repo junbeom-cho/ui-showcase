@@ -134,7 +134,7 @@ function Rating({
                   ? "cursor-not-allowed"
                   : "cursor-pointer hover:scale-115",
                 // the radio itself is hidden, so its keyboard focus is drawn around the star
-                "focus-visible:ring-3 focus-visible:ring-ring/50 has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
+                "focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-ring has-[:focus-visible]:outline-solid",
               )}
             >
               <input
@@ -462,7 +462,7 @@ function Distribution() {
                 type="button"
                 aria-pressed={filter === score}
                 onClick={() => setFilter(filter === score ? null : score)}
-                className="flex w-full items-center gap-2 rounded-md px-1.5 py-1 text-xs outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-muted aria-pressed:font-semibold"
+                className="flex w-full items-center gap-2 rounded-md px-1.5 py-1 text-xs outline-none hover:bg-muted focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid aria-pressed:bg-muted aria-pressed:font-semibold"
               >
                 {/* the space keeps the button's name "5점 82개" rather than "5점82개" */}
                 <span className="w-7 shrink-0 text-left tabular-nums">
@@ -578,7 +578,7 @@ function OtherShapes() {
               title={label}
               className={cn(
                 "relative cursor-pointer rounded-md p-0.5 motion-safe:transition-transform",
-                "has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
+                "has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-ring has-[:focus-visible]:outline-solid",
                 mood === value
                   ? "scale-110 text-amber-600"
                   : "text-muted-foreground/60 hover:text-muted-foreground",

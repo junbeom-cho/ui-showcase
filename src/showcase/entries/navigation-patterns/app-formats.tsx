@@ -53,7 +53,7 @@ export function SideRailFormat() {
             setCurrent(p.id);
           }}
           className={cn(
-            "group/rail relative flex h-10 items-center gap-3 rounded-lg px-3 text-sm text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
+            "group/rail relative flex h-10 items-center gap-3 rounded-lg px-3 text-sm text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid",
             selected && "bg-foreground/10 font-medium text-foreground",
           )}
         >

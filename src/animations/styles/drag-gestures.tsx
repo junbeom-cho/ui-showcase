@@ -845,7 +845,7 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
                     onBlur={() => {
                       if (held.current?.id === t.id) letGo(true);
                     }}
-                    className="grid h-full w-[clamp(18px,8%,34px)] shrink-0 cursor-grab place-items-center rounded-l-[inherit] text-neutral-400 outline-none focus-visible:bg-violet-50 focus-visible:text-violet-600 focus-visible:ring-2 focus-visible:ring-violet-400"
+                    className="grid h-full w-[clamp(18px,8%,34px)] shrink-0 cursor-grab place-items-center rounded-l-[inherit] text-neutral-400 outline-none focus-visible:bg-violet-50 focus-visible:text-violet-600 focus-visible:outline-2 focus-visible:outline-violet-400 focus-visible:outline-solid"
                     style={{ touchAction: "none" }}
                   >
                     <GripVerticalIcon className="size-[clamp(12px,3cqmin,18px)]" />
@@ -950,7 +950,7 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
                             touched();
                             remove(m.id, "archive", 0, true);
                           }}
-                          className="absolute inset-y-0 flex items-center justify-center overflow-hidden bg-amber-500 text-white outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-inset"
+                          className="absolute inset-y-0 flex items-center justify-center overflow-hidden bg-amber-500 text-white outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white focus-visible:outline-solid"
                           style={{ right: 0, width: 0 }}
                         >
                           <span
@@ -971,7 +971,7 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
                             touched();
                             remove(m.id, "delete", 0, true);
                           }}
-                          className="absolute inset-y-0 right-0 flex items-center justify-center overflow-hidden bg-rose-500 text-white outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-inset"
+                          className="absolute inset-y-0 right-0 flex items-center justify-center overflow-hidden bg-rose-500 text-white outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white focus-visible:outline-solid"
                           style={{ width: 0 }}
                         >
                           <span
@@ -1063,7 +1063,7 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
                       touched();
                       restoreAll();
                     }}
-                    className="rounded-full bg-neutral-900 px-3 py-1 text-white outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+                    className="rounded-full bg-neutral-900 px-3 py-1 text-white outline-none focus-visible:outline-2 focus-visible:outline-violet-400 focus-visible:outline-solid"
                   >
                     다시 채우기
                   </button>
@@ -1084,7 +1084,7 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
                       touched();
                       undo(true);
                     }}
-                    className="shrink-0 rounded font-semibold text-amber-300 outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                    className="shrink-0 rounded font-semibold text-amber-300 outline-none focus-visible:outline-2 focus-visible:outline-amber-300 focus-visible:outline-solid"
                   >
                     실행 취소
                   </button>

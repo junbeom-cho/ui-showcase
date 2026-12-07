@@ -367,7 +367,7 @@ function ConfettiScene({ params, paused, thumb }: SceneProps) {
           type="button"
           tabIndex={thumb ? -1 : 0}
           onClick={celebrate}
-          className="mt-[clamp(2px,1cqmin,8px)] rounded-full bg-neutral-900 font-medium text-white outline-none hover:bg-neutral-800 focus-visible:ring-3 focus-visible:ring-violet-300"
+          className="mt-[clamp(2px,1cqmin,8px)] rounded-full bg-neutral-900 font-medium text-white outline-none hover:bg-neutral-800 focus-visible:outline-3 focus-visible:outline-violet-300 focus-visible:outline-solid"
           style={{
             fontSize: "clamp(10px, 2.3cqmin, 15px)",
             padding: "clamp(4px, 1.2cqmin, 10px) clamp(10px, 3cqmin, 20px)",

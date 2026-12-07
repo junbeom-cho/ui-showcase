@@ -92,7 +92,7 @@ function KineticTypographyScene({ params, paused, thumb }: SceneProps) {
           maxLength={24}
           onChange={(e) => setText(e.target.value || " ")}
           aria-label="움직일 글자"
-          className="absolute bottom-4 left-1/2 w-56 -translate-x-1/2 rounded-full border border-black/15 bg-white/80 px-4 py-1.5 text-center text-sm outline-none focus-visible:ring-2 focus-visible:ring-black/30"
+          className="absolute bottom-4 left-1/2 w-56 -translate-x-1/2 rounded-full border border-black/15 bg-white/80 px-4 py-1.5 text-center text-sm outline-none focus-visible:outline-2 focus-visible:outline-black/60 focus-visible:outline-solid"
         />
       )}
     </div>

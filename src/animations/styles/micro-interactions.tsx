@@ -174,7 +174,7 @@ function MicroInteractionsScene({ params, paused, thumb }: SceneProps) {
           onClick={tap("like")}
           aria-pressed={liked}
           aria-label="좋아요"
-          className="relative grid size-12 place-items-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-rose-300"
+          className="relative grid size-12 place-items-center rounded-full outline-none focus-visible:outline-3 focus-visible:outline-rose-300 focus-visible:outline-solid"
         >
           {Array.from({ length: 8 }, (_, i) => (
             <span
@@ -203,7 +203,7 @@ function MicroInteractionsScene({ params, paused, thumb }: SceneProps) {
           onClick={tap("save")}
           aria-pressed={saved}
           aria-label="저장"
-          className="grid size-12 place-items-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-sky-300"
+          className="grid size-12 place-items-center rounded-full outline-none focus-visible:outline-3 focus-visible:outline-sky-300 focus-visible:outline-solid"
         >
           <BookmarkIcon
             ref={ref("bookmark")}
@@ -226,7 +226,7 @@ function MicroInteractionsScene({ params, paused, thumb }: SceneProps) {
           aria-label="알림"
           onClick={tap("toggle")}
           className={cn(
-            "relative h-8 w-14 rounded-full p-1 transition-colors duration-300 outline-none focus-visible:ring-3 focus-visible:ring-emerald-300",
+            "relative h-8 w-14 rounded-full p-1 transition-colors duration-300 outline-none focus-visible:outline-3 focus-visible:outline-emerald-300 focus-visible:outline-solid",
             on ? "bg-emerald-500" : "bg-neutral-300",
           )}
         >
@@ -242,7 +242,7 @@ function MicroInteractionsScene({ params, paused, thumb }: SceneProps) {
         <button
           type="button"
           onClick={tap("copy")}
-          className="flex items-center gap-2 rounded-lg bg-neutral-900 px-3 py-2 text-sm text-white outline-none focus-visible:ring-3 focus-visible:ring-neutral-400"
+          className="flex items-center gap-2 rounded-lg bg-neutral-900 px-3 py-2 text-sm text-white outline-none focus-visible:outline-3 focus-visible:outline-neutral-400 focus-visible:outline-solid"
         >
           <span ref={ref("copyIcon")} className="grid">
             {copied ? (
@@ -262,7 +262,7 @@ function MicroInteractionsScene({ params, paused, thumb }: SceneProps) {
           onClick={tap("send")}
           disabled={sendState !== "idle"}
           className={cn(
-            "flex min-w-24 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm text-white transition-colors outline-none focus-visible:ring-3 focus-visible:ring-indigo-300",
+            "flex min-w-24 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm text-white transition-colors outline-none focus-visible:outline-3 focus-visible:outline-indigo-300 focus-visible:outline-solid",
             sendState === "sent" ? "bg-emerald-500" : "bg-indigo-500",
           )}
         >
@@ -291,7 +291,7 @@ function MicroInteractionsScene({ params, paused, thumb }: SceneProps) {
           type="button"
           onClick={tap("rate")}
           aria-label={`별점 ${rating}점, 눌러서 바꾸기`}
-          className="flex gap-0.5 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-amber-300"
+          className="flex gap-0.5 rounded-md outline-none focus-visible:outline-3 focus-visible:outline-amber-300 focus-visible:outline-solid"
         >
           {Array.from({ length: 5 }, (_, i) => (
             <StarIcon

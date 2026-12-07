@@ -215,7 +215,7 @@ export function NoResultsFormat() {
                 type="button"
                 aria-label={`가격 조건 ${priceLabel(price)} 빼기`}
                 onClick={() => setPrice("all")}
-                className="inline-flex h-6 items-center gap-1 rounded-full bg-foreground px-2 text-background outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="inline-flex h-6 items-center gap-1 rounded-full bg-foreground px-2 text-background outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid"
               >
                 {priceLabel(price)}
                 <XIcon aria-hidden className="size-3" />

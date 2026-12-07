@@ -534,7 +534,7 @@ export function TimelineView() {
                           return next;
                         })
                       }
-                      className="flex flex-col items-start gap-0.5 rounded-md text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                      className="flex flex-col items-start gap-0.5 rounded-md text-left outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid"
                     >
                       <span className="text-xs text-muted-foreground tabular-nums">
                         {shortDate(p.visited)} · {p.category}

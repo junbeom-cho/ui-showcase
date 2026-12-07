@@ -748,7 +748,7 @@ function SpringPhysicsScene({ params, paused, thumb = false }: SceneProps) {
         onKeyDown={onKeyDown}
         onKeyUp={onKeyUp}
         onBlur={onBlur}
-        className="absolute top-0 left-0 size-11 cursor-grab rounded-full outline-none hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-[#e5484d]/70 active:cursor-grabbing"
+        className="absolute top-0 left-0 size-11 cursor-grab rounded-full outline-none hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-[#e5484d] focus-visible:outline-solid active:cursor-grabbing"
         style={{ touchAction: "none", transform: "translate(-100px, -100px)" }}
       />
     </div>

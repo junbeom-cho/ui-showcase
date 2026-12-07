@@ -54,7 +54,7 @@ function NavLink({
       aria-current={current ? "page" : undefined}
       onClick={onNavigate}
       className={cn(
-        "block border-l-2 border-transparent py-1.5 pr-2 pl-3 text-[14px] text-ink-muted outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-blueprint/40",
+        "block border-l-2 border-transparent py-1.5 pr-2 pl-3 text-[14px] text-ink-muted outline-none hover:text-ink focus-visible:outline-2 focus-visible:outline-blueprint focus-visible:outline-solid",
         current &&
           "border-blueprint font-medium text-blueprint hover:text-blueprint",
       )}
@@ -332,7 +332,7 @@ export function AppHeader({
     >
       <a
         href={hrefFor(null)}
-        className="hidden shrink-0 text-[17px] font-semibold tracking-tight text-ink outline-none focus-visible:ring-2 focus-visible:ring-blueprint/40 sm:block"
+        className="hidden shrink-0 text-[17px] font-semibold tracking-tight text-ink outline-none focus-visible:outline-2 focus-visible:outline-blueprint focus-visible:outline-solid sm:block"
       >
         UI 쇼케이스
       </a>
@@ -343,7 +343,7 @@ export function AppHeader({
             href={s.href}
             aria-current={section === s.id ? "page" : undefined}
             className={cn(
-              "flex items-center border-b-2 border-transparent px-2 text-[15px] whitespace-nowrap text-ink-muted outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-blueprint/40 sm:px-3",
+              "flex items-center border-b-2 border-transparent px-2 text-[15px] whitespace-nowrap text-ink-muted outline-none hover:text-ink focus-visible:outline-2 focus-visible:outline-blueprint focus-visible:outline-solid sm:px-3",
               section === s.id && "border-blueprint font-semibold text-ink",
             )}
           >

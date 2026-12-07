@@ -83,7 +83,7 @@ export function FirstUseFormat() {
                     href={`https://app.example/projects/${p.id}`}
                     data-project-id={p.id}
                     onClick={(e) => e.preventDefault()}
-                    className="flex items-center gap-3 rounded-lg border px-3 py-2.5 outline-none hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-1"
+                    className="flex items-center gap-3 rounded-lg border px-3 py-2.5 outline-none hover:bg-muted/60 focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-1"
                   >
                     <FolderIcon
                       aria-hidden

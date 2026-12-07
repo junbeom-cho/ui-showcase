@@ -165,9 +165,9 @@ function TagField({
       className={cn(
         "flex min-h-9 w-full cursor-text flex-wrap items-center gap-1.5 rounded-lg border border-input bg-background px-1.5 py-1 text-sm transition-colors",
         !disabled && "hover:border-foreground/30",
-        "focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50",
+        "focus-within:border-ring focus-within:outline-3 focus-within:outline-ring focus-within:outline-solid",
         // the box itself never takes focus; this draws the pinned focus look (data-demo-state)
-        "focus:border-ring focus:ring-3 focus:ring-ring/50",
+        "focus:border-ring focus:outline-3 focus:outline-ring focus:outline-solid",
         "data-invalid:border-destructive data-invalid:ring-3 data-invalid:ring-destructive/20",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
       )}
@@ -196,7 +196,7 @@ function TagField({
                       state.remove(index);
                       inputRef.current?.focus(); // the button is gone, so keep the caret nearby
                     }}
-                    className="grid size-5 place-items-center rounded-sm opacity-60 outline-none hover:bg-foreground/10 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/50"
+                    className="grid size-5 place-items-center rounded-sm opacity-60 outline-none hover:bg-foreground/10 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-solid"
                   >
                     <XIcon className="size-3" />
                   </button>

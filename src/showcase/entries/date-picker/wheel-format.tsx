@@ -114,7 +114,7 @@ function Wheel({
           if (option) onChange(Number(option.getAttribute("data-value")));
         }}
         style={{ paddingBlock: PAD }}
-        className="relative h-full snap-y snap-mandatory [scrollbar-width:none] overflow-y-auto overscroll-contain rounded-lg [mask-image:linear-gradient(transparent,black_30%,black_70%,transparent)] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-scrollbar]:hidden"
+        className="relative h-full snap-y snap-mandatory [scrollbar-width:none] overflow-y-auto overscroll-contain rounded-lg [mask-image:linear-gradient(transparent,black_30%,black_70%,transparent)] outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid [&::-webkit-scrollbar]:hidden"
       >
         {options.map((option) => (
           <div

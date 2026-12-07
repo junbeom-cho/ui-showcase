@@ -439,7 +439,7 @@ function CursorEffectsScene({ params, paused, thumb = false }: SceneProps) {
 
   const tab = thumb ? -1 : 0;
   const control =
-    "outline-none focus-visible:ring-2 focus-visible:ring-[#c8ff5a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0c11]";
+    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-[#c8ff5a] focus-visible:outline-offset-2";
 
   return (
     <div

@@ -272,7 +272,7 @@ function SelectableCards() {
             aria-checked={checked}
             aria-label={`${plan.name} · ${plan.price} · ${plan.note}`}
             onClick={() => setSelected(plan.id)}
-            className="rounded-xl text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="rounded-xl text-left outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid"
           >
             <Card
               size="sm"

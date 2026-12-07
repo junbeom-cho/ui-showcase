@@ -57,7 +57,7 @@ import type { ShowcaseEntry } from "../types";
 // A dashed area that takes right-clicks. It has no hover look; focus draws a ring
 // (Shift+F10 then opens the menu), and it stays marked while its menu is open.
 const areaClass =
-  "flex items-start justify-start rounded-lg border border-dashed border-foreground/25 bg-background p-3 text-sm text-muted-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-[state=open]:border-ring data-[state=open]:bg-muted/60";
+  "flex items-start justify-start rounded-lg border border-dashed border-foreground/25 bg-background p-3 text-sm text-muted-foreground outline-none focus-visible:border-ring focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-ring data-[state=open]:border-ring data-[state=open]:bg-muted/60";
 
 /**
  * Enter and Space open the context menu of a focused trigger, as Shift+F10 and the menu key
@@ -333,7 +333,7 @@ const shareWays = ["링크 복사", "이메일로 보내기", "메신저로 보�
 const copyName = (name: string) => name.replace(/(\.[^.]+)?$/, " (사본)$1");
 
 const tileClass =
-  "flex w-full flex-col items-center gap-1.5 rounded-md p-2 text-center text-xs outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 data-[state=open]:bg-accent data-[state=open]:text-accent-foreground";
+  "flex w-full flex-col items-center gap-1.5 rounded-md p-2 text-center text-xs outline-none hover:bg-muted focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-ring data-[state=open]:bg-accent data-[state=open]:text-accent-foreground";
 
 function FileMenu() {
   const [files, setFiles] = useState(startFiles);
@@ -519,7 +519,7 @@ function ViewOptions() {
     <div className="flex w-full max-w-sm flex-col gap-3">
       <ContextMenu>
         <ContextMenuTrigger asChild>
-          <div className="flex flex-col gap-1 rounded-lg border bg-background p-2 has-focus-visible:ring-3 has-focus-visible:ring-ring/50 data-[state=open]:border-ring">
+          <div className="flex flex-col gap-1 rounded-lg border bg-background p-2 has-focus-visible:outline-3 has-focus-visible:outline-ring data-[state=open]:border-ring">
             {/* the keyboard way in: Shift+F10, the menu key, Enter or Space here opens the folder menu */}
             <button
               type="button"

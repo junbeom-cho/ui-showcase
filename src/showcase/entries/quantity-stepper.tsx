@@ -161,8 +161,8 @@ function QuantityStepper({
       data-demo-state={demoFocus ? "focus" : undefined}
       className={cn(
         "inline-flex h-9 w-fit shrink-0 items-center gap-0.5 rounded-lg border bg-background p-0.5 transition-colors",
-        "has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50",
-        "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+        "has-[input:focus-visible]:border-ring has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-ring has-[input:focus-visible]:outline-solid",
+        "focus-visible:border-ring focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid",
         invalid && "border-destructive ring-3 ring-destructive/20",
         disabled && "cursor-not-allowed opacity-50",
       )}

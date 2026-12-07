@@ -336,7 +336,7 @@ function TextEffectsScene({ params, paused, thumb }: SceneProps) {
           onChange={(e) => setCustom(e.target.value)}
           placeholder="내 문장을 넣어 보세요"
           aria-label="효과를 줄 문장"
-          className="absolute bottom-[clamp(8px,3cqh,20px)] left-1/2 w-[min(18rem,80cqw)] -translate-x-1/2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-center text-sm text-white outline-none placeholder:text-white/40 focus-visible:ring-2 focus-visible:ring-[#5eead4]/60"
+          className="absolute bottom-[clamp(8px,3cqh,20px)] left-1/2 w-[min(18rem,80cqw)] -translate-x-1/2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-center text-sm text-white outline-none placeholder:text-white/40 focus-visible:outline-2 focus-visible:outline-[#5eead4]/60 focus-visible:outline-solid"
         />
       )}
     </div>

@@ -294,7 +294,7 @@ function ScrollEffectsScene({ params, paused, thumb }: SceneProps) {
         tabIndex={thumb ? -1 : 0}
         aria-label="스크롤해 볼 수 있는 예시 페이지"
         className={cn(
-          "absolute inset-0 overflow-y-auto outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-inset",
+          "absolute inset-0 overflow-y-auto outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-violet-400 focus-visible:outline-solid",
           thumb ? "[scrollbar-width:none]" : "[scrollbar-width:thin]",
         )}
       >

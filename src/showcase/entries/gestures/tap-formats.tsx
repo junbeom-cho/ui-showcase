@@ -62,7 +62,7 @@ function TapButton({
       onPointerDown={(e) => ripple(e, ink.current)}
       onClick={onTap}
       className={cn(
-        "relative grid shrink-0 place-items-center rounded-full transition-[background-color,scale] duration-100 outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-90 active:bg-muted motion-reduce:transition-none",
+        "relative grid shrink-0 place-items-center rounded-full transition-[background-color,scale] duration-100 outline-none select-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid active:scale-90 active:bg-muted motion-reduce:transition-none",
         // the dashed box is the area that answers to a touch
         "after:pointer-events-auto after:absolute after:rounded-md after:border after:border-dashed after:border-sky-500/70 after:content-['']",
         small ? "size-6 [&_svg]:size-3.5" : "size-11 [&_svg]:size-5",
@@ -343,7 +343,7 @@ export function LongPressFormat() {
                     if (swallowClick.current) return;
                     setStatus(`‘${n.title}’ 열기 (짧게 탭)`);
                   }}
-                  className="flex min-w-0 flex-1 touch-pan-y flex-col items-start gap-0.5 rounded-lg px-3 py-2.5 text-left outline-none select-none [-webkit-touch-callout:none] focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="flex min-w-0 flex-1 touch-pan-y flex-col items-start gap-0.5 rounded-lg px-3 py-2.5 text-left outline-none select-none [-webkit-touch-callout:none] focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid"
                 >
                   <span className="flex items-center gap-1 text-sm font-medium">
                     {pinned.includes(n.id) && (

@@ -114,7 +114,7 @@ export function FabFormat() {
                   setNote("");
                 }
               }}
-              className="order-last flex h-12 min-w-12 items-center justify-center gap-1.5 rounded-2xl bg-primary px-3.5 text-primary-foreground shadow-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/60 active:scale-95"
+              className="order-last flex h-12 min-w-12 items-center justify-center gap-1.5 rounded-2xl bg-primary px-3.5 text-primary-foreground shadow-lg outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid active:scale-95"
             >
               <PlusIcon
                 aria-hidden
@@ -145,7 +145,7 @@ export function FabFormat() {
                     <button
                       type="button"
                       onClick={() => close(`${d.label}를 골랐어요`)}
-                      className="flex items-center gap-2 rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/60"
+                      className="flex items-center gap-2 rounded-full outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid"
                     >
                       <span className="rounded-md bg-background px-2 py-1 text-xs font-medium shadow">
                         {d.label}
@@ -222,7 +222,7 @@ function StackScreen({
         <button
           type="button"
           onClick={() => onOpen("reviews")}
-          className="flex items-center justify-between rounded-lg border px-3 py-2.5 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted"
+          className="flex items-center justify-between rounded-lg border px-3 py-2.5 text-sm outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid active:bg-muted"
         >
           리뷰 128개 보기
           <ChevronRightIcon
@@ -293,7 +293,7 @@ export function BackNavigationFormat() {
               type="button"
               aria-label={`뒤로, ${previous}`}
               onClick={back}
-              className="absolute left-1 flex h-8 items-center rounded-md pr-2 text-sm text-blue-600 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:opacity-50 dark:text-blue-400"
+              className="absolute left-1 flex h-8 items-center rounded-md pr-2 text-sm text-blue-600 outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid active:opacity-50 dark:text-blue-400"
             >
               <ChevronLeftIcon aria-hidden className="size-5" />
               {previous}
@@ -305,7 +305,7 @@ export function BackNavigationFormat() {
               type="button"
               aria-label="홈으로"
               onClick={home}
-              className="absolute right-2 grid size-8 place-items-center rounded-md text-muted-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:opacity-50"
+              className="absolute right-2 grid size-8 place-items-center rounded-md text-muted-foreground outline-none focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid active:opacity-50"
             >
               <HouseIcon aria-hidden className="size-4" />
             </button>

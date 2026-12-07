@@ -33,7 +33,7 @@ const APPS = [
 ];
 
 const tileClass =
-  "flex flex-col items-center gap-1 rounded-md p-2 text-xs outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=true]:bg-muted aria-[current=true]:font-medium";
+  "flex flex-col items-center gap-1 rounded-md p-2 text-xs outline-none hover:bg-muted focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-ring aria-[current=true]:bg-muted aria-[current=true]:font-medium";
 
 /** 04. 3×3 dots open a launcher that jumps to the company's other apps. */
 export function WaffleFormat() {

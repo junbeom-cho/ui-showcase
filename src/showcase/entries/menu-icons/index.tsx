@@ -69,7 +69,7 @@ function CompareFormat() {
               aria-pressed={id === picked}
               onClick={() => setPicked(id === picked ? "" : id)}
               className={cn(
-                "flex h-full w-full items-start gap-3 rounded-lg border bg-background p-3 text-left transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50",
+                "flex h-full w-full items-start gap-3 rounded-lg border bg-background p-3 text-left transition-colors outline-none hover:bg-muted focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid",
                 "aria-pressed:border-foreground aria-pressed:bg-muted",
               )}
             >
