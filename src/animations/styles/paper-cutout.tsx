@@ -162,6 +162,7 @@ function grainOver(
 
 function buildLayer(
   index: number,
+  def: LayerDef,
   w: number,
   h: number,
   scale: number,
@@ -169,7 +170,6 @@ function buildLayer(
   grain: HTMLCanvasElement,
   rnd: () => number,
 ): Layer {
-  const def = LAYERS[index];
   const margin = w * 0.07;
   const step = 4;
   const n = Math.ceil((w + margin * 2) / step) + 2;
@@ -202,7 +202,7 @@ function buildLayer(
   const s = sprite(w + margin * 2, bottom - top, margin, -top, scale, (c) => {
     const path = new Path2D();
     path.moveTo(-margin, bottom);
-    for (let i = 0; i < n; i++) path.lineTo(-margin + i * step, edge[i]);
+    edge.forEach((y, i) => path.lineTo(-margin + i * step, y));
     path.lineTo(-margin + (n - 1) * step, bottom);
     path.closePath();
 
@@ -225,7 +225,7 @@ function buildLayer(
     c.strokeStyle = "rgba(255, 248, 236, 0.55)";
     c.lineWidth = 1.6;
     c.beginPath();
-    for (let i = 0; i < n; i++) c.lineTo(-margin + i * step, edge[i]);
+    edge.forEach((y, i) => c.lineTo(-margin + i * step, y));
     c.stroke();
     c.restore();
 
@@ -364,9 +364,23 @@ function buildPaper(
   }
 
   const chosen = PRIORITY.slice(0, count).sort((a, b) => a - b);
-  const layers = chosen.map((index) =>
-    buildLayer(index, w, h, scale, shadow, grain, seeded(100 + index)),
-  );
+  const layers = chosen.flatMap((index) => {
+    const def = LAYERS[index];
+    return def
+      ? [
+          buildLayer(
+            index,
+            def,
+            w,
+            h,
+            scale,
+            shadow,
+            grain,
+            seeded(100 + index),
+          ),
+        ]
+      : [];
+  });
   return { key, sky, rays, sun, sunX, sunY, clouds, layers };
 }
 
@@ -384,8 +398,11 @@ function drawBoat(
   const fi = (bx - offX + L.margin) / L.step;
   const i = Math.max(1, Math.min(L.edge.length - 2, Math.floor(fi)));
   const f = Math.min(1, Math.max(0, fi - i));
-  const y = L.edge[i] * (1 - f) + L.edge[i + 1] * f + offY;
-  const slope = (L.edge[i + 1] - L.edge[i - 1]) / (2 * L.step);
+  const prev = L.edge[i - 1] ?? 0;
+  const here = L.edge[i] ?? 0;
+  const next = L.edge[i + 1] ?? 0;
+  const y = here * (1 - f) + next * f + offY;
+  const slope = (next - prev) / (2 * L.step);
   const angle = Math.atan(slope) * 0.6 + Math.sin(time * 1.3) * 0.04;
 
   ctx.save();
@@ -484,13 +501,14 @@ function PaperCutoutScene({ params, paused, thumb }: SceneProps) {
     resized,
     params,
   }: CanvasFrame) => {
-    const count = Math.round(params.layers);
-    const key = `${w}x${h}|${dpr}|${count}|${params.shadow}`;
+    const count = Math.round(params.layers ?? 6);
+    const shadowSetting = params.shadow ?? 1;
+    const key = `${w}x${h}|${dpr}|${count}|${shadowSetting}`;
     if (resized || !paper.current || paper.current.key !== key)
-      paper.current = buildPaper(key, w, h, dpr, count, params.shadow);
+      paper.current = buildPaper(key, w, h, dpr, count, shadowSetting);
     const p = paper.current;
     const min = Math.min(w, h);
-    const shadow = params.shadow * min * 0.028 * dpr; // live shadows are in device pixels
+    const shadow = shadowSetting * min * 0.028 * dpr; // live shadows are in device pixels
 
     // ease the parallax toward the pointer, back to centre when it leaves
     const view = look.current;

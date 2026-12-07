@@ -28,9 +28,18 @@ const easeInOut = (p: number) =>
   p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2;
 const easeOut = (p: number) => 1 - (1 - p) ** 3;
 
+/** The spring constants, falling back to the slider defaults. */
+const springOf = (p: Params) => ({
+  k: p.stiffness ?? 125,
+  c: p.damping ?? 10,
+  m: p.mass ?? 1,
+});
+
 /** ζ = c / (2√(km)): below 1 it overshoots, at 1 it settles fastest without overshooting, above 1 it creeps. */
-const dampingRatio = (p: Params) =>
-  p.damping / (2 * Math.sqrt(p.stiffness * p.mass));
+const dampingRatio = (p: Params) => {
+  const { k, c, m } = springOf(p);
+  return c / (2 * Math.sqrt(k * m));
+};
 
 type Regime = { name: string; note: string; color: string };
 function regimeOf(zeta: number): Regime {
@@ -55,7 +64,8 @@ function regimeOf(zeta: number): Regime {
 
 /** Rough time to come within 2% of rest, from the slowest decay rate of the motion. */
 function settleTime(p: Params) {
-  const omega = Math.sqrt(p.stiffness / p.mass);
+  const { k, m } = springOf(p);
+  const omega = Math.sqrt(k / m);
   const zeta = dampingRatio(p);
   const rate =
     zeta < 1 ? zeta * omega : omega * (zeta - Math.sqrt(zeta * zeta - 1));
@@ -182,9 +192,7 @@ function advance(s: Sim, dt: number, p: Params, thumb: boolean) {
     if (dt > 0) s.v += ((s.target - s.x) / dt - s.v) * Math.min(1, dt * 25);
     s.x = s.target;
   }
-  const k = p.stiffness;
-  const c = p.damping;
-  const m = p.mass;
+  const { k, c, m } = springOf(p);
   for (let left = dt; left > 1e-7; left -= H) {
     const h = Math.min(H, left);
     s.clock += h;
@@ -344,6 +352,7 @@ function drawInfo(
   p: Params,
   w: number,
 ) {
+  const { k, c, m } = springOf(p);
   const zeta = dampingRatio(p);
   const regime = regimeOf(zeta);
   const big = clamp(L.infoH * 0.3, 14, 26);
@@ -363,14 +372,14 @@ function drawInfo(
   );
   text(
     ctx,
-    `c / (2√(k·m)) = ${p.damping} / (2√(${p.stiffness} × ${p.mass.toFixed(1)}))`,
+    `c / (2√(k·m)) = ${c} / (2√(${k} × ${m.toFixed(1)}))`,
     x,
     y + big + small * 0.9,
     `${small}px ${MONO}`,
     MUTED,
     "top",
   );
-  const omega = Math.sqrt(p.stiffness / p.mass);
+  const omega = Math.sqrt(k / m);
   text(
     ctx,
     `고유 진동수 √(k/m) = ${omega.toFixed(1)} rad/s`,
@@ -462,7 +471,7 @@ function drawGraph(
     if (s.count < 2) return;
     ctx.beginPath();
     for (let i = 0; i < s.count; i++) {
-      const y = yOf(s.hist[at(i) + offset]);
+      const y = yOf(s.hist[at(i) + offset] ?? 0);
       if (i === 0) ctx.moveTo(xOf(i), y);
       else ctx.lineTo(xOf(i), y);
     }

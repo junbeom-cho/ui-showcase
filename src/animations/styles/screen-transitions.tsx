@@ -61,6 +61,9 @@ function ScreenTransitionsScene({ params, paused, thumb }: SceneProps) {
     setOpen(nextOpen);
   };
 
+  // row always indexes ROWS; the fallback only satisfies the type
+  const current = ROWS[row] ?? { name: "", area: "", hue: 0 };
+
   useLoop(
     box,
     ({ time }) => {
@@ -76,13 +79,17 @@ function ScreenTransitionsScene({ params, paused, thumb }: SceneProps) {
             slot % 2 === 0 &&
             (thumb || time - lastTouch.current > AUTO_AFTER * 2)
           ) {
-            setKind(KINDS[Math.floor(slot / 2) % KINDS.length].id);
+            const next = KINDS[Math.floor(slot / 2) % KINDS.length];
+            if (next) setKind(next.id);
           }
         }
       }
 
       const p = easeInOut(
-        Math.min(1, Math.max(0, (time - changedAt.current) / params.duration)),
+        Math.min(
+          1,
+          Math.max(0, (time - changedAt.current) / (params.duration ?? 0.45)),
+        ),
       );
       const x = open ? p : 1 - p; // 0 = list, 1 = detail
       const L = list.current?.style;
@@ -123,7 +130,7 @@ function ScreenTransitionsScene({ params, paused, thumb }: SceneProps) {
         C.width = `${width}%`;
         C.height = `${height}%`;
         C.borderRadius = `${mix(10, 0, x)}px`;
-        C.background = gradient(ROWS[row].hue);
+        C.background = gradient(current.hue);
         // the screens cross-fade underneath while the picture travels on top;
         // the detail's own picture only appears once the travelling one has landed
         L.opacity = String(1 - x);
@@ -141,8 +148,6 @@ function ScreenTransitionsScene({ params, paused, thumb }: SceneProps) {
       redrawKey: `${JSON.stringify(params)}|${kind}|${open}|${row}`,
     },
   );
-
-  const current = ROWS[row];
 
   return (
     <div

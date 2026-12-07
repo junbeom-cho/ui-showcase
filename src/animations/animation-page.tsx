@@ -31,7 +31,7 @@ export const prefersReducedMotion = () =>
   window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
 
 const decimals = (step: number) =>
-  Number.isInteger(step) ? 0 : String(step).split(".")[1].length;
+  Number.isInteger(step) ? 0 : (String(step).split(".")[1] ?? "").length;
 
 function ParamSlider({
   spec,
@@ -56,7 +56,9 @@ function ParamSlider({
         max={spec.max}
         step={spec.step}
         value={[value]}
-        onValueChange={([next]) => onChange(next)}
+        onValueChange={([next]) => {
+          if (next !== undefined) onChange(next);
+        }}
         thumbLabel={spec.label}
       />
     </div>
@@ -165,7 +167,7 @@ export function AnimationPage({
             <ParamSlider
               key={spec.key}
               spec={spec}
-              value={params[spec.key]}
+              value={params[spec.key] ?? spec.default}
               onChange={(value) => setParams({ ...params, [spec.key]: value })}
             />
           ))}

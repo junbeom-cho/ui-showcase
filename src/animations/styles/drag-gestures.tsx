@@ -235,7 +235,12 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
   });
   const first = useRef(true);
 
-  const trackOf = (id: string) => TRACKS.find((t) => t.id === id) ?? TRACKS[0];
+  const titleOf = (id: string) =>
+    (TRACKS.find((t) => t.id === id) ?? TRACKS[0])?.title ?? "";
+  // every id comes from TRACKS or MAILS, so the fallback entry is never made in practice
+  const rowOf = (id: string) => (rows.current[id] ??= newRow(0));
+  const mailOf = (id: string) => (mails.current[id] ??= newMail());
+  const threshold = (params.swipeThreshold ?? 60) / 100;
   const say = (text: string, inList = false) => {
     setLive(text);
     if (inList) setListNote(text);
@@ -257,7 +262,7 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
     drag.current = null;
     if (announce)
       say(
-        `${eul(trackOf(d.id).title)} ${order.current.indexOf(d.id) + 1}번째로 옮겼습니다.`,
+        `${eul(titleOf(d.id))} ${order.current.indexOf(d.id) + 1}번째로 옮겼습니다.`,
         true,
       );
   };
@@ -268,7 +273,7 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
     setGrabbed(null);
     if (announce)
       say(
-        `${eul(trackOf(h.id).title)} ${order.current.indexOf(h.id) + 1}번째에 내려놓았습니다.`,
+        `${eul(titleOf(h.id))} ${order.current.indexOf(h.id) + 1}번째에 내려놓았습니다.`,
         true,
       );
   };
@@ -279,13 +284,14 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
       if (key !== id && m.state === "open") m.state = "rest";
   };
   const setSwipeX = (s: Swipe, raw: number, t?: number) => {
-    const m = mails.current[s.id];
+    const m = mailOf(s.id);
     // dragging right only stretches a little: there is nothing on that side
     m.x = raw > 0 ? raw * 0.25 : Math.max(raw, -1);
     m.v = 0;
     if (t === undefined) return;
     s.samples.push({ x: m.x, t });
-    while (s.samples.length > 2 && t - s.samples[0].t > 120) s.samples.shift();
+    while (s.samples.length > 2 && t - (s.samples[0]?.t ?? t) > 120)
+      s.samples.shift();
   };
   const remove = (
     id: string,
@@ -293,7 +299,7 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
     v: number,
     announce: boolean,
   ) => {
-    const m = mails.current[id];
+    const m = mailOf(id);
     m.state = "leaving";
     m.v = Math.min(v, -2.5);
     const next = {
@@ -314,17 +320,17 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
   };
   /** Decide what a let-go row does: past the threshold (counting its speed) it goes, otherwise it rests open or closed. */
   const release = (id: string, v: number, announce: boolean) => {
-    const m = mails.current[id];
+    const m = mailOf(id);
     if (m.state !== "drag") return;
     const reach = -(m.x + v * PROJECT);
-    if (reach >= params.swipeThreshold / 100) remove(id, "delete", v, announce);
+    if (reach >= threshold) remove(id, "delete", v, announce);
     else {
       m.state = reach >= OPEN * 0.5 ? "open" : "rest";
       m.v = v;
     }
   };
   const restore = (id: string) => {
-    const m = mails.current[id];
+    const m = mailOf(id);
     if (
       m.state === "rest" ||
       m.state === "open" ||
@@ -380,7 +386,7 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
   const startVirtualSwipe = (id: string | undefined) => {
     if (!id) return;
     closeOthers(id);
-    const m = mails.current[id];
+    const m = mailOf(id);
     m.state = "drag";
     swipe.current = {
       id,
@@ -401,9 +407,7 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
     release(s.id, v, false);
   };
   const restingMail = (n: number) =>
-    MAILS.map((m) => m.id).filter((id) => mails.current[id].state === "rest")[
-      n
-    ];
+    MAILS.map((m) => m.id).filter((id) => mailOf(id).state === "rest")[n];
 
   const runDemo = (dt: number) => {
     const d = demo.current;
@@ -429,15 +433,16 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
       if (passed(d.prevList, pl, m.at)) {
         drop(false);
         const id = order.current[m.from];
-        drag.current = {
-          id,
-          pointerId: -1,
-          startY: 0,
-          rowPx: 1,
-          start: rows.current[id].x,
-          offset: 0,
-          virtual: true,
-        };
+        if (id !== undefined)
+          drag.current = {
+            id,
+            pointerId: -1,
+            startY: 0,
+            rowPx: 1,
+            start: rowOf(id).x,
+            offset: 0,
+            virtual: true,
+          };
       }
       const p = (pl - m.at) / MOVE_TIME;
       if (drag.current?.virtual && p >= 0 && p <= 1.2)
@@ -450,10 +455,7 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
     if (passed(d.prevSwipe, ps, 0)) restoreAll();
     if (passed(d.prevSwipe, ps, 0.7)) startVirtualSwipe(restingMail(0));
     if (passed(d.prevSwipe, ps, 3.7)) {
-      d.flickV = Math.max(
-        1.6,
-        (params.swipeThreshold / 100 + 0.06 - FLICK) / PROJECT,
-      );
+      d.flickV = Math.max(1.6, (threshold + 0.06 - FLICK) / PROJECT);
       d.flickTime = FLICK / d.flickV;
       startVirtualSwipe(restingMail(1));
     }
@@ -482,19 +484,19 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
   const step = (dt: number) => {
     clock.current += dt;
     runDemo(dt);
-    const zeta = 1 - params.bounce;
+    const zeta = 1 - (params.bounce ?? 0.4);
 
     const d = drag.current;
     if (d) {
       // the held row sits exactly under the finger; the order changes once it passes half a row
-      const r = rows.current[d.id];
+      const r = rowOf(d.id);
       r.x = clamp(d.start + d.offset, -0.4, N - 0.6);
       r.v = 0;
       const want = clamp(Math.round(r.x), 0, N - 1);
       if (order.current.indexOf(d.id) !== want) moveTo(d.id, want);
     }
     order.current.forEach((id, slot) => {
-      const r = rows.current[id];
+      const r = rowOf(id);
       if (d?.id !== id) stepSpring(r, slot, LIST_OMEGA, zeta, dt);
       r.lift = approach(
         r.lift,
@@ -538,7 +540,7 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
   const paint = () => {
     const E = els.current;
     for (const t of TRACKS) {
-      const r = rows.current[t.id];
+      const r = rowOf(t.id);
       const li = E[`row-${t.id}`];
       const card = E[`card-${t.id}`];
       const finger = E[`rowFinger-${t.id}`];
@@ -552,10 +554,10 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
       if (finger) finger.style.opacity = r.finger.toFixed(3);
     }
 
-    const T = params.swipeThreshold / 100;
+    const T = threshold;
     let top = 0;
     for (const mail of MAILS) {
-      const m = mails.current[mail.id];
+      const m = mailOf(mail.id);
       const wrap = E[`mail-${mail.id}`];
       const inner = E[`mailInner-${mail.id}`];
       const fg = E[`mailFg-${mail.id}`];
@@ -658,7 +660,7 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
       pointerId: e.pointerId,
       startY: e.clientY,
       rowPx: Math.max(1, e.currentTarget.offsetHeight),
-      start: rows.current[id].x,
+      start: rowOf(id).x,
       offset: 0,
       virtual: false,
     };
@@ -674,7 +676,7 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
   };
   const onHandleKey = (e: KeyboardEvent<HTMLButtonElement>, id: string) => {
     const h = held.current;
-    const title = trackOf(id).title;
+    const title = titleOf(id);
     if (e.key === " " || e.key === "Enter") {
       e.preventDefault();
       if (e.repeat) return;
@@ -710,7 +712,7 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
 
   // ---- input: swipe ----
   const onMailDown = (e: PointerEvent<HTMLDivElement>, id: string) => {
-    const m = mails.current[id];
+    const m = mailOf(id);
     if (thumb || !e.isPrimary || (e.pointerType === "mouse" && e.button !== 0))
       return;
     if (m.state !== "rest" && m.state !== "open") return;
@@ -738,7 +740,7 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
       // wait until the direction is clear: sideways is ours, up and down belongs to scrolling
       if (Math.hypot(dx, dy) < 6) return;
       s.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
-      if (s.axis === "x") mails.current[s.id].state = "drag";
+      if (s.axis === "x") mailOf(s.id).state = "drag";
     }
     if (s.axis === "x") setSwipeX(s, s.startDx + dx / s.rowPx, e.timeStamp);
   };
@@ -746,7 +748,7 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
     const s = swipe.current;
     if (!s || s.virtual || s.pointerId !== e.pointerId) return;
     swipe.current = null;
-    const m = mails.current[s.id];
+    const m = mailOf(s.id);
     if (s.axis === "x")
       release(
         s.id,
@@ -760,14 +762,14 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
   // keyboard users reach the buttons with Tab: focusing one opens its row
   const onActionsFocus = (id: string) => {
     touched();
-    const m = mails.current[id];
+    const m = mailOf(id);
     if (m.state !== "rest") return;
     closeOthers(id);
     m.state = "open";
   };
   const onActionsBlur = (e: FocusEvent<HTMLDivElement>, id: string) => {
     if (e.currentTarget.contains(e.relatedTarget as Node | null)) return;
-    const m = mails.current[id];
+    const m = mailOf(id);
     if (m.state === "open") m.state = "rest";
   };
 

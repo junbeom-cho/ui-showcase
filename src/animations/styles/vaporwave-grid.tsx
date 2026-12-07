@@ -41,10 +41,10 @@ function build(
   params: Record<string, number>,
   thumb: boolean,
 ): Vapor {
-  const hy = h * params.horizon;
+  const hy = h * (params.horizon ?? 0.55);
   const floorH = h - hy;
   const F = w / 9; // pixels per grid square on the nearest row
-  const R = params.sunSize * Math.min(w * 0.3, hy * 0.62);
+  const R = (params.sunSize ?? 1) * Math.min(w * 0.3, hy * 0.62);
   const sunX = w / 2;
   const sunY = hy - R * 0.42;
   const rnd = seeded(80);
@@ -196,12 +196,14 @@ function drawMountains(
 ) {
   const r = v.ridge;
   const n = r.length / 2;
+  const x = (i: number) => r[i * 2] ?? 0;
+  const y = (i: number) => r[i * 2 + 1] ?? v.hy;
   ctx.save();
   ctx.translate(shift, 0);
   ctx.beginPath();
-  ctx.moveTo(r[0], v.hy);
-  for (let i = 0; i < n; i++) ctx.lineTo(r[i * 2], r[i * 2 + 1]);
-  ctx.lineTo(r[(n - 1) * 2], v.hy);
+  ctx.moveTo(x(0), v.hy);
+  for (let i = 0; i < n; i++) ctx.lineTo(x(i), y(i));
+  ctx.lineTo(x(n - 1), v.hy);
   ctx.closePath();
   ctx.fillStyle = v.mountain;
   ctx.fill();
@@ -209,20 +211,19 @@ function drawMountains(
   // wireframe: each peak drops to the base between its neighbours, plus a half-height contour
   ctx.beginPath();
   for (let i = 0; i < n - 1; i++) {
-    const bx = (r[i * 2] + r[i * 2 + 2]) / 2;
-    ctx.moveTo(r[i * 2], r[i * 2 + 1]);
+    const bx = (x(i) + x(i + 1)) / 2;
+    ctx.moveTo(x(i), y(i));
     ctx.lineTo(bx, v.hy);
-    ctx.lineTo(r[i * 2 + 2], r[i * 2 + 3]);
+    ctx.lineTo(x(i + 1), y(i + 1));
   }
-  ctx.moveTo(r[0], v.hy - (v.hy - r[1]) * 0.45);
-  for (let i = 1; i < n; i++)
-    ctx.lineTo(r[i * 2], v.hy - (v.hy - r[i * 2 + 1]) * 0.45);
+  ctx.moveTo(x(0), v.hy - (v.hy - y(0)) * 0.45);
+  for (let i = 1; i < n; i++) ctx.lineTo(x(i), v.hy - (v.hy - y(i)) * 0.45);
   ctx.strokeStyle = "rgba(255, 90, 230, 0.4)";
   ctx.lineWidth = 1;
   ctx.stroke();
 
   ctx.beginPath();
-  for (let i = 0; i < n; i++) ctx.lineTo(r[i * 2], r[i * 2 + 1]);
+  for (let i = 0; i < n; i++) ctx.lineTo(x(i), y(i));
   ctx.strokeStyle = "#3ff0ff";
   if (!thumb) {
     ctx.globalAlpha = 0.3;
@@ -271,10 +272,13 @@ function VaporwaveGridScene({ params, paused, thumb }: SceneProps) {
     ctx.fillStyle = "#ffffff";
     const s = v.stars;
     for (let i = 0; i < s.length; i += 4) {
+      const size = s[i + 2] ?? 0;
       ctx.globalAlpha =
         0.25 +
-        0.75 * (0.5 + 0.5 * Math.sin(time * (1.2 + (i % 7) * 0.3) + s[i + 3]));
-      ctx.fillRect(s[i], s[i + 1], s[i + 2], s[i + 2]);
+        0.75 *
+          (0.5 +
+            0.5 * Math.sin(time * (1.2 + (i % 7) * 0.3) + (s[i + 3] ?? 0)));
+      ctx.fillRect(s[i] ?? 0, s[i + 1] ?? 0, size, size);
     }
     ctx.globalAlpha = 1;
 
@@ -289,7 +293,7 @@ function VaporwaveGridScene({ params, paused, thumb }: SceneProps) {
     ctx.fillRect(0, hy - h * 0.09, w, h * 0.18);
 
     // the floor: rows come toward the viewer, columns meet at the vanishing point
-    const d = params.density;
+    const d = params.density ?? 1;
     const offset = (time * 1.2) % (1 / d);
     ctx.beginPath();
     for (let k = 1; k / d - offset < FAR; k++) {

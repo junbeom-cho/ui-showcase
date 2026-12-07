@@ -5,7 +5,13 @@ import { AnimationsIndexPage } from "./animations-index-page";
 import { testAnimations } from "./test-animations";
 
 const user = userEvent.setup();
-const [wave, dots] = testAnimations;
+const pick = (index: number) => {
+  const animation = testAnimations[index];
+  if (animation === undefined) throw new Error(`no test animation #${index}`);
+  return animation;
+};
+const wave = pick(0);
+const dots = pick(1);
 const scene = () => screen.getByTestId("scene");
 const sceneParams = () => JSON.parse(scene().dataset.params!);
 

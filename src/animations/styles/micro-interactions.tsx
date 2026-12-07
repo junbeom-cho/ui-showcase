@@ -82,7 +82,7 @@ function MicroInteractionsScene({ params, paused, thumb }: SceneProps) {
     box,
     ({ time }) => {
       now.current = time;
-      const x = params.exaggeration;
+      const x = params.exaggeration ?? 1;
       const f = fired.current;
       const set = (key: string, style: Partial<CSSStyleDeclaration>) => {
         const node = el.current[key];
@@ -94,7 +94,8 @@ function MicroInteractionsScene({ params, paused, thumb }: SceneProps) {
         const slot = Math.floor(time / AUTO_EVERY);
         if (slot !== lastAuto.current) {
           lastAuto.current = slot;
-          fire(WIDGETS[slot % WIDGETS.length], false);
+          const widget = WIDGETS[slot % WIDGETS.length];
+          if (widget) fire(widget, false);
         }
       }
 

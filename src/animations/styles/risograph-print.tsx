@@ -152,7 +152,7 @@ function paintPlate(
   thumb: boolean,
 ) {
   const S = Math.min(w, h);
-  const ink = INKS[i];
+  const ink = INKS[i] ?? PAPER;
   c.fillStyle = ink;
   if (i === 0) {
     // a big sun and a tilted band of stripes
@@ -260,16 +260,15 @@ function RisographPrintScene({ params, paused, thumb }: SceneProps) {
     v.px += ((pointer.inside ? pointer.x / w - 0.5 : 0) - v.px) * ease;
     v.py += ((pointer.inside ? pointer.y / h - 0.5 : 0) - v.py) * ease;
 
-    const mis = params.misregistration * (thumb ? 0.6 : 1);
-    const grain = params.grain;
+    const mis = (params.misregistration ?? 5) * (thumb ? 0.6 : 1);
+    const grain = params.grain ?? 0.5;
 
     ctx.globalCompositeOperation = "source-over";
     ctx.globalAlpha = 1;
     ctx.fillStyle = PAPER;
     ctx.fillRect(0, 0, w, h);
 
-    for (let i = 0; i < p.layers.length; i++) {
-      const layer = p.layers[i];
+    for (const [i, layer] of p.layers.entries()) {
       const c = layer.ctx;
       if (!c) continue;
       c.setTransform(1, 0, 0, 1, 0, 0);
@@ -296,11 +295,12 @@ function RisographPrintScene({ params, paused, thumb }: SceneProps) {
 
       // misregistration: every plate lands a few pixels off, wandering slowly
       const spread = (i - 1) * (4 + mis) * 1.5;
+      const [driftX = 0, driftY = 0] = DRIFT[i] ?? [];
       const ox =
-        mis * (DRIFT[i][0] + 0.45 * noise3(time * 0.35, i * 7.3, 0.5)) +
+        mis * (driftX + 0.45 * noise3(time * 0.35, i * 7.3, 0.5)) +
         v.px * spread;
       const oy =
-        mis * (DRIFT[i][1] + 0.45 * noise3(i * 7.3, time * 0.35, 4.5)) +
+        mis * (driftY + 0.45 * noise3(i * 7.3, time * 0.35, 4.5)) +
         v.py * spread;
       // overlapping inks multiply like real transparent ink: pink × blue = purple, yellow × pink = orange
       ctx.globalCompositeOperation = "multiply";

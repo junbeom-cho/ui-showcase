@@ -119,8 +119,8 @@ function HolographicFoilScene({ params, paused }: SceneProps) {
       l.y += (ty - l.y) * k;
 
       const s = el.style;
-      s.setProperty("--rx", `${(-l.y * params.tilt).toFixed(2)}deg`);
-      s.setProperty("--ry", `${(l.x * params.tilt).toFixed(2)}deg`);
+      s.setProperty("--rx", `${(-l.y * (params.tilt ?? 16)).toFixed(2)}deg`);
+      s.setProperty("--ry", `${(l.x * (params.tilt ?? 16)).toFixed(2)}deg`);
       s.setProperty("--mx", `${(50 + l.x * 45).toFixed(2)}%`);
       s.setProperty("--my", `${(50 + l.y * 45).toFixed(2)}%`);
       s.setProperty("--bx", `${(50 + l.x * 40).toFixed(2)}%`);

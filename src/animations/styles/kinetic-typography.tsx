@@ -32,19 +32,19 @@ function KineticTypographyScene({ params, paused, thumb }: SceneProps) {
           : move === (current + MOVES.length - 1) % MOVES.length
             ? 1 - blend
             : 0;
-      const amp = params.amplitude;
-      if (label.current) label.current.textContent = MOVES[current];
+      const amp = params.amplitude ?? 1;
+      if (label.current) label.current.textContent = MOVES[current] ?? null;
 
       letters.current.slice(0, chars.length).forEach((el, i) => {
         if (!el) return;
-        const t = time * 2.6 - i * params.stagger;
+        const t = time * 2.6 - i * (params.stagger ?? 0.35);
         const y = -Math.max(0, Math.sin(t)) * 0.45 * amp * weight(0); // em, bouncing up
         const stretch = 1 + Math.sin(t) * 0.45 * amp * weight(1);
         // one eased full turn per cycle, then a rest; whole turns look the same, so only the fraction matters
         const turn = (((t / (Math.PI * 2)) % 1) + 1) % 1;
         const spin = smooth(Math.min(1, turn * 2)) * 360 * weight(2);
         el.style.transform = `translateY(${y}em) scale(${1 / Math.sqrt(stretch)}, ${stretch}) rotate(${spin}deg)`;
-        el.style.color = COLORS[current];
+        el.style.color = COLORS[current] ?? "";
       });
     },
     {

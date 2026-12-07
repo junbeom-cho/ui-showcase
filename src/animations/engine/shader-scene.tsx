@@ -85,8 +85,8 @@ export function ShaderScene({
         p.inside ? 1 : 0,
         p.down ? 1 : 0,
       );
-      for (const key of keys)
-        gl.uniform1f(locations.get(`u_${key}`)!, params[key]);
+      for (const [key, value] of Object.entries(params))
+        gl.uniform1f(locations.get(`u_${key}`) ?? null, value);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
     { paused, speed: params.speed ?? 1, redrawKey: JSON.stringify(params) },

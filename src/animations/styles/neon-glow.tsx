@@ -25,7 +25,7 @@ const HEART_PATH =
 function tube(time: number, id: number) {
   const slot = Math.floor(time / SLOT);
   const r = seeded(slot * 7919 + id * 104729 + 1);
-  if (r() >= FAULTY[id]) return 1;
+  if (r() >= (FAULTY[id] ?? 0)) return 1;
   const start = r() * 2;
   const length = 0.12 + r() * 0.5;
   const local = time - slot * SLOT;
@@ -95,7 +95,7 @@ function NeonGlowScene({ params, paused }: SceneProps) {
       for (let id = 0; id < TUBES; id++) {
         const el = tubes.current[id];
         if (!el) continue;
-        let v = 1 - params.flicker * (1 - tube(time, id));
+        let v = 1 - (params.flicker ?? 0.6) * (1 - tube(time, id));
         if (id === INNER_HEART)
           v *= Math.floor(time / 0.7) % 2 === 0 ? 1 : 0.04;
         if (pw.down) v = 0;
@@ -103,13 +103,16 @@ function NeonGlowScene({ params, paused }: SceneProps) {
           v *= seeded(Math.floor(time * 22) * 17 + id * 131)() < 0.5 ? 0.08 : 1;
         sum += v;
         count++;
-        if (Math.abs(v - last.current[id]) > 0.004) {
+        if (Math.abs(v - (last.current[id] ?? 1)) > 0.004) {
           el.style.setProperty("--on", v.toFixed(3));
           last.current[id] = v;
         }
       }
       const light = count ? sum / count : 1;
-      if (spill.current && Math.abs(light - last.current[TUBES]) > 0.004) {
+      if (
+        spill.current &&
+        Math.abs(light - (last.current[TUBES] ?? 1)) > 0.004
+      ) {
         spill.current.style.opacity = light.toFixed(3);
         last.current[TUBES] = light;
       }
@@ -117,7 +120,7 @@ function NeonGlowScene({ params, paused }: SceneProps) {
     { paused, speed: params.speed ?? 1, redrawKey: JSON.stringify(params) },
   );
 
-  const hue = Math.round(params.hue);
+  const hue = Math.round(params.hue ?? 320);
   const vars = {
     containerType: "size", // cqmin follows the stage, not the window
     "--hue": hue,

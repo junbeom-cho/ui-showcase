@@ -74,15 +74,14 @@ type Stop = { y: number; move: number; hold: number };
 function along(t: number, stops: Stop[]) {
   const total = stops.reduce((sum, s) => sum + s.move + s.hold, 0);
   let u = ((t % total) + total) % total;
-  for (let i = 0; i < stops.length; i++) {
-    const here = stops[i];
-    const next = stops[(i + 1) % stops.length];
+  for (const [i, here] of stops.entries()) {
+    const next = stops[(i + 1) % stops.length] ?? here;
     if (u < here.hold) return here.y;
     u -= here.hold;
     if (u < next.move) return mix(here.y, next.y, easeInOut(u / next.move));
     u -= next.move;
   }
-  return stops[0].y;
+  return stops[0]?.y ?? 0;
 }
 
 /**
@@ -164,7 +163,7 @@ function ScrollEffectsScene({ params, paused, thumb }: SceneProps) {
       for (const { key, rate } of LAYERS) {
         const el = layers.current[key];
         if (el)
-          el.style.transform = `translate3d(0, ${hy * Math.min(0.95, rate * params.parallaxDepth)}px, 0)`;
+          el.style.transform = `translate3d(0, ${hy * Math.min(0.95, rate * (params.parallaxDepth ?? 1))}px, 0)`;
       }
       const title = layers.current.title;
       if (title) title.style.opacity = String(1 - clamp01(hy / (heroH * 0.7)));
@@ -182,13 +181,13 @@ function ScrollEffectsScene({ params, paused, thumb }: SceneProps) {
           // while paused there is no time to animate in, so show the end state
           shownAt.current[i] = paused
             ? time - REVEAL_TIME
-            : time + batch++ * params.revealStagger;
+            : time + batch++ * (params.revealStagger ?? 0.12);
         }
         const at = shownAt.current[i];
         const p =
           at === undefined ? 0 : easeOut(clamp01((time - at) / REVEAL_TIME));
         card.style.opacity = String(p);
-        card.style.transform = `translate3d(0, ${(1 - p) * params.revealDistance}px, 0) scale(${0.96 + 0.04 * p})`;
+        card.style.transform = `translate3d(0, ${(1 - p) * (params.revealDistance ?? 48)}px, 0) scale(${0.96 + 0.04 * p})`;
       });
 
       // 3. sticky: the panel stays put while the section scrolls past; its progress picks the step
@@ -201,7 +200,7 @@ function ScrollEffectsScene({ params, paused, thumb }: SceneProps) {
         el.style.transform = `translateX(${j === active ? 4 : 0}px)`;
         el.style.setProperty(
           "--dot",
-          j === active ? `hsl(${STEPS[j].hue} 65% 52%)` : "#c4c4cc",
+          j === active ? `hsl(${STEPS[j]?.hue ?? 0} 65% 52%)` : "#c4c4cc",
         );
       });
       panels.current.forEach((el, j) => {

@@ -161,7 +161,10 @@ function SvgLineDrawingScene({ params, paused, thumb }: SceneProps) {
   const focus = useRef(0);
   const pointer = usePointer(box);
 
-  const tl = timeline(params.stagger, params.drawTime);
+  const stagger = params.stagger ?? 0.3;
+  const drawTime = params.drawTime ?? 0.9;
+  const strokeWidth = params.strokeWidth ?? 2.5;
+  const tl = timeline(stagger, drawTime);
 
   const redraw = useLoop(
     box,
@@ -183,7 +186,7 @@ function SvgLineDrawingScene({ params, paused, thumb }: SceneProps) {
       }
 
       if (!lengths.current) {
-        const measured = PATHS.map((_, i) => measure(paths.current[i]));
+        const measured = PATHS.map((_, i) => measure(paths.current[i] ?? null));
         // keep the numbers only once every path could be measured; until then guess
         if (measured.every((l) => l !== null))
           lengths.current = measured as number[];
@@ -195,10 +198,8 @@ function SvgLineDrawingScene({ params, paused, thumb }: SceneProps) {
       PATHS.forEach((path, i) => {
         const el = paths.current[i];
         if (!el) return;
-        const dash = lens[i] + 1; // a hair longer than the path, so a closed shape meets itself
-        const draw = ease(
-          clamp01((phase - path.step * params.stagger) / params.drawTime),
-        );
+        const dash = (lens[i] ?? 400) + 1; // a hair longer than the path, so a closed shape meets itself
+        const draw = ease(clamp01((phase - path.step * stagger) / drawTime));
         const eraseFrom =
           tl.eraseStart + (STEPS.length - 1 - path.step) * ERASE_GAP;
         const erase = ease(clamp01((phase - eraseFrom) / ERASE_EACH));
@@ -206,7 +207,7 @@ function SvgLineDrawingScene({ params, paused, thumb }: SceneProps) {
         const offset = erase > 0 ? -dash * erase : dash * (1 - draw);
         el.style.strokeDasharray = `${dash} ${dash}`;
         el.style.strokeDashoffset = String(offset);
-        el.style.strokeWidth = String(params.strokeWidth);
+        el.style.strokeWidth = String(strokeWidth);
         el.style.visibility = draw > 0 && erase < 1 ? "visible" : "hidden";
         if (path.fill) {
           const fillIn = clamp01((phase - tl.drawEnd - path.step * 0.05) / 0.5);
@@ -222,16 +223,12 @@ function SvgLineDrawingScene({ params, paused, thumb }: SceneProps) {
       const tipEl = tip.current;
       if (tipEl) {
         const el = paths.current[active];
+        const path = PATHS[active];
         let shown = false;
-        if (active >= 0 && el && typeof el.getPointAtLength === "function") {
-          const path = PATHS[active];
+        if (path && el && typeof el.getPointAtLength === "function") {
           const along =
             drawing >= 0
-              ? ease(
-                  clamp01(
-                    (phase - path.step * params.stagger) / params.drawTime,
-                  ),
-                )
+              ? ease(clamp01((phase - path.step * stagger) / drawTime))
               : ease(
                   clamp01(
                     (phase -
@@ -241,13 +238,10 @@ function SvgLineDrawingScene({ params, paused, thumb }: SceneProps) {
                   ),
                 );
           try {
-            const pt = el.getPointAtLength(lens[active] * along);
+            const pt = el.getPointAtLength((lens[active] ?? 400) * along);
             tipEl.setAttribute("cx", String(pt.x));
             tipEl.setAttribute("cy", String(pt.y));
-            tipEl.setAttribute(
-              "r",
-              String(Math.max(2.4, params.strokeWidth * 1.3)),
-            );
+            tipEl.setAttribute("r", String(Math.max(2.4, strokeWidth * 1.3)));
             tipEl.style.fill = drawing >= 0 ? "#ff5a36" : "#a8a29e";
             shown = true;
           } catch {
@@ -263,7 +257,7 @@ function SvgLineDrawingScene({ params, paused, thumb }: SceneProps) {
       const fp = paths.current[f];
       const state =
         phase < tl.drawEnd
-          ? `그리는 중 · ${STEPS[PATHS[f].step].name}`
+          ? `그리는 중 · ${STEPS[PATHS[f]?.step ?? 0]?.name ?? ""}`
           : phase < tl.filled
             ? "색 채우기"
             : phase < tl.filled + HOLD
@@ -271,12 +265,12 @@ function SvgLineDrawingScene({ params, paused, thumb }: SceneProps) {
               : phase < tl.eraseStart
                 ? "색 빼기"
                 : phase < tl.erased
-                  ? `지우는 중 · ${STEPS[PATHS[f].step].name}`
+                  ? `지우는 중 · ${STEPS[PATHS[f]?.step ?? 0]?.name ?? ""}`
                   : "빈 종이";
       if (stateLine.current && stateLine.current.textContent !== state)
         stateLine.current.textContent = state;
       if (dashLine.current && fp) {
-        dashLine.current.textContent = `dasharray ${Math.round(lens[f] + 1)} · dashoffset ${Math.round(Number(fp.style.strokeDashoffset) || 0)}`;
+        dashLine.current.textContent = `dasharray ${Math.round((lens[f] ?? 400) + 1)} · dashoffset ${Math.round(Number(fp.style.strokeDashoffset) || 0)}`;
       }
       if (head.current)
         head.current.style.left = `${(phase / tl.cycle) * 100}%`;
@@ -350,7 +344,7 @@ function SvgLineDrawingScene({ params, paused, thumb }: SceneProps) {
             fill={path.fill ?? "none"}
             fillOpacity={0}
             stroke={path.stroke ?? INK}
-            strokeWidth={params.strokeWidth}
+            strokeWidth={strokeWidth}
             visibility="hidden"
           />
         ))}
@@ -385,7 +379,7 @@ function SvgLineDrawingScene({ params, paused, thumb }: SceneProps) {
               <div
                 key={step.name}
                 className="absolute top-1/2 h-3 w-px -translate-y-1/2 bg-black/35"
-                style={{ left: pct(s * params.stagger) }}
+                style={{ left: pct(s * stagger) }}
               />
             ))}
             <div

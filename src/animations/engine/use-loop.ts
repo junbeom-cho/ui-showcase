@@ -54,6 +54,7 @@ export function useLoop(
     let observer: IntersectionObserver | undefined;
     if (el && typeof IntersectionObserver !== "undefined") {
       observer = new IntersectionObserver(([entry]) => {
+        if (entry === undefined) return;
         visible.current = entry.isIntersecting;
         if (entry.isIntersecting) start();
       });

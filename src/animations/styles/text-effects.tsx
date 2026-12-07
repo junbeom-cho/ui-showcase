@@ -86,7 +86,8 @@ function typewriter(time: number, sentences: string[], rate: number) {
     }
     if (t < p.type)
       return {
-        text: p.strokes[Math.min(p.strokes.length - 1, Math.floor(t * rate))],
+        text:
+          p.strokes[Math.min(p.strokes.length - 1, Math.floor(t * rate))] ?? "",
         typing: true,
       };
     t -= p.type;
@@ -114,7 +115,7 @@ function scramble(time: number, phrases: string[], length: number): Glyph[] {
   const per = length + SETTLE_HOLD;
   const index = Math.floor(time / per) % phrases.length;
   const t = time % per;
-  const chars = [...phrases[index]].slice(0, MAX_CHARS);
+  const chars = [...(phrases[index] ?? "")].slice(0, MAX_CHARS);
   const n = chars.length;
   const bucket = Math.floor(time * 18);
   return chars.map((ch, i): Glyph => {
@@ -125,7 +126,7 @@ function scramble(time: number, phrases: string[], length: number): Glyph[] {
     // a Hangul slot gets a random syllable and any other slot a symbol, so the line keeps its width
     const fake = isHangul(ch)
       ? String.fromCharCode(HANGUL_START + Math.floor(r * HANGUL_COUNT))
-      : GLYPHS[Math.floor(r * GLYPHS.length)];
+      : GLYPHS.charAt(Math.floor(r * GLYPHS.length));
     return { ch: fake, state: "busy" };
   });
 }
@@ -172,23 +173,22 @@ function TextEffectsScene({ params, paused, thumb }: SceneProps) {
   const phrases = own ? [own] : PHRASES;
   const ticker = own ? [own, ...TICKER] : TICKER;
 
+  const typeSpeed = params.typeSpeed ?? 12;
+  const scrambleLength = params.scrambleLength ?? 1.2;
+
   useLoop(
     box,
     ({ time, delta }) => {
       // a scene that starts paused (thumbnail, reduced motion) shows finished text, not a lone ㅇ and noise
       lead.current ??= paused
         ? {
-            type: keystrokes(sentences[0]).length / params.typeSpeed + 0.5,
-            decode: params.scrambleLength + 0.6,
+            type: keystrokes(sentences[0] ?? "").length / typeSpeed + 0.5,
+            decode: scrambleLength + 0.6,
           }
         : { type: 0, decode: 0 };
 
       // 1. typewriter: the caret blinks only while no key is pressed
-      const tw = typewriter(
-        time + lead.current.type,
-        sentences,
-        params.typeSpeed,
-      );
+      const tw = typewriter(time + lead.current.type, sentences, typeSpeed);
       if (typed.current && typed.current.textContent !== tw.text)
         typed.current.textContent = tw.text;
       if (caret.current)
@@ -199,7 +199,7 @@ function TextEffectsScene({ params, paused, thumb }: SceneProps) {
       const glyphs = scramble(
         time + lead.current.decode,
         phrases,
-        params.scrambleLength,
+        scrambleLength,
       );
       cells.current.forEach((cell, i) => {
         if (!cell) return;
@@ -221,7 +221,7 @@ function TextEffectsScene({ params, paused, thumb }: SceneProps) {
       const f = flow.current;
       f.pace +=
         ((hovered.current ? 0 : 1) - f.pace) * (1 - Math.exp(-delta * 7));
-      f.offset += delta * params.tickerSpeed * f.pace;
+      f.offset += delta * (params.tickerSpeed ?? 90) * f.pace;
       const width = firstCopy.current?.offsetWidth ?? 0;
       if (width > 0) f.offset %= width;
       if (track.current)

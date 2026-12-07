@@ -161,16 +161,16 @@ function virtualTarget(s: State) {
   const focused = s.focus ? s.rects[s.focus] : undefined;
   if (focused)
     return { x: focused.x + focused.w / 2, y: focused.y + focused.h / 2 };
-  if (!s.path.length) {
+  const seg = Math.floor(s.pathT / SEG);
+  const key = s.path[seg % s.path.length];
+  const r = key === undefined ? undefined : s.rects[key];
+  if (key === undefined || !r) {
     // nothing measured yet: a loop across the stage
     return {
       x: s.w * (0.5 + 0.32 * Math.sin(s.pathT * 0.6)),
       y: s.h * (0.5 + 0.28 * Math.sin(s.pathT * 0.95)),
     };
   }
-  const seg = Math.floor(s.pathT / SEG);
-  const key = s.path[seg % s.path.length];
-  const r = s.rects[key];
   // over a card it roams across the surface; over a button it stays near the middle
   const amp = key.startsWith("card") ? 0.7 : 0.35;
   return {
@@ -236,7 +236,8 @@ function CursorEffectsScene({ params, paused, thumb = false }: SceneProps) {
     s.wasReal = useReal;
 
     // the ring: linear interpolation, the same share of the remaining distance every 1/60 s
-    const share = 1 - Math.pow(1 - clamp(params.follow, 0.001, 1), dt * 60);
+    const share =
+      1 - Math.pow(1 - clamp(params.follow ?? 0.15, 0.001, 1), dt * 60);
     s.ring.x += (s.px - s.ring.x) * share;
     s.ring.y += (s.py - s.ring.y) * share;
     const overButton = HOVERS.some((k) => inside(s.rects[k], s.px, s.py, 4));
@@ -255,12 +256,12 @@ function CursorEffectsScene({ params, paused, thumb = false }: SceneProps) {
     for (const key of MAGNETS) {
       const r = s.rects[key];
       const m = s.magnets[key];
-      if (!r || r.w === 0) continue;
+      if (!r || r.w === 0 || !m) continue;
       const dx = s.px - (r.x + r.w / 2);
       const dy = s.py - (r.y + r.h / 2);
       const reach = Math.max(r.w, r.h) / 2 + reachBase;
       const pull =
-        params.magnet *
+        (params.magnet ?? 0.5) *
         0.45 *
         (1 - smoothstep(reach * 0.45, reach, Math.hypot(dx, dy)));
       spring(m, dx * pull, dy * pull, 16, 0.32, dt);
@@ -273,7 +274,7 @@ function CursorEffectsScene({ params, paused, thumb = false }: SceneProps) {
       const ox = Math.max(r.x - s.px, 0, s.px - r.x - r.w);
       const oy = Math.max(r.y - s.py, 0, s.py - r.y - r.h);
       s.glow[key] = approach(
-        s.glow[key],
+        s.glow[key] ?? 0,
         1 - smoothstep(0, reachBase * 1.6 + 30, Math.hypot(ox, oy)),
         10,
         dt,
@@ -310,7 +311,7 @@ function CursorEffectsScene({ params, paused, thumb = false }: SceneProps) {
       ring.style.borderWidth = `${(1.5 / s.ring.scale).toFixed(2)}px`; // the line stays thin as the ring grows
     }
 
-    const n = Math.round(params.trailLength);
+    const n = Math.round(params.trailLength ?? 12);
     for (let i = 0; i < MAX_TRAIL; i++) {
       const el = E[`trail${i}`];
       if (!el) continue;
@@ -322,13 +323,14 @@ function CursorEffectsScene({ params, paused, thumb = false }: SceneProps) {
       const at = (s.head - 1 - back + HISTORY * 2) % HISTORY;
       const k = 1 - (i + 1) / (n + 1);
       el.style.opacity = (0.6 * k).toFixed(3);
-      el.style.transform = `translate(${s.trail[at * 2].toFixed(1)}px, ${s.trail[at * 2 + 1].toFixed(1)}px) translate(-50%, -50%) scale(${(0.3 + 0.7 * k).toFixed(3)})`;
+      el.style.transform = `translate(${(s.trail[at * 2] ?? 0).toFixed(1)}px, ${(s.trail[at * 2 + 1] ?? 0).toFixed(1)}px) translate(-50%, -50%) scale(${(0.3 + 0.7 * k).toFixed(3)})`;
     }
 
     for (const key of MAGNETS) {
       const m = s.magnets[key];
       const btn = E[key];
       const label = E[`${key}Label`];
+      if (!m) continue;
       if (btn) btn.style.translate = `${m.x.toFixed(2)}px ${m.y.toFixed(2)}px`;
       // the label moves a little further than its button: a hint of depth
       if (label)
@@ -341,7 +343,7 @@ function CursorEffectsScene({ params, paused, thumb = false }: SceneProps) {
       if (!el || !r) continue;
       el.style.setProperty("--x", `${(s.px - r.x).toFixed(1)}px`);
       el.style.setProperty("--y", `${(s.py - r.y).toFixed(1)}px`);
-      el.style.setProperty("--o", s.glow[key].toFixed(3));
+      el.style.setProperty("--o", (s.glow[key] ?? 0).toFixed(3));
     }
   };
 

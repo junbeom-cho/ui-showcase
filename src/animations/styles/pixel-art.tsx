@@ -89,7 +89,7 @@ const SPRITE_COLORS: Record<string, number> = {
   b: ROCK_SHADE,
 };
 const sprite = (rows: string[]) => ({
-  w: rows[0].length,
+  w: rows[0]?.length ?? 0,
   h: rows.length,
   px: Uint8Array.from(rows.join(""), (ch) => SPRITE_COLORS[ch] ?? CLEAR),
 });
@@ -283,7 +283,7 @@ function PixelArtScene({ params, paused, thumb }: SceneProps) {
   }: CanvasFrame) => {
     const ps = Math.max(
       2,
-      Math.round(thumb ? params.pixelSize * 0.5 : params.pixelSize),
+      Math.round((params.pixelSize ?? 6) * (thumb ? 0.5 : 1)),
     );
     let wd = world.current;
     if (resized || !wd || wd.ps !== ps) {
@@ -294,7 +294,7 @@ function PixelArtScene({ params, paused, thumb }: SceneProps) {
 
     // the day advances by delta so dragging the day-length slider never jumps the sun
     const v = view.current;
-    v.phase = (v.phase + delta / Math.max(1, params.dayLength)) % 1;
+    v.phase = (v.phase + delta / Math.max(1, params.dayLength ?? 24)) % 1;
     if (
       delta > 0 &&
       pointer.down &&
@@ -307,12 +307,14 @@ function PixelArtScene({ params, paused, thumb }: SceneProps) {
 
     // palette swap between day, dusk and night, blended through ordered dither in quarter steps
     let k = 0;
-    while (k < KEYS.length - 2 && phase >= KEYS[k + 1][0]) k++;
-    const [p0, mapA] = KEYS[k];
-    const [p1, mapB] = KEYS[k + 1];
+    while (k < KEYS.length - 2 && phase >= (KEYS[k + 1]?.[0] ?? 1)) k++;
+    const [p0 = 0, mapA = DUSK] = KEYS[k] ?? [];
+    const [p1 = 1, mapB = DUSK] = KEYS[k + 1] ?? [];
     const blend = Math.round(((phase - p0) / (p1 - p0)) * 4) / 4;
+    // the ?? fallbacks never apply: every index is in range
     const pick = (mat: number, x: number, y: number) =>
-      BAYER[(y & 3) * 4 + (x & 3)] < blend ? mapB[mat] : mapA[mat];
+      ((BAYER[(y & 3) * 4 + (x & 3)] ?? 1) < blend ? mapB[mat] : mapA[mat]) ??
+      0;
     const nightness =
       mapA === NIGHT
         ? mapB === NIGHT
@@ -342,7 +344,7 @@ function PixelArtScene({ params, paused, thumb }: SceneProps) {
       for (let i = 0; i < stars.length / 2; i++) {
         if (hash01(i * 7 + 1) >= nightness || hash01(i * 31 + tw * 977) < 0.18)
           continue;
-        put(stars[i * 2], stars[i * 2 + 1], 6);
+        put(stars[i * 2] ?? -1, stars[i * 2 + 1] ?? -1, 6); // -1 is off-screen
       }
     }
 
@@ -369,9 +371,8 @@ function PixelArtScene({ params, paused, thumb }: SceneProps) {
     }
 
     // clouds drift on their own and a little with the parallax
-    const cloudCount = Math.round(params.clouds * clouds.length);
-    for (let i = 0; i < cloudCount; i++) {
-      const cl = clouds[i];
+    const cloudCount = Math.round((params.clouds ?? 0.5) * clouds.length);
+    for (const cl of clouds.slice(0, cloudCount)) {
       const period = lw + cl.w + 8;
       const cx =
         Math.floor((((cl.x - time * cl.speed) % period) + period) % period) -
@@ -474,7 +475,7 @@ function PixelArtScene({ params, paused, thumb }: SceneProps) {
       for (let py = 0; py < spr.h; py++)
         for (let px = 0; px < spr.w; px++) {
           const c = spr.px[py * spr.w + px];
-          if (c === CLEAR) continue;
+          if (c === undefined || c === CLEAR) continue;
           for (let oy = 0; oy < sc; oy++)
             for (let ox = 0; ox < sc; ox++) {
               const X = x0 + px * sc + ox;
@@ -515,12 +516,14 @@ function PixelArtScene({ params, paused, thumb }: SceneProps) {
     const jh = Math.round(lift);
     // the cycle advances with distance (one frame per 3 ground pixels), so feet never slide
     const frame =
-      jh > 0 ? JUMP_FRAME : RUN_FRAMES[Math.floor(s / (3 * sc)) & 3];
+      jh > 0
+        ? JUMP_FRAME
+        : (RUN_FRAMES[Math.floor(s / (3 * sc)) & 3] ?? JUMP_FRAME);
     blit(frame, charX, gy - frame.h * sc - jh, false);
 
     if (!wd.pctx || !wd.image || !wd.pixels) return;
     const pixels = wd.pixels;
-    for (let i = 0; i < buf.length; i++) pixels[i] = PALETTE32[buf[i]];
+    for (const [i, c] of buf.entries()) pixels[i] = PALETTE32[c] ?? 0;
     wd.pctx.putImageData(wd.image, 0, 0);
     // nearest-neighbour upscale keeps every logical pixel a hard-edged square
     ctx.imageSmoothingEnabled = false;

@@ -8,7 +8,7 @@ it("repeats the same numbers for the same seed", () => {
 
 it("starts neighbouring seeds far apart", () => {
   const firsts = Array.from({ length: 20 }, (_, i) => seeded(i)());
-  const gaps = firsts.slice(1).map((v, i) => Math.abs(v - firsts[i]));
+  const gaps = firsts.slice(1).map((v, i) => Math.abs(v - (firsts[i] ?? 0)));
   expect(Math.max(...gaps)).toBeGreaterThan(0.3);
   expect(gaps.filter((g) => g < 0.01).length).toBeLessThan(3);
   for (const v of firsts) expect(v).toBeGreaterThanOrEqual(0);

@@ -128,12 +128,12 @@ function figurePath(ctx: CanvasRenderingContext2D, fig: number, h: number) {
 }
 
 function drawLook(ctx: CanvasRenderingContext2D, look: Look, h: number) {
-  ctx.fillStyle = COLORS[look.bg];
+  ctx.fillStyle = COLORS[look.bg] ?? PAPER;
   ctx.fillRect(-h, -h, h * 2, h * 2);
   ctx.save();
   ctx.rotate(look.rot * QUARTER);
   ctx.scale(look.flip, 1);
-  ctx.fillStyle = COLORS[look.fg];
+  ctx.fillStyle = COLORS[look.fg] ?? PAPER;
   figurePath(ctx, look.fig, h);
   ctx.restore();
 }
@@ -232,7 +232,7 @@ function startWave(b: Board, start: number, interval: number) {
   const dir = rand() < 0.5 ? 1 : -1;
   const spread = Math.min(1.6, interval * 0.55);
   const dur = Math.min(0.85, interval * 0.35);
-  for (let i = 0; i < b.cells.length; i++) {
+  for (const [i, cell] of b.cells.entries()) {
     const gx = b.cols > 1 ? (i % b.cols) / (b.cols - 1) : 0.5;
     const gy = b.rows > 1 ? Math.floor(i / b.cols) / (b.rows - 1) : 0.5;
     // radial ripple from a point, a diagonal sweep, or a left-to-right sweep
@@ -247,11 +247,12 @@ function startWave(b: Board, start: number, interval: number) {
     const take = rand() < share;
     const cellKind: Kind =
       kind === "mixed"
-        ? (["turn", "flip", "swap"] as const)[Math.floor(rand() * 3)]
+        ? ((["turn", "flip", "swap"] as const)[Math.floor(rand() * 3)] ??
+          "turn")
         : kind;
     const seed = hashInt(b.waves * 104729 + i);
     if (take)
-      b.cells[i].next = {
+      cell.next = {
         kind: cellKind,
         t0: start + d * spread,
         dur,
@@ -274,13 +275,13 @@ function BauhausShapesScene({ params, paused, thumb }: SceneProps) {
     resized,
     params,
   }: CanvasFrame) => {
-    const n = Math.round(params.cells);
+    const n = Math.round(params.cells ?? 5);
     let b = board.current;
     if (resized || !b || b.n !== n) {
       b = buildBoard(w, h, n, time);
       board.current = b;
     }
-    const interval = params.interval;
+    const interval = params.interval ?? 3;
 
     // waves are scheduled on scene time, so pausing freezes them mid-ripple
     while (time >= b.nextWave) {
@@ -298,7 +299,7 @@ function BauhausShapesScene({ params, paused, thumb }: SceneProps) {
     if (delta > 0 && hover >= 0) {
       const cell = b.cells[hover];
       const pressed = pointer.down && !b.wasDown;
-      if (!cell.anim && (pressed || hover !== b.hover)) {
+      if (cell && !cell.anim && (pressed || hover !== b.hover)) {
         const kind: Kind = pressed ? "swap" : "turn";
         const dir = pointer.x > cell.x ? 1 : -1;
         cell.anim = {

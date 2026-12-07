@@ -34,21 +34,27 @@ function simulate(
   const damping = Math.pow(0.955, step);
   const scale = Math.min(w, h);
   for (let i = 0; i < s.n; i++) {
-    const dx = tx - s.x[i];
-    const dy = ty - s.y[i];
+    const x = s.x[i] ?? 0;
+    const y = s.y[i] ?? 0;
+    const dx = tx - x;
+    const dy = ty - y;
     const d = Math.hypot(dx, dy) + 1;
     // pull inward, swirl around, and wander with noise so the swarm breathes
     const swirl = 0.22 + 0.1 * Math.sin(i);
-    const wander = noise3(s.x[i] * 0.004, s.y[i] * 0.004, time * 0.25) * 0.45;
+    const wander = noise3(x * 0.004, y * 0.004, time * 0.25) * 0.45;
     const ax =
       (dx / d) * pull - (dy / d) * swirl + Math.cos(wander * 6.28) * 0.18;
     const ay =
       (dy / d) * pull + (dx / d) * swirl + Math.sin(wander * 6.28) * 0.18;
-    s.vx[i] = (s.vx[i] + ax * step) * damping;
-    s.vy[i] = (s.vy[i] + ay * step) * damping;
-    s.x[i] += s.vx[i] * step * (scale / 600);
-    s.y[i] += s.vy[i] * step * (scale / 600);
-    if (s.x[i] < -50 || s.x[i] > w + 50 || s.y[i] < -50 || s.y[i] > h + 50) {
+    const vx = ((s.vx[i] ?? 0) + ax * step) * damping;
+    const vy = ((s.vy[i] ?? 0) + ay * step) * damping;
+    const nx = x + vx * step * (scale / 600);
+    const ny = y + vy * step * (scale / 600);
+    s.vx[i] = vx;
+    s.vy[i] = vy;
+    s.x[i] = nx;
+    s.y[i] = ny;
+    if (nx < -50 || nx > w + 50 || ny < -50 || ny > h + 50) {
       s.x[i] = Math.random() * w;
       s.y[i] = Math.random() * h;
       s.vx[i] = s.vy[i] = 0;
@@ -77,9 +83,10 @@ function ParticleSwarmScene({ params, paused, thumb }: SceneProps) {
     const ty = pointer.inside
       ? pointer.y
       : h / 2 + Math.sin(time * 1.2) * h * 0.22;
-    const pull = (pointer.down ? -2.5 : 1) * params.attraction * 0.35;
+    const { attraction = 1, count = 1800, trail = 0.8 } = params;
+    const pull = (pointer.down ? -2.5 : 1) * attraction * 0.35;
 
-    const n = Math.round(params.count * (thumb ? 0.3 : 1));
+    const n = Math.round(count * (thumb ? 0.3 : 1));
     if (resized || !swarm.current || swarm.current.n !== n) {
       const s: Swarm = {
         n,
@@ -102,7 +109,7 @@ function ParticleSwarmScene({ params, paused, thumb }: SceneProps) {
 
     // a translucent wash instead of clearing leaves short trails behind each particle
     ctx.globalCompositeOperation = "source-over";
-    ctx.fillStyle = `rgba(6, 7, 15, ${1 - params.trail})`;
+    ctx.fillStyle = `rgba(6, 7, 15, ${1 - trail})`;
     ctx.fillRect(0, 0, w, h);
 
     simulate(s, w, h, tx, ty, pull, Math.min(delta, 0.05) * 60, time); // steps in 60-fps frames
@@ -110,12 +117,12 @@ function ParticleSwarmScene({ params, paused, thumb }: SceneProps) {
     // colour by speed; one fillStyle per bucket keeps thousands of dots cheap
     ctx.globalCompositeOperation = "lighter";
     const size = thumb ? 1.2 : 1.8;
-    for (let b = 0; b < BUCKETS.length; b++) {
-      ctx.fillStyle = BUCKETS[b];
+    for (const [b, color] of BUCKETS.entries()) {
+      ctx.fillStyle = color;
       for (let i = 0; i < s.n; i++) {
-        const speed = Math.hypot(s.vx[i], s.vy[i]);
+        const speed = Math.hypot(s.vx[i] ?? 0, s.vy[i] ?? 0);
         if (Math.min(BUCKETS.length - 1, Math.floor(speed * 1.1)) === b)
-          ctx.fillRect(s.x[i], s.y[i], size, size);
+          ctx.fillRect(s.x[i] ?? 0, s.y[i] ?? 0, size, size);
       }
     }
     ctx.globalCompositeOperation = "source-over";

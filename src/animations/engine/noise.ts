@@ -10,10 +10,15 @@ const PERM = (() => {
   for (let i = 255; i > 0; i--) {
     seed = (seed * 16807) % 2147483647;
     const j = seed % (i + 1);
-    [p[i], p[j]] = [p[j], p[i]];
+    const t = p[i] ?? i;
+    p[i] = p[j] ?? j;
+    p[j] = t;
   }
   return Uint8Array.from([...p, ...p]);
 })();
+
+// every index used below stays inside the 512-entry table
+const perm = (i: number) => PERM[i] ?? 0;
 
 const fade = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -35,27 +40,27 @@ export function noise3(x: number, y: number, z: number): number {
   const u = fade(x);
   const v = fade(y);
   const w = fade(z);
-  const a = PERM[xi] + yi;
-  const aa = PERM[a] + zi;
-  const ab = PERM[a + 1] + zi;
-  const b = PERM[xi + 1] + yi;
-  const ba = PERM[b] + zi;
-  const bb = PERM[b + 1] + zi;
+  const a = perm(xi) + yi;
+  const aa = perm(a) + zi;
+  const ab = perm(a + 1) + zi;
+  const b = perm(xi + 1) + yi;
+  const ba = perm(b) + zi;
+  const bb = perm(b + 1) + zi;
   return lerp(
     lerp(
-      lerp(grad3(PERM[aa], x, y, z), grad3(PERM[ba], x - 1, y, z), u),
-      lerp(grad3(PERM[ab], x, y - 1, z), grad3(PERM[bb], x - 1, y - 1, z), u),
+      lerp(grad3(perm(aa), x, y, z), grad3(perm(ba), x - 1, y, z), u),
+      lerp(grad3(perm(ab), x, y - 1, z), grad3(perm(bb), x - 1, y - 1, z), u),
       v,
     ),
     lerp(
       lerp(
-        grad3(PERM[aa + 1], x, y, z - 1),
-        grad3(PERM[ba + 1], x - 1, y, z - 1),
+        grad3(perm(aa + 1), x, y, z - 1),
+        grad3(perm(ba + 1), x - 1, y, z - 1),
         u,
       ),
       lerp(
-        grad3(PERM[ab + 1], x, y - 1, z - 1),
-        grad3(PERM[bb + 1], x - 1, y - 1, z - 1),
+        grad3(perm(ab + 1), x, y - 1, z - 1),
+        grad3(perm(bb + 1), x - 1, y - 1, z - 1),
         u,
       ),
       v,

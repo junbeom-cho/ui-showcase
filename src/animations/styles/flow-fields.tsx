@@ -52,8 +52,8 @@ function advance(
   const z = time * 0.1;
   const swirlR = Math.min(w, h) * 0.22;
   for (let i = 0; i < f.n; i++) {
-    const x = f.x[i];
-    const y = f.y[i];
+    const x = f.x[i] ?? 0;
+    const y = f.y[i] ?? 0;
     const a = noise3(x * freq, y * freq, z) * Math.PI * 2.2;
     let vx = Math.cos(a);
     let vy = Math.sin(a);
@@ -71,18 +71,15 @@ function advance(
         vy /= l;
       }
     }
+    const nx = x + vx * step;
+    const ny = y + vy * step;
+    const life = (f.life[i] ?? 0) - dt;
     f.ox[i] = x;
     f.oy[i] = y;
-    f.x[i] = x + vx * step;
-    f.y[i] = y + vy * step;
-    f.life[i] -= dt;
-    if (
-      f.life[i] <= 0 ||
-      f.x[i] < -2 ||
-      f.x[i] > w + 2 ||
-      f.y[i] < -2 ||
-      f.y[i] > h + 2
-    )
+    f.x[i] = nx;
+    f.y[i] = ny;
+    f.life[i] = life;
+    if (life <= 0 || nx < -2 || nx > w + 2 || ny < -2 || ny > h + 2)
       spawn(f, i, w, h);
     else
       f.bucket[i] =
@@ -94,13 +91,13 @@ function advance(
 function paint(ctx: CanvasRenderingContext2D, f: Flow, thumb: boolean) {
   ctx.lineWidth = thumb ? 0.7 : 0.9;
   ctx.globalAlpha = 0.22;
-  for (let b = 0; b < PALETTE.length; b++) {
-    ctx.strokeStyle = PALETTE[b];
+  for (const [b, color] of PALETTE.entries()) {
+    ctx.strokeStyle = color;
     ctx.beginPath();
     for (let i = 0; i < f.n; i++) {
       if (f.bucket[i] !== b) continue;
-      ctx.moveTo(f.ox[i], f.oy[i]);
-      ctx.lineTo(f.x[i], f.y[i]);
+      ctx.moveTo(f.ox[i] ?? 0, f.oy[i] ?? 0);
+      ctx.lineTo(f.x[i] ?? 0, f.y[i] ?? 0);
     }
     ctx.stroke();
   }
@@ -137,11 +134,12 @@ function FlowFieldsScene({ params, paused, thumb }: SceneProps) {
     params,
     thumb,
   }: CanvasFrame) => {
-    const n = Math.round(params.count * (thumb ? 0.25 : 1));
+    const { count = 2500, flowSize = 1, trail = 0.75 } = params;
+    const n = Math.round(count * (thumb ? 0.25 : 1));
     const shape = `${w}x${h}|${n}`;
-    const look = `${shape}|${params.flowSize}|${params.trail}`;
+    const look = `${shape}|${flowSize}|${trail}`;
     const min = Math.min(w, h);
-    const freq = 3 / (params.flowSize * min);
+    const freq = 3 / (flowSize * min);
     const speed = min * 0.0026;
 
     // Rebuild on resize or a new count; while paused, also on any slider so the still picture matches it.
@@ -166,7 +164,7 @@ function FlowFieldsScene({ params, paused, thumb }: SceneProps) {
       };
       for (let i = 0; i < n; i++) {
         spawn(f, i, w, h);
-        f.life[i] *= f.rnd(); // stagger respawns
+        f.life[i] = (f.life[i] ?? 0) * f.rnd(); // stagger respawns
       }
       flow.current = f;
       ctx.globalCompositeOperation = "source-over";
@@ -177,7 +175,7 @@ function FlowFieldsScene({ params, paused, thumb }: SceneProps) {
         ? 50
         : Math.round(Math.min(90, Math.max(30, 200000 / n)));
       for (let s = 0; s < warmup; s++) {
-        fade(ctx, 1 / 60, params.trail, w, h);
+        fade(ctx, 1 / 60, trail, w, h);
         advance(f, 1 / 60, time, w, h, freq, speed, pointer);
         paint(ctx, f, thumb);
       }
@@ -188,7 +186,7 @@ function FlowFieldsScene({ params, paused, thumb }: SceneProps) {
     f.look = look;
     if (delta <= 0) return; // nothing moved; the canvas still holds the last picture
     const dt = Math.min(delta, 0.05);
-    fade(ctx, dt, params.trail, w, h);
+    fade(ctx, dt, trail, w, h);
     advance(f, dt, time, w, h, freq, speed, pointer);
     paint(ctx, f, thumb);
   };

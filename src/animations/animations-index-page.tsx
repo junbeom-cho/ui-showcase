@@ -19,7 +19,9 @@ function LiveThumbnail({ animation }: { animation: AnimationStyle }) {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(
-      ([entry]) => setNear(entry.isIntersecting),
+      ([entry]) => {
+        if (entry !== undefined) setNear(entry.isIntersecting);
+      },
       { rootMargin: "150px" },
     );
     observer.observe(el);

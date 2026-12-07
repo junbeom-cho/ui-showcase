@@ -134,10 +134,11 @@ function GlassmorphismScene({ params, paused, thumb }: SceneProps) {
           ? PORTRAIT
           : LANDSCAPE;
       cards.current.forEach((card, i) => {
-        if (!card) return;
-        card.style.left = `${slots[i].x}%`;
-        card.style.top = `${slots[i].y}%`;
-        card.style.width = slots[i].w;
+        const slot = slots[i];
+        if (!card || !slot) return;
+        card.style.left = `${slot.x}%`;
+        card.style.top = `${slot.y}%`;
+        card.style.width = slot.w;
       });
     };
     layout();
@@ -176,8 +177,9 @@ function GlassmorphismScene({ params, paused, thumb }: SceneProps) {
       // cards bob gently and follow the pointer, the nearer ones a little more
       cards.current.forEach((el, i) => {
         if (!el) return;
-        const x = Math.sin(time * 0.6 + i * 1.1) * 0.6 + v.x * DEPTH[i] * 2.4;
-        const y = Math.sin(time * 0.9 + i * 1.9) * 1.2 + v.y * DEPTH[i] * 2.4;
+        const depth = DEPTH[i] ?? 1;
+        const x = Math.sin(time * 0.6 + i * 1.1) * 0.6 + v.x * depth * 2.4;
+        const y = Math.sin(time * 0.9 + i * 1.9) * 1.2 + v.y * depth * 2.4;
         const r = Math.sin(time * 0.5 + i * 2.3) * 0.8;
         el.style.transform = `translate(-50%, -50%) translate(${x.toFixed(2)}cqmin, ${y.toFixed(2)}cqmin) rotate(${r.toFixed(2)}deg)`;
       });
@@ -206,16 +208,19 @@ function GlassmorphismScene({ params, paused, thumb }: SceneProps) {
 
   const vars = {
     containerType: "size", // cq units follow the stage, not the window
-    "--blur": `${params.blur * (thumb ? 0.5 : 1)}px`,
-    "--alpha": (0.04 + (1 - params.transparency) * 0.4).toFixed(3),
+    "--blur": `${(params.blur ?? 18) * (thumb ? 0.5 : 1)}px`,
+    "--alpha": (0.04 + (1 - (params.transparency ?? 0.7)) * 0.4).toFixed(3),
   } as CSSProperties;
-  const place = (i: number): CSSProperties => ({
-    ...GLASS,
-    left: `${LANDSCAPE[i].x}%`,
-    top: `${LANDSCAPE[i].y}%`,
-    width: LANDSCAPE[i].w,
-    transform: "translate(-50%, -50%)",
-  });
+  const place = (i: number): CSSProperties => {
+    const { x, y, w } = LANDSCAPE[i] ?? { x: 50, y: 50, w: "auto" };
+    return {
+      ...GLASS,
+      left: `${x}%`,
+      top: `${y}%`,
+      width: w,
+      transform: "translate(-50%, -50%)",
+    };
+  };
 
   return (
     <div

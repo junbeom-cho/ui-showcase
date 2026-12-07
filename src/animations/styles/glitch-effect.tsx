@@ -84,7 +84,7 @@ function paintBase(c: CanvasRenderingContext2D, w: number, h: number) {
   BARS.forEach((color, i) => {
     c.fillStyle = color;
     c.fillRect(i * barW, barTop, barW + 1, h * 0.13);
-    c.fillStyle = PLUGE[i];
+    c.fillStyle = PLUGE[i] ?? "#111111";
     c.fillRect(i * barW, barTop + h * 0.13, barW + 1, h * 0.07);
   });
 
@@ -268,8 +268,10 @@ function GlitchEffectScene({ params, paused, thumb }: SceneProps) {
     const S = Math.min(w, h);
 
     // pressing holds the glitch on; otherwise bursts come and go on scene time
-    const amount = pointer.down ? 1 : burstAt(time, params.frequency);
-    const I = params.intensity * amount;
+    const frequency = params.frequency ?? 0.4;
+    const intensity = params.intensity ?? 0.65;
+    const amount = pointer.down ? 1 : burstAt(time, frequency);
+    const I = intensity * amount;
     // all randomness of a frame comes from a 15 Hz bucket, so a paused redraw repeats it exactly
     const bucket = Math.floor(time * 15);
     const rnd = seeded(hashInt(bucket * 7 + 1));
@@ -382,7 +384,8 @@ function GlitchEffectScene({ params, paused, thumb }: SceneProps) {
           );
         } else {
           ctx.globalCompositeOperation = "difference";
-          ctx.fillStyle = BLOCK_COLORS[Math.floor(rnd() * BLOCK_COLORS.length)];
+          ctx.fillStyle =
+            BLOCK_COLORS[Math.floor(rnd() * BLOCK_COLORS.length)] ?? "#ffffff";
           ctx.fillRect(x, y, bw, bh);
           ctx.globalCompositeOperation = "source-over";
         }
@@ -399,10 +402,10 @@ function GlitchEffectScene({ params, paused, thumb }: SceneProps) {
       paintSource(ctx);
       // between bursts: an occasional single torn line keeps the signal feeling fragile
       const micro = seeded(hashInt(Math.floor(time * 20) * 13 + 5));
-      if (micro() < 0.03 + 0.06 * params.frequency) {
+      if (micro() < 0.03 + 0.06 * frequency) {
         const y = micro() * (h - 1);
         const sh = Math.min(h - y, 1 + micro() * S * 0.02);
-        const dx = (micro() - 0.5) * S * 0.12 * Math.max(0.3, params.intensity);
+        const dx = (micro() - 0.5) * S * 0.12 * Math.max(0.3, intensity);
         ctx.drawImage(base, 0, y * dpr, base.width, sh * dpr, dx, y, w, sh);
       }
     }

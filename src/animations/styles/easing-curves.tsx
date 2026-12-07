@@ -97,7 +97,7 @@ function draw({
   params,
   thumb,
 }: CanvasFrame) {
-  const duration = params.duration;
+  const duration = params.duration ?? 1.2;
   // the pointer scrubs time from left to right; otherwise the clock loops
   const t = pointer.inside
     ? Math.min(1, Math.max(0, (pointer.x - w * 0.08) / (w * 0.84)))
@@ -115,7 +115,7 @@ function draw({
   const r = Math.max(3, Math.min(rowH * 0.22, 11));
 
   // strobe: where the ball was at equal time steps — close dots mean slow, far apart means fast
-  const strobes = Math.round(params.strobe);
+  const strobes = Math.round(params.strobe ?? 6);
 
   EASINGS.forEach((e, i) => {
     const top = pad + i * rowH;

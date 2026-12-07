@@ -147,9 +147,9 @@ function ConfettiScene({ params, paused, thumb }: SceneProps) {
     now.current = time;
     const list = pieces.current;
     const size = Math.max(3, Math.min(10, Math.min(w, h) / 55));
-    const count = Math.max(2, Math.round(params.count * (thumb ? 0.5 : 1)));
-    const gravity = params.gravity * h * 0.9;
-    const power = params.power;
+    const { count: countParam = 140, gravity: g = 1, power = 1 } = params;
+    const count = Math.max(2, Math.round(countParam * (thumb ? 0.5 : 1)));
+    const gravity = g * h * 0.9;
 
     const buttonCenter = () => {
       const b = button.current?.getBoundingClientRect();
@@ -266,7 +266,8 @@ function ConfettiScene({ params, paused, thumb }: SceneProps) {
       // squash one axis by cos(flip): the paper looks like it turns over in 3D
       const flip = Math.cos(p.flip);
       ctx.globalAlpha = clamp01((p.life - p.age) / 0.9);
-      ctx.fillStyle = flip >= 0 ? COLORS[p.color] : BACKS[p.color];
+      ctx.fillStyle =
+        (flip >= 0 ? COLORS[p.color] : BACKS[p.color]) ?? "transparent";
       const c = Math.cos(p.angle) * dpr;
       const s = Math.sin(p.angle) * dpr;
       ctx.setTransform(c, s, -s * flip, c * flip, p.x * dpr, p.y * dpr);

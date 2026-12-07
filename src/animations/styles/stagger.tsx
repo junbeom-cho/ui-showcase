@@ -40,7 +40,7 @@ function StaggerScene({ params, paused, thumb }: SceneProps) {
   const el = useRef<Record<string, HTMLElement | null>>({});
   const now = useRef(0);
   const startedAt = useRef(0);
-  const count = thumb ? 4 : Math.round(params.count);
+  const count = thumb ? 4 : Math.round(params.count ?? 6);
   const items = CITIES.slice(0, count);
 
   const ref = (key: string) => (node: HTMLElement | null) => {
@@ -51,7 +51,7 @@ function StaggerScene({ params, paused, thumb }: SceneProps) {
     box,
     ({ time }) => {
       now.current = time;
-      const gap = params.gap;
+      const gap = params.gap ?? 0.08;
       const enter = (count - 1) * gap + ENTER;
       const cycle = enter + HOLD + LEAVE;
       // a scene that never played (paused from the start) shows the finished picture
@@ -71,7 +71,7 @@ function StaggerScene({ params, paused, thumb }: SceneProps) {
             if (!node) continue;
             const delay = side.id === "stagger" ? order[kind] * gap : 0;
             const p = easeOut(clamp01((t - delay) / ENTER));
-            const shift = (1 - p) * params.distance;
+            const shift = (1 - p) * (params.distance ?? 24);
             node.style.opacity = String(p * (1 - leave));
             node.style.transform =
               kind === "list"
@@ -102,7 +102,9 @@ function StaggerScene({ params, paused, thumb }: SceneProps) {
             <p className="flex items-baseline justify-between text-[clamp(10px,2.6cqh,14px)] font-semibold">
               {side.label}
               <span className="font-mono text-[0.8em] font-normal text-neutral-500">
-                {side.id === "stagger" ? `+${params.gap.toFixed(2)}s씩` : "0s"}
+                {side.id === "stagger"
+                  ? `+${(params.gap ?? 0.08).toFixed(2)}s씩`
+                  : "0s"}
               </span>
             </p>
           )}
