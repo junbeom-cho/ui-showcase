@@ -11,24 +11,16 @@
 - 빌드: `npm run build`
 
 ## 코드 규칙
+- 코드를 쓰거나 고치기 전에 `docs/standards/README.md`를 읽고 따른다.
 - 응답, 문서, 커밋 메시지는 한국어로 쓴다. 코드와 식별자는 영어로 쓴다.
-- 커밋 메시지 형식(D-008): `<type>(<scope>): <설명>`. scope는 필요할 때만 붙인다.
-  - type: `feat`(기능 추가), `fix`(버그 수정), `chore`(설정·빌드·의존성), `docs`(문서), `refactor`(동작 변화 없는 구조 개선), `test`(테스트), `style`(포맷)
-  - 설명은 한국어로, 명사로 끝낸다. 마침표를 붙이지 않는다.
-  - 예: `feat: 카드 추가`, `feat(ui): skeleton 추가`, `fix(search): 공백 검색어 처리 수정`, `chore: Vite 프로젝트 초기 설정`
 - 컴포넌트 예시는 shadcn/ui 컴포넌트로 만들고, shadcn/ui에 없는 개념만 Tailwind로 직접 만든다(D-005).
-
-## 하지 말 것
-- 요청 범위를 벗어난 변경은 하지 않는다. 필요해 보이면 먼저 제안한다.
-- 커밋은 사용자가 요청할 때만 한다.
-- `Co-Authored-By` 같은 커밋 트레일러는 붙이지 않는다.
+- `src/components/ui/`는 shadcn CLI가 만들고 다시 받으면 덮어쓰는 코드라, `tailwind.md`의 포커스 표시 규칙과 oxlint 검사에서 뺀다(`.oxlintrc.json`의 `ignorePatterns`).
 
 ## 새 파일 위치
 - UI 컴포넌트 항목: `src/showcase/entries/<id>.tsx`(예시가 많으면 `entries/<id>/` 폴더)에 만들고 `src/showcase/registry.ts`에 등록한다.
 - 디자인 스타일: `src/design-styles/registry.ts`에 등록하고 CSS는 `src/design-styles/styles/<id>.css`에 둔다.
 - 애니메이션: `src/animations/styles/`에 만들고 `src/animations/registry.ts`의 `ANIMATION_ORDER`에 넣는다.
 - shadcn/ui 컴포넌트는 `src/components/ui/`에 둔다(`components.json`).
-- 테스트는 대상 파일 옆에 `<이름>.test.ts(x)`로 둔다.
 - 내려받은 이미지는 `public/` 아래에 두고 같은 폴더 `LICENSE.md`에 출처와 라이선스를 적는다(D-013, D-014).
 
 ## 문서 관리
