@@ -2,6 +2,13 @@
 
 프로젝트의 주요 결정과 이유를 남긴다. 최신 결정이 위에 온다.
 
+## D-032. as 단언 금지 규칙을 적용하고 src/test/만 예외로 둠 (2026-12-07)
+- 상태: 채택
+- 배경: dev-standard D-016이 TypeScript `as` 단언 금지를 oxlint 검사로 옮기고 `src/test/`의 테스트 대역만 예외로 둠. `src/test/fake-canvas.ts`는 jsdom에 2D 캔버스 컨텍스트가 없어 인터페이스 일부만 구현하므로 단언 하나가 필요함
+- 결정: `.oxlintrc.json`에 `typescript/consistent-type-assertions`(`assertionStyle: "never"`)를 켜고 `overrides`로 `src/test/**`에서만 끈다. 제품 코드와 테스트 파일의 단언은 `instanceof`, 상수 배열, 타입 보강(`src/global.d.ts`)으로 바꾼다
+- 대안: `fake-canvas.ts`에 규칙을 끄는 주석 — 끄는 주석으로 오류를 덮지 않는 표준 원칙에 어긋나 제외. `CanvasRenderingContext2D` 전체 구현 — 빈 멤버가 100개쯤 필요해 제외
+- 영향: 단언 75곳(제품 48, 테스트 27)을 고쳤다. 남은 단언은 `fake-canvas.ts`의 하나이고 이유를 주석으로 적었다. `src/components/ui/`는 D-031의 shadcn 생성 코드 예외대로 검사에서 빠진다
+
 ## D-031. 개발 표준을 docs/standards/로 복사해 따름 (2026-12-07)
 - 상태: 채택
 - 결정: dev-standard의 `standards/`를 `docs/standards/`에 통째로 복사하고, `AGENTS.md`는 `docs/standards/README.md`를 가리키는 한 줄로 따른다
