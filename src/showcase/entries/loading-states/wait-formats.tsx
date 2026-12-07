@@ -6,6 +6,7 @@ import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { whenOneOf } from "@/lib/utils";
 import {
   ShimmerBlock,
   Spinner,
@@ -47,7 +48,10 @@ export function SpinnerFormat() {
         variant="outline"
         size="sm"
         value={kind}
-        onValueChange={(v) => v && setKind(v as SpinnerKind)}
+        onValueChange={whenOneOf(
+          KINDS.map((k) => k.value),
+          setKind,
+        )}
       >
         {KINDS.map((k) => (
           <ToggleGroupItem key={k.value} value={k.value} className="px-3">

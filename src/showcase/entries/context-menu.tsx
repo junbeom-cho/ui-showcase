@@ -50,7 +50,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { cn } from "@/lib/utils";
+import { cn, whenOneOf } from "@/lib/utils";
 import { StateGrid } from "../state-grid";
 import type { ShowcaseEntry } from "../types";
 
@@ -570,7 +570,10 @@ function ViewOptions() {
           <ContextMenuLabel>정렬</ContextMenuLabel>
           <ContextMenuRadioGroup
             value={sort}
-            onValueChange={(value) => setSort(value as Sort)}
+            onValueChange={whenOneOf(
+              sorts.map((s) => s.value),
+              setSort,
+            )}
           >
             {sorts.map((s) => (
               <ContextMenuRadioItem

@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import {
   ChevronRightIcon,
   FileTextIcon,
@@ -47,7 +47,7 @@ function Frame({
         "min-h-0 w-full max-w-md overflow-hidden rounded-lg border bg-background",
         className,
       )}
-      style={{ "--sidebar-width": width } as CSSProperties}
+      style={{ "--sidebar-width": width }}
     >
       {children}
     </SidebarProvider>

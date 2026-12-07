@@ -2,20 +2,6 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { popoverEntry } from "./popover";
 
-// jsdom lacks the pointer-capture and scrolling APIs that Radix primitives may call.
-beforeAll(() => {
-  const proto = Element.prototype as unknown as Record<string, unknown>;
-  const stubs: Record<string, () => unknown> = {
-    hasPointerCapture: () => false,
-    setPointerCapture: () => {},
-    releasePointerCapture: () => {},
-    scrollIntoView: () => {},
-  };
-  for (const [name, stub] of Object.entries(stubs)) {
-    if (typeof proto[name] !== "function") proto[name] = stub;
-  }
-});
-
 const user = () => userEvent.setup();
 const demo = (title: string) => {
   const example = popoverEntry.examples.find((x) => x.title === title);

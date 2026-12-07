@@ -52,6 +52,10 @@
     "no-var": "error",
     "prefer-const": "error",
     "no-console": "warn",
+    "typescript/consistent-type-assertions": [
+      "error",
+      { "assertionStyle": "never" }
+    ],
     "typescript/no-non-null-assertion": "error",
     "typescript/switch-exhaustiveness-check": "error",
     "import/no-default-export": "error",
@@ -68,6 +72,13 @@
       "files": ["*.config.ts", "*.config.mjs", "*.config.js"],
       "rules": {
         "import/no-default-export": "off"
+      }
+    },
+    {
+      // 테스트 대역·준비 코드: 브라우저·DOM 인터페이스의 일부만 구현할 때 as 단언을 쓴다(standards/typescript.md)
+      "files": ["src/test/**"],
+      "rules": {
+        "typescript/consistent-type-assertions": "off"
       }
     }
   ]

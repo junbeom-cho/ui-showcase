@@ -649,7 +649,7 @@ function DragGesturesScene({ params, paused, thumb = false }: SceneProps) {
     // on touch only the handle drags, so the rest of the row still scrolls the page
     if (
       e.pointerType === "touch" &&
-      !(e.target as Element).closest("[data-handle]")
+      !(e.target instanceof Element && e.target.closest("[data-handle]"))
     )
       return;
     touched();

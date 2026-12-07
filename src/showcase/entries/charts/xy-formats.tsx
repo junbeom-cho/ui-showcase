@@ -15,6 +15,7 @@ import {
   VISITS,
   type MonthValue,
 } from "./data";
+import { whenOneOf } from "@/lib/utils";
 import {
   bandCenter,
   Baseline,
@@ -424,7 +425,8 @@ export function LineChartFormat() {
   );
 }
 
-type AreaMode = "stacked" | "overlap";
+const AREA_MODES = ["stacked", "overlap"] as const;
+type AreaMode = (typeof AREA_MODES)[number];
 
 export function AreaChartFormat() {
   const id = useSafeId();
@@ -478,7 +480,7 @@ export function AreaChartFormat() {
         size="sm"
         aria-label="그리는 방식"
         value={mode}
-        onValueChange={(v) => v && setMode(v as AreaMode)}
+        onValueChange={whenOneOf(AREA_MODES, setMode)}
       >
         <ToggleGroupItem value="stacked" className="px-3">
           누적

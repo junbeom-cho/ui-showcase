@@ -258,7 +258,7 @@ function ScrollEffectsScene({ params, paused, thumb }: SceneProps) {
       observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
-            const i = cards.current.indexOf(entry.target as HTMLElement);
+            const i = cards.current.findIndex((card) => card === entry.target);
             if (i < 0) continue;
             if (entry.isIntersecting) inView.current[i] = true;
             // only leaving through the bottom resets a card, so it rises again on the next way down

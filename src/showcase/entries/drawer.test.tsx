@@ -3,18 +3,8 @@ import userEvent from "@testing-library/user-event";
 import { filterEntries } from "../filter-entries";
 import { drawerEntry } from "./drawer";
 
-// jsdom lacks the pointer-capture and scrolling APIs that vaul calls when a press starts inside the drawer.
 beforeAll(() => {
-  const proto = Element.prototype as unknown as Record<string, unknown>;
-  const stubs: Record<string, () => unknown> = {
-    hasPointerCapture: () => false,
-    setPointerCapture: () => {},
-    releasePointerCapture: () => {},
-    scrollIntoView: () => {},
-  };
-  for (const [name, stub] of Object.entries(stubs)) {
-    if (typeof proto[name] !== "function") proto[name] = stub;
-  }
+  // jsdom does not implement window.scrollTo, which vaul calls when a press starts inside the drawer.
   window.scrollTo = () => {};
 
   // vaul slides the drawer out with a CSS animation that jsdom never plays, so Radix would

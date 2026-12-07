@@ -21,8 +21,22 @@ class ResizeObserverStub {
   unobserve() {}
   disconnect() {}
 }
-globalThis.ResizeObserver ??=
-  ResizeObserverStub as unknown as typeof ResizeObserver;
+globalThis.ResizeObserver ??= ResizeObserverStub;
+
+// jsdom lacks the pointer-capture and scrolling APIs that Radix primitives, cmdk, vaul and the gesture demos call.
+const missing = {
+  hasPointerCapture: () => false,
+  setPointerCapture: () => {},
+  releasePointerCapture: () => {},
+  scrollIntoView: () => {},
+};
+for (const [name, value] of Object.entries(missing))
+  if (!(name in Element.prototype))
+    Object.defineProperty(Element.prototype, name, {
+      configurable: true,
+      writable: true,
+      value,
+    });
 
 // jsdom draws nothing and logs "not implemented" for canvas; scenes treat null as "cannot draw".
 HTMLCanvasElement.prototype.getContext = () => null;

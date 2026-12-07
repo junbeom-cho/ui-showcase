@@ -13,20 +13,6 @@ import {
   visibleCount,
 } from "./formats";
 
-// jsdom lacks the pointer-capture and scrolling APIs that Radix menus and sliders call.
-beforeAll(() => {
-  const proto = Element.prototype as unknown as Record<string, unknown>;
-  const stubs: Record<string, () => unknown> = {
-    hasPointerCapture: () => false,
-    setPointerCapture: () => {},
-    releasePointerCapture: () => {},
-    scrollIntoView: () => {},
-  };
-  for (const [name, stub] of Object.entries(stubs)) {
-    if (typeof proto[name] !== "function") proto[name] = stub;
-  }
-});
-
 const status = () => screen.getByRole("status");
 const user = () => userEvent.setup();
 
@@ -187,9 +173,9 @@ it("hamburger: focus moves into the panel, stays there, and returns to ☰ when 
   expect(status()).toHaveTextContent("메뉴 닫힘 (Esc 키로 닫음)");
 
   await u.click(opener);
-  await u.click(
-    screen.getByRole("dialog").previousElementSibling as HTMLElement,
-  );
+  const backdrop = screen.getByRole("dialog").previousElementSibling;
+  if (!backdrop) throw new Error("no backdrop before the dialog");
+  await u.click(backdrop);
   expect(screen.queryByRole("dialog")).toBeNull();
   expect(status()).toHaveTextContent("바깥을 눌러 닫음");
 

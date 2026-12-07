@@ -2,20 +2,6 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { comboboxEntry } from "./combobox";
 
-// jsdom lacks the pointer-capture and scrolling APIs that Radix Select and cmdk call.
-beforeAll(() => {
-  const proto = Element.prototype as unknown as Record<string, unknown>;
-  const stubs: Record<string, () => unknown> = {
-    hasPointerCapture: () => false,
-    setPointerCapture: () => {},
-    releasePointerCapture: () => {},
-    scrollIntoView: () => {},
-  };
-  for (const [name, stub] of Object.entries(stubs)) {
-    if (typeof proto[name] !== "function") proto[name] = stub;
-  }
-});
-
 const user = () => userEvent.setup();
 const demo = (title: string) => {
   const example = comboboxEntry.examples.find((x) => x.title === title);

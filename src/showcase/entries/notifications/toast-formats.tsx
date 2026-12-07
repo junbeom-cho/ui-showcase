@@ -2,9 +2,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Trash2Icon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { cn } from "@/lib/utils";
+import { cn, whenOneOf } from "@/lib/utils";
 import { PageSketch, TimerBar, ToastCard } from "./parts";
-import { SNACKBAR_DURATION, TOAST_DURATION, TONES, type Tone } from "./tones";
+import {
+  SNACKBAR_DURATION,
+  TOAST_DURATION,
+  TONE_NAMES,
+  TONES,
+  type Tone,
+} from "./tones";
 
 type LiveToast = {
   id: number;
@@ -40,7 +46,8 @@ const TOAST_PRESETS: Record<Tone, Omit<LiveToast, "id">> = {
 
 const MAX_TOASTS = 3;
 
-type Place = "bottom-right" | "top-center";
+const PLACES = ["bottom-right", "top-center"] as const;
+type Place = (typeof PLACES)[number];
 
 /** One live toast: closes itself after TOAST_DURATION, counting only the time it was not paused. */
 function ToastItem({
@@ -144,7 +151,7 @@ export function ToastFormat() {
     <div className="flex w-full max-w-xl flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">
-          {(Object.keys(TOAST_PRESETS) as Tone[]).map((tone) => {
+          {TONE_NAMES.map((tone) => {
             const { icon: Icon, label } = TONES[tone];
             return (
               <Button
@@ -165,7 +172,7 @@ export function ToastFormat() {
           variant="outline"
           size="sm"
           value={place}
-          onValueChange={(v) => v && setPlace(v as Place)}
+          onValueChange={whenOneOf(PLACES, setPlace)}
         >
           <ToggleGroupItem value="bottom-right" className="px-2.5">
             오른쪽 아래

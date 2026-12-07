@@ -13,20 +13,6 @@ import {
 } from "./formats";
 import { correctionFor, PRODUCTS, search, splitMatches } from "./products";
 
-// jsdom lacks the pointer-capture and scrolling APIs that Radix Select and menus call while opening.
-beforeAll(() => {
-  const proto = Element.prototype as unknown as Record<string, unknown>;
-  const stubs: Record<string, () => unknown> = {
-    hasPointerCapture: () => false,
-    setPointerCapture: () => {},
-    releasePointerCapture: () => {},
-    scrollIntoView: () => {},
-  };
-  for (const [name, stub] of Object.entries(stubs)) {
-    if (typeof proto[name] !== "function") proto[name] = stub;
-  }
-});
-
 const status = () => screen.getByRole("status");
 const user = () => userEvent.setup();
 

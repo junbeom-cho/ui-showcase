@@ -9,7 +9,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { cn } from "@/lib/utils";
+import { cn, whenOneOf } from "@/lib/utils";
 import {
   arcPath,
   dayLabel,
@@ -167,7 +167,8 @@ export function DonutChartFormat() {
 
 /* ── Sparklines in a table ─────────────────────────────────────────────── */
 
-type Scheme = "kr" | "us";
+const SCHEME_IDS = ["kr", "us"] as const;
+type Scheme = (typeof SCHEME_IDS)[number];
 
 /** Korean markets colour a rise red and a fall blue; American ones a rise green and a fall red. */
 const SCHEMES: Record<
@@ -215,7 +216,7 @@ export function SparklineFormat() {
         size="sm"
         aria-label="오르내림 색"
         value={scheme}
-        onValueChange={(v) => v && setScheme(v as Scheme)}
+        onValueChange={whenOneOf(SCHEME_IDS, setScheme)}
       >
         <ToggleGroupItem value="kr" className="px-3">
           한국식
@@ -299,7 +300,8 @@ export function SparklineFormat() {
 
 /* ── KPI cards ─────────────────────────────────────────────────────────── */
 
-type Period = "week" | "month";
+const PERIOD_IDS = ["week", "month"] as const;
+type Period = (typeof PERIOD_IDS)[number];
 
 const PERIODS: Record<Period, { now: string; before: string; trend: string }> =
   {
@@ -377,7 +379,7 @@ export function KpiFormat() {
         size="sm"
         aria-label="기간"
         value={period}
-        onValueChange={(v) => v && setPeriod(v as Period)}
+        onValueChange={whenOneOf(PERIOD_IDS, setPeriod)}
       >
         <ToggleGroupItem value="week" className="px-3">
           이번 주
@@ -470,7 +472,10 @@ export function HeatmapFormat() {
   const shown = active ? days[active.index] : null;
 
   const move = (event: KeyboardEvent<SVGSVGElement>) => {
-    const from = (event.target as Element).getAttribute("data-index");
+    const from =
+      event.target instanceof Element
+        ? event.target.getAttribute("data-index")
+        : null;
     if (from === null) return;
     const steps: Record<string, number> = {
       ArrowRight: 7,

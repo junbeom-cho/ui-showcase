@@ -7,20 +7,6 @@ import {
 import userEvent from "@testing-library/user-event";
 import { hoverCardEntry } from "./hover-card";
 
-// jsdom lacks the pointer-capture and scrolling APIs that Radix primitives may call.
-beforeAll(() => {
-  const proto = Element.prototype as unknown as Record<string, unknown>;
-  const stubs: Record<string, () => unknown> = {
-    hasPointerCapture: () => false,
-    setPointerCapture: () => {},
-    releasePointerCapture: () => {},
-    scrollIntoView: () => {},
-  };
-  for (const [name, stub] of Object.entries(stubs)) {
-    if (typeof proto[name] !== "function") proto[name] = stub;
-  }
-});
-
 const user = () => userEvent.setup();
 const demo = (title: string) => {
   const example = hoverCardEntry.examples.find((x) => x.title === title);

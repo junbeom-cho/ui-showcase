@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef } from "react";
 import { usePointer } from "../engine/pointer";
 import { useLoop } from "../engine/use-loop";
 import type { AnimationStyle, SceneProps } from "../types";
@@ -138,7 +138,7 @@ function HolographicFoilScene({ params, paused }: SceneProps) {
       ref={box}
       className="@container relative flex size-full items-center justify-center overflow-hidden bg-[#0b0a12]"
       // a size container, so cqh follows the stage height too
-      style={{ containerType: "size", "--cw": CARD_WIDTH } as CSSProperties}
+      style={{ containerType: "size", "--cw": CARD_WIDTH }}
     >
       <div
         aria-hidden
@@ -151,27 +151,25 @@ function HolographicFoilScene({ params, paused }: SceneProps) {
       <div
         ref={card}
         className="relative overflow-hidden"
-        style={
-          {
-            width: "var(--cw)",
-            aspectRatio: "5 / 7",
-            borderRadius: u(0.05),
-            transform: `perspective(${u(3.2)}) rotateX(var(--rx)) rotateY(var(--ry))`,
-            boxShadow: `calc(var(--sx) * var(--cw)) calc(var(--sy) * var(--cw)) ${u(0.12)} rgba(0, 0, 0, 0.6), 0 0 ${u(0.18)} rgba(140, 110, 255, 0.28)`,
-            willChange: "transform",
-            "--rx": "0deg",
-            "--ry": "0deg",
-            "--mx": "50%",
-            "--my": "50%",
-            "--bx": "50%",
-            "--by": "50%",
-            "--hyp": 0,
-            "--sx": 0,
-            "--sy": 0.05,
-            "--float": "0%",
-            "--foil": params.foil,
-          } as CSSProperties
-        }
+        style={{
+          width: "var(--cw)",
+          aspectRatio: "5 / 7",
+          borderRadius: u(0.05),
+          transform: `perspective(${u(3.2)}) rotateX(var(--rx)) rotateY(var(--ry))`,
+          boxShadow: `calc(var(--sx) * var(--cw)) calc(var(--sy) * var(--cw)) ${u(0.12)} rgba(0, 0, 0, 0.6), 0 0 ${u(0.18)} rgba(140, 110, 255, 0.28)`,
+          willChange: "transform",
+          "--rx": "0deg",
+          "--ry": "0deg",
+          "--mx": "50%",
+          "--my": "50%",
+          "--bx": "50%",
+          "--by": "50%",
+          "--hyp": 0,
+          "--sx": 0,
+          "--sy": 0.05,
+          "--float": "0%",
+          "--foil": params.foil,
+        }}
       >
         {/* metal frame whose shine slides with the tilt */}
         <div

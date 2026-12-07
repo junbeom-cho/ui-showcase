@@ -20,7 +20,8 @@ import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import { Spinner } from "./spinners";
 
-type SavePhase = "idle" | "saving" | "saved";
+const SAVE_PHASES = ["idle", "saving", "saved"] as const;
+type SavePhase = (typeof SAVE_PHASES)[number];
 
 const SAVE_LABEL: Record<SavePhase, string> = {
   idle: "저장",
@@ -73,7 +74,7 @@ export function ButtonLoadingFormat() {
         >
           {/* all three labels share one grid cell, so the button is always as wide as the widest */}
           <span className="grid">
-            {(Object.keys(SAVE_LABEL) as SavePhase[]).map((p) => (
+            {SAVE_PHASES.map((p) => (
               <span
                 key={p}
                 aria-hidden={p !== phase || undefined}

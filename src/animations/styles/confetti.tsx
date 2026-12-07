@@ -302,7 +302,7 @@ function ConfettiScene({ params, paused, thumb }: SceneProps) {
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (paused || thumb) return;
     lastTouch.current = now.current;
-    if (button.current?.contains(e.target as Node)) return; // the button's own click fires its burst
+    if (e.target instanceof Node && button.current?.contains(e.target)) return; // the button's own click fires its burst
     const r = e.currentTarget.getBoundingClientRect();
     requests.current.push({
       kind: "point",

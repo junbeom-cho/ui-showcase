@@ -115,7 +115,8 @@ export function BannerFormat() {
   );
 }
 
-type Field = "nickname" | "email";
+const FIELDS = ["nickname", "email"] as const;
+type Field = (typeof FIELDS)[number];
 
 const TAKEN = ["admin", "관리자"];
 
@@ -176,9 +177,7 @@ export function InlineMessageFormat() {
   const submit = (event: FormEvent) => {
     event.preventDefault();
     setTouched({ nickname: true, email: true });
-    const wrong = (Object.keys(RULES) as Field[]).filter((field) =>
-      RULES[field](values[field]),
-    );
+    const wrong = FIELDS.filter((field) => RULES[field](values[field]));
     if (wrong.length > 0) {
       setSection({
         tone: "error",

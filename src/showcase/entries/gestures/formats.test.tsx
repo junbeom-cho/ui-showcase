@@ -14,12 +14,6 @@ import {
 } from "./formats";
 import { moveItem, passes } from "./gesture";
 
-// jsdom has no pointer capture and lays nothing out: give every box a phone-sized rect.
-beforeAll(() => {
-  const proto = Element.prototype as unknown as Record<string, unknown>;
-  for (const name of ["setPointerCapture", "releasePointerCapture"])
-    proto[name] ??= () => {};
-});
 // Gesture speed reads performance.now(): drive it by hand so a drag's speed never depends on how fast the test runs.
 let now = 0;
 const tick = (ms: number) => {
@@ -28,6 +22,7 @@ const tick = (ms: number) => {
 beforeEach(() => {
   now = 0;
   vi.spyOn(performance, "now").mockImplementation(() => now);
+  // jsdom lays nothing out: give every box a phone-sized rect.
   vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue({
     left: 0,
     top: 0,

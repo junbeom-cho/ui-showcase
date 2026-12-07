@@ -205,9 +205,9 @@ it("streaming: shows a cursor while writing, and stop keeps what was written", a
 });
 
 it("streaming: with reduced motion the same answer arrives in sentences", async () => {
-  vi.spyOn(window, "matchMedia").mockImplementation(
-    (query: string) =>
-      ({ matches: query.includes("reduce"), media: query }) as MediaQueryList,
+  const plain = window.matchMedia.bind(window);
+  vi.spyOn(window, "matchMedia").mockImplementation((query: string) =>
+    Object.assign(plain(query), { matches: query.includes("reduce") }),
   );
   const u = timedUser();
   render(<StreamingFormat />);

@@ -1,10 +1,4 @@
-import {
-  useEffect,
-  useRef,
-  type CSSProperties,
-  type FocusEvent,
-  type PointerEvent,
-} from "react";
+import { useEffect, useRef, type FocusEvent, type PointerEvent } from "react";
 import { MagnetIcon, MousePointer2Icon, SparklesIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { noise2 } from "../engine/noise";
@@ -423,7 +417,8 @@ function CursorEffectsScene({ params, paused, thumb = false }: SceneProps) {
     if (!s) return;
     let visible = true;
     try {
-      visible = (e.target as Element).matches(":focus-visible");
+      visible =
+        !(e.target instanceof Element) || e.target.matches(":focus-visible");
     } catch {
       visible = true;
     }
@@ -581,15 +576,13 @@ function CursorEffectsScene({ params, paused, thumb = false }: SceneProps) {
               key={key}
               ref={ref(key)}
               className="relative rounded-[clamp(8px,1.6cqmin,14px)] p-px"
-              style={
-                {
-                  background: "rgba(255,255,255,0.09)",
-                  "--x": "50%",
-                  "--y": "50%",
-                  "--o": 0,
-                  "--r": "clamp(90px, 22cqw, 260px)",
-                } as CSSProperties
-              }
+              style={{
+                background: "rgba(255,255,255,0.09)",
+                "--x": "50%",
+                "--y": "50%",
+                "--o": 0,
+                "--r": "clamp(90px, 22cqw, 260px)",
+              }}
             >
               {/* the border lights up where the pointer is */}
               <div

@@ -1,11 +1,4 @@
-import {
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  type CSSProperties,
-  type KeyboardEvent,
-} from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import {
   BarChart3Icon,
   BriefcaseIcon,
@@ -34,7 +27,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { cn } from "@/lib/utils";
+import { cn, whenOneOf } from "@/lib/utils";
 import { BrowserFrame, ContentSketch, PhoneFrame } from "./frames";
 import { Logo, NavBadge, NavItem, stay } from "./parts";
 
@@ -47,6 +40,8 @@ const SITE_LINKS: [SiteLink, ...SiteLink[]] = [
   { id: "blog", label: "블로그", path: "blog" },
   { id: "support", label: "고객 지원", path: "support" },
 ];
+
+const WIDTHS = ["wide", "narrow"] as const;
 
 /** 1. Logo, links and actions in one bar; below 576px of width the links fold into ☰. */
 export function TopNavFormat() {
@@ -76,11 +71,10 @@ export function TopNavFormat() {
         size="sm"
         aria-label="화면 폭"
         value={width}
-        onValueChange={(v) => {
-          if (!v) return;
-          setWidth(v as "wide" | "narrow");
+        onValueChange={whenOneOf(WIDTHS, (w) => {
+          setWidth(w);
           setMenuOpen(false);
-        }}
+        })}
       >
         <ToggleGroupItem value="wide" className="px-3">
           넓은 화면
@@ -517,7 +511,10 @@ export function MegaMenuFormat() {
   useEffect(() => {
     if (!openId) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (!navRef.current?.contains(event.target as Node)) setOpenId(null);
+      if (!(
+        event.target instanceof Node && navRef.current?.contains(event.target)
+      ))
+        setOpenId(null);
     };
     document.addEventListener("pointerdown", onPointerDown);
     return () => document.removeEventListener("pointerdown", onPointerDown);
@@ -611,7 +608,7 @@ export function MegaMenuFormat() {
               <div
                 id={panelId}
                 className="absolute inset-x-0 top-full grid max-h-80 gap-4 overflow-y-auto border-b bg-background p-4 shadow-lg motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-1 @lg:grid-cols-[repeat(var(--cols),minmax(0,1fr))_minmax(0,1.15fr)]"
-                style={{ "--cols": open.columns.length } as CSSProperties}
+                style={{ "--cols": open.columns.length }}
               >
                 {open.columns.map((col) => (
                   <section

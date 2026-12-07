@@ -30,7 +30,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { cn } from "@/lib/utils";
+import { cn, whenOneOf } from "@/lib/utils";
 import { CountBadge } from "./parts";
 
 type Tab = "home" | "chat" | "news" | "me";
@@ -219,6 +219,8 @@ const NOTICES: Notice[] = [
   },
 ];
 
+const INBOX_FILTERS = ["all", "unread"] as const;
+
 /** 6. A bell that opens every past notification, grouped by day, with unread marks. */
 export function NotificationCenterFormat() {
   const [notices, setNotices] = useState(NOTICES);
@@ -275,7 +277,7 @@ export function NotificationCenterFormat() {
                 variant="outline"
                 size="sm"
                 value={filter}
-                onValueChange={(v) => v && setFilter(v as "all" | "unread")}
+                onValueChange={whenOneOf(INBOX_FILTERS, setFilter)}
               >
                 <ToggleGroupItem value="all" className="px-2.5">
                   전체

@@ -27,6 +27,7 @@ import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { whenOneOf } from "@/lib/utils";
 import { StyleIcon } from "./style-icon";
 
 export type Project = {
@@ -45,7 +46,8 @@ export const INITIAL_PROJECTS: Project[] = [
 export const filterProjects = (projects: Project[], query: string) =>
   projects.filter((p) => p.name.includes(query.trim()));
 
-type Period = "day" | "week" | "month";
+const PERIODS = ["day", "week", "month"] as const;
+type Period = (typeof PERIODS)[number];
 
 const PERIOD_NAMES: Record<Period, string> = {
   day: "오늘",
@@ -258,9 +260,9 @@ export function HomeView({
           <p className="opacity-75">{PERIOD_NAMES[period]} 진행 상황입니다.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Tabs value={period} onValueChange={(v) => setPeriod(v as Period)}>
+          <Tabs value={period} onValueChange={whenOneOf(PERIODS, setPeriod)}>
             <TabsList>
-              {(Object.keys(PERIOD_NAMES) as Period[]).map((p) => (
+              {PERIODS.map((p) => (
                 <TabsTrigger key={p} value={p}>
                   {PERIOD_NAMES[p]}
                 </TabsTrigger>
@@ -359,6 +361,9 @@ export function HomeView({
   );
 }
 
+const PROJECT_FILTERS = ["all", "active", "done"] as const;
+type ProjectFilter = (typeof PROJECT_FILTERS)[number];
+
 export function ProjectsView({
   projects,
   query,
@@ -366,7 +371,7 @@ export function ProjectsView({
   projects: Project[];
   query: string;
 }) {
-  const [filter, setFilter] = useState<"all" | "active" | "done">("all");
+  const [filter, setFilter] = useState<ProjectFilter>("all");
   const visible = filterProjects(projects, query).filter((p) =>
     filter === "all"
       ? true
@@ -381,7 +386,7 @@ export function ProjectsView({
         <h3 className="text-lg font-semibold">모든 프로젝트</h3>
         <Tabs
           value={filter}
-          onValueChange={(v) => setFilter(v as typeof filter)}
+          onValueChange={whenOneOf(PROJECT_FILTERS, setFilter)}
         >
           <TabsList>
             <TabsTrigger value="all">전체</TabsTrigger>

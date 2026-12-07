@@ -43,7 +43,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
+import { cn, whenOneOf } from "@/lib/utils";
 import { StateGrid } from "../state-grid";
 import type { ShowcaseEntry } from "../types";
 
@@ -429,7 +429,10 @@ function Placement() {
             variant="outline"
             size="sm"
             value={side}
-            onValueChange={(value) => value && setSide(value as Side)}
+            onValueChange={whenOneOf(
+              sides.map((s) => s.value),
+              setSide,
+            )}
           >
             {sides.map((s) => (
               <ToggleGroupItem key={s.value} value={s.value} className="px-3">
@@ -448,7 +451,10 @@ function Placement() {
             variant="outline"
             size="sm"
             value={align}
-            onValueChange={(value) => value && setAlign(value as Align)}
+            onValueChange={whenOneOf(
+              aligns.map((a) => a.value),
+              setAlign,
+            )}
           >
             {aligns.map((a) => (
               <ToggleGroupItem key={a.value} value={a.value} className="px-3">
@@ -472,7 +478,10 @@ function Placement() {
             className="w-40"
             // the side and align buttons stay usable while the box is open
             onInteractOutside={(event) => {
-              if (controlsRef.current?.contains(event.target as Node))
+              if (
+                event.target instanceof Node &&
+                controlsRef.current?.contains(event.target)
+              )
                 event.preventDefault();
             }}
           >

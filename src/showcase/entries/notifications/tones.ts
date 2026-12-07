@@ -6,7 +6,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-export type Tone = "info" | "success" | "warning" | "error";
+export const TONE_NAMES = ["info", "success", "warning", "error"] as const;
+export type Tone = (typeof TONE_NAMES)[number];
 
 type ToneStyle = {
   label: string;

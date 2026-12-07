@@ -206,11 +206,11 @@ function GlassmorphismScene({ params, paused, thumb }: SceneProps) {
     { paused, speed: params.speed ?? 1, redrawKey: JSON.stringify(params) },
   );
 
-  const vars = {
+  const vars: CSSProperties = {
     containerType: "size", // cq units follow the stage, not the window
     "--blur": `${(params.blur ?? 18) * (thumb ? 0.5 : 1)}px`,
     "--alpha": (0.04 + (1 - (params.transparency ?? 0.7)) * 0.4).toFixed(3),
-  } as CSSProperties;
+  };
   const place = (i: number): CSSProperties => {
     const { x, y, w } = LANDSCAPE[i] ?? { x: 50, y: 50, w: "auto" };
     return {

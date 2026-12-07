@@ -260,8 +260,8 @@ export function CarouselView() {
     const i = Math.max(0, Math.min(last, next));
     setIndex(i);
     const el = track.current;
-    const slide = el?.children[i] as HTMLElement | undefined;
-    if (el && slide)
+    const slide = el?.children[i];
+    if (el && slide instanceof HTMLElement)
       el.scrollTo?.({
         left: slide.offsetLeft - (el.clientWidth - slide.clientWidth) / 2,
         behavior: "smooth",
@@ -276,8 +276,8 @@ export function CarouselView() {
     let nearest = 0;
     let best = Infinity;
     Array.from(el.children).forEach((child, i) => {
-      const c = child as HTMLElement;
-      const d = Math.abs(c.offsetLeft + c.clientWidth / 2 - middle);
+      if (!(child instanceof HTMLElement)) return;
+      const d = Math.abs(child.offsetLeft + child.clientWidth / 2 - middle);
       if (d < best) {
         best = d;
         nearest = i;

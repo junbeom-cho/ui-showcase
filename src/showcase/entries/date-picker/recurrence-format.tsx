@@ -18,7 +18,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { cn } from "@/lib/utils";
+import { cn, whenOneOf } from "@/lib/utils";
 import { chosenItem } from "./calendar-formats";
 import {
   describeRecurrence,
@@ -29,6 +29,12 @@ import {
   type Recurrence,
 } from "./dates";
 import { KoCalendar, useToday } from "./ko-calendar";
+
+const END_TYPES: readonly Recurrence["end"]["type"][] = [
+  "never",
+  "until",
+  "count",
+];
 
 const FREQUENCIES: {
   value: Frequency | "none";
@@ -87,7 +93,10 @@ export function RecurrenceFormat() {
         </Label>
         <Select
           value={frequency}
-          onValueChange={(v) => setFrequency(v as Frequency | "none")}
+          onValueChange={whenOneOf(
+            FREQUENCIES.map((f) => f.value),
+            setFrequency,
+          )}
         >
           <SelectTrigger id={`${id}-freq`} className="w-36">
             <SelectValue />
@@ -158,7 +167,7 @@ export function RecurrenceFormat() {
             <span className="self-start pt-1 text-muted-foreground">끝</span>
             <RadioGroup
               value={endType}
-              onValueChange={(v) => setEndType(v as typeof endType)}
+              onValueChange={whenOneOf(END_TYPES, setEndType)}
               className="gap-2.5"
             >
               <div className="flex h-8 items-center gap-2">

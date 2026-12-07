@@ -265,7 +265,7 @@ export function LongPressFormat() {
 
   const onMenuKey = (e: KeyboardEvent) => {
     const items = [...(menuRef.current?.querySelectorAll("button") ?? [])];
-    const i = items.indexOf(document.activeElement as HTMLButtonElement);
+    const i = items.findIndex((item) => item === document.activeElement);
     if (e.key === "Escape") closeMenu();
     else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();

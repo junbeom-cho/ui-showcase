@@ -16,6 +16,22 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+export const ICON_NAMES = [
+  "search",
+  "bell",
+  "cloud",
+  "storage",
+  "home",
+  "projects",
+  "team",
+  "settings",
+  "mail",
+  "heart",
+  "camera",
+  "chart",
+] as const;
+export type IconName = (typeof ICON_NAMES)[number];
+
 const ICONS = {
   search: { Icon: SearchIcon, label: "검색" },
   bell: { Icon: BellIcon, label: "알림" },
@@ -29,10 +45,8 @@ const ICONS = {
   heart: { Icon: HeartIcon, label: "하트" },
   camera: { Icon: CameraIcon, label: "카메라" },
   chart: { Icon: BarChart3Icon, label: "차트" },
-} satisfies Record<string, { Icon: LucideIcon; label: string }>;
+} satisfies Record<IconName, { Icon: LucideIcon; label: string }>;
 
-export type IconName = keyof typeof ICONS;
-export const ICON_NAMES = Object.keys(ICONS) as IconName[];
 export const iconLabel = (name: IconName) => ICONS[name].label;
 
 const base = import.meta.env.BASE_URL;

@@ -125,7 +125,7 @@ function NeonGlowScene({ params, paused }: SceneProps) {
   );
 
   const hue = Math.round(params.hue ?? 320);
-  const vars = {
+  const vars: CSSProperties = {
     containerType: "size", // cqmin follows the stage, not the window
     "--hue": hue,
     "--hue2": (hue + 230) % 360,
@@ -133,8 +133,8 @@ function NeonGlowScene({ params, paused }: SceneProps) {
     "--bh": "6.5cqmin",
     "--bw": "calc(var(--bh) * 2.1)",
     "--m": "max(1px, 0.5cqmin)",
-  } as CSSProperties;
-  const lit = { "--on": 1 } as CSSProperties;
+  };
+  const lit: CSSProperties = { "--on": 1 };
 
   return (
     <div

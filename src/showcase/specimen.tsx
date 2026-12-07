@@ -6,7 +6,8 @@ import { cn } from "@/lib/utils";
 // link fires the same click, so keyboard users are covered too; the frame itself
 // is not a control, hence role="presentation" on the delegating div.
 function preventHashNavigation(event: MouseEvent<HTMLDivElement>) {
-  const link = (event.target as Element).closest("a");
+  const link =
+    event.target instanceof Element ? event.target.closest("a") : null;
   if (link?.getAttribute("href") === "#") event.preventDefault();
 }
 

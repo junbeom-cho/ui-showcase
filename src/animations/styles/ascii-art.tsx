@@ -311,9 +311,8 @@ function AsciiArtScene({ params, paused, thumb }: SceneProps) {
       for (let r = 0; r < rows; r++) {
         if (!used[tier * rows + r]) continue;
         const start = (tier * rows + r) * cols;
-        const line = String.fromCharCode.apply(
-          null,
-          codes.subarray(start, start + cols) as unknown as number[],
+        const line = String.fromCharCode(
+          ...codes.subarray(start, start + cols),
         );
         ctx.fillText(line, offsetX, offsetY + r * rowH);
       }

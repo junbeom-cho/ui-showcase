@@ -11,7 +11,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { cn } from "@/lib/utils";
+import { cn, whenOneOf } from "@/lib/utils";
 import {
   formatLong,
   formatRange,
@@ -133,11 +133,14 @@ export function QuickChipsFormat() {
         variant="outline"
         size="sm"
         value={choice}
-        onValueChange={(value) => {
-          if (!value) return; // a chip stays chosen until another one is
-          if (value === "custom") setCustom(range); // start from what was showing
-          setChoice(value as QuickRangeId | "custom");
-        }}
+        // a chip stays chosen until another one is: pressing it again sends "", which is ignored
+        onValueChange={whenOneOf(
+          QUICK.map((q) => q.id),
+          (value) => {
+            if (value === "custom") setCustom(range); // start from what was showing
+            setChoice(value);
+          },
+        )}
         className="flex-wrap justify-center"
       >
         {QUICK.map(({ id, label }) => (

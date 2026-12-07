@@ -17,7 +17,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
+import { cn, whenOneOf } from "@/lib/utils";
 import { BrowserFrame, PhoneFrame } from "../navigation-patterns/frames";
 import { ProductRow } from "./parts";
 import {
@@ -35,6 +35,8 @@ const chipClass =
   "inline-flex h-8 shrink-0 items-center gap-1 rounded-full border bg-background px-3 text-xs font-medium whitespace-nowrap outline-none hover:bg-muted focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-ring aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background";
 const chipOnClass =
   "border-foreground bg-foreground text-background hover:bg-foreground/85";
+
+const PRICE_CHOICES: PriceRange[] = ["all", ...PRICE_RANGES.map((r) => r.id)];
 
 /** 4. A row of chips that each switch one filter on or off. */
 export function FilterChipsFormat() {
@@ -80,7 +82,7 @@ export function FilterChipsFormat() {
             <DropdownMenuContent className="w-40">
               <DropdownMenuRadioGroup
                 value={price}
-                onValueChange={(v) => setPrice(v as PriceRange)}
+                onValueChange={whenOneOf(PRICE_CHOICES, setPrice)}
               >
                 <DropdownMenuRadioItem value="all">전체</DropdownMenuRadioItem>
                 {PRICE_RANGES.map((r) => (

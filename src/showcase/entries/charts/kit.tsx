@@ -481,13 +481,10 @@ export function Sparkline({
   const min = Math.min(...values);
   const span = Math.max(...values) - min || 1;
   const pad = 4;
-  const points = values.map(
-    (v, i) =>
-      [
-        (i / (values.length - 1)) * 100,
-        pad + (1 - (v - min) / span) * (height - pad * 2),
-      ] as [number, number],
-  );
+  const points = values.map((v, i): [number, number] => [
+    (i / (values.length - 1)) * 100,
+    pad + (1 - (v - min) / span) * (height - pad * 2),
+  ]);
   const last = points[points.length - 1];
   return (
     <svg

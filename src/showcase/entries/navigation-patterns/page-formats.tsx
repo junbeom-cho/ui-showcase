@@ -14,7 +14,7 @@ import {
 import { Slider } from "@/components/ui/slider";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { cn } from "@/lib/utils";
+import { cn, whenOneOf } from "@/lib/utils";
 import { BrowserFrame, ContentSketch } from "./frames";
 import { Logo, navItemClass, stay, useScrollDirection } from "./parts";
 
@@ -329,6 +329,8 @@ const FURNITURE = [
 
 const KINDS = ["전체", "의자", "책상", "조명"];
 
+const LABEL_MODES = ["always", "auto"] as const;
+
 /** 9. The header stays on top of a scrolling page, or steps aside while you scroll down. */
 export function StickyHeaderFormat() {
   const [mode, setMode] = useState<"always" | "auto">("always");
@@ -347,7 +349,7 @@ export function StickyHeaderFormat() {
         size="sm"
         aria-label="헤더 동작"
         value={mode}
-        onValueChange={(v) => v && setMode(v as "always" | "auto")}
+        onValueChange={whenOneOf(LABEL_MODES, setMode)}
       >
         <ToggleGroupItem value="always" className="px-3">
           항상 고정

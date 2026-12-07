@@ -14,6 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { BrowserFrame } from "../navigation-patterns/frames";
+import { whenOneOf } from "@/lib/utils";
 import { Highlight, objectParticle, ProductRow } from "./parts";
 import {
   correctionFor,
@@ -80,7 +81,13 @@ export function HighlightResultsFormat() {
                 {results.length}개
               </span>
             </p>
-            <Select value={sort} onValueChange={(v) => setSort(v as Sort)}>
+            <Select
+              value={sort}
+              onValueChange={whenOneOf(
+                SORTS.map((s) => s.id),
+                setSort,
+              )}
+            >
               <SelectTrigger size="sm" aria-label="정렬">
                 <SelectValue />
               </SelectTrigger>

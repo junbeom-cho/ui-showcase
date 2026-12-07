@@ -257,7 +257,9 @@ function contextFor(
 ): CanvasRenderingContext2D {
   let ctx = contexts.get(canvas);
   if (!ctx) {
-    // ponytail: the one type assertion; a full CanvasRenderingContext2D class would be ~100 dummy members.
+    // jsdom has no 2D canvas context, so this test double implements only the part of
+    // CanvasRenderingContext2D the scenes call (the full interface is ~100 members);
+    // the assertion gives it the real type.
     ctx = recordingContext(canvas, record.calls) as CanvasRenderingContext2D;
     contexts.set(canvas, ctx);
   }

@@ -90,7 +90,7 @@ it("time slots: taken and closed slots cannot be booked", async () => {
   expect(
     within(times)
       .getAllByRole("radio")
-      .some((slot) => (slot as HTMLButtonElement).disabled),
+      .some((slot) => slot instanceof HTMLButtonElement && slot.disabled),
   ).toBe(true);
 
   await u.click(within(dates).getByRole("radio", { name: /11월 15일 \(일\)/ }));
@@ -98,7 +98,7 @@ it("time slots: taken and closed slots cannot be booked", async () => {
   expect(
     within(times)
       .getAllByRole("radio")
-      .every((slot) => (slot as HTMLButtonElement).disabled),
+      .every((slot) => slot instanceof HTMLButtonElement && slot.disabled),
   ).toBe(true);
 
   await u.click(within(dates).getByRole("radio", { name: /11월 13일 \(금\)/ }));

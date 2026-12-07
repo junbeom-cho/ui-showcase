@@ -153,14 +153,17 @@ function Sizes() {
   );
 }
 
-const statuses = {
+const STATUS_NAMES = ["online", "away", "offline"] as const;
+type Status = (typeof STATUS_NAMES)[number];
+
+const statuses: Record<Status, { label: string; className: string }> = {
   online: { label: "온라인", className: "bg-emerald-500" },
   away: { label: "자리 비움", className: "bg-amber-400" },
   offline: { label: "오프라인", className: "bg-neutral-400" },
-} as const;
+};
 
 function StatusBadge() {
-  const [status, setStatus] = useState<keyof typeof statuses>("online");
+  const [status, setStatus] = useState<Status>("online");
   return (
     <div className="flex flex-col items-center gap-4">
       <div className="flex items-center gap-3">
@@ -177,7 +180,7 @@ function StatusBadge() {
         </div>
       </div>
       <div role="group" aria-label="상태 바꾸기" className="flex gap-1.5">
-        {(Object.keys(statuses) as (keyof typeof statuses)[]).map((key) => (
+        {STATUS_NAMES.map((key) => (
           <Button
             key={key}
             size="xs"
