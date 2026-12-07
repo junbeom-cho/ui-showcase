@@ -16,6 +16,7 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: './src/test/setup.ts',
+    env: { TZ: 'UTC' },
     // Vitest blanks CSS by default; the design-style scope test needs the real text.
     css: { include: [/src\/design-styles\/styles\/.+\.css/, /src\/index\.css/] },
   },

@@ -8,6 +8,8 @@
 - 개발 서버: `npm run dev`
 - 테스트: `npm test`
 - 린트: `npm run lint`
+- 형식: `npm run format`
+- 비밀정보 검사(커밋 전): `gitleaks git --pre-commit --staged --redact --verbose`
 - 빌드: `npm run build`
 
 ## 코드 규칙
