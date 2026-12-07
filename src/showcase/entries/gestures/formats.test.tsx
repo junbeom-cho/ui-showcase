@@ -20,7 +20,14 @@ beforeAll(() => {
   for (const name of ["setPointerCapture", "releasePointerCapture"])
     proto[name] ??= () => {};
 });
+// Gesture speed reads performance.now(): drive it by hand so a drag's speed never depends on how fast the test runs.
+let now = 0;
+const tick = (ms: number) => {
+  now += ms;
+};
 beforeEach(() => {
+  now = 0;
+  vi.spyOn(performance, "now").mockImplementation(() => now);
   vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue({
     left: 0,
     top: 0,
@@ -51,11 +58,13 @@ const move = (el: Element, x: number, y: number, pointerId = 1) =>
   fireEvent.pointerMove(el, { pointerId, clientX: x, clientY: y });
 const up = (el: Element, x: number, y: number, pointerId = 1) =>
   fireEvent.pointerUp(el, { pointerId, button: 0, clientX: x, clientY: y });
-/** press, move in a few steps (so the axis locks first), let go */
+/** press, move in a few steps 200ms apart (so the axis locks first and the drag is slow), let go */
 const stroke = (el: Element, from: [number, number], to: [number, number]) => {
   down(el, ...from);
-  for (const t of [0.1, 0.5, 1])
+  for (const t of [0.1, 0.5, 1]) {
+    tick(200);
     move(el, from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t);
+  }
   up(el, ...to);
 };
 

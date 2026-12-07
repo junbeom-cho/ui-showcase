@@ -33,7 +33,9 @@ it("dresses the whole screen in a style only while its page is open (D-018)", ()
 
 it("has no app-wide theme picker", () => {
   render(<App />);
-  expect(screen.queryByRole("button", { name: "테마 선택" })).toBeNull();
+  // label and text queries cover how the button would be named, without a slow role query
+  expect(screen.queryByLabelText("테마 선택")).toBeNull();
+  expect(screen.queryByText("테마 선택")).toBeNull();
 });
 
 it("keeps the default look for an unknown style id", () => {
@@ -50,9 +52,11 @@ it("opens on the overview", () => {
       name: "컴포넌트 이름과 생김새를 함께 봅니다",
     }),
   ).toBeInTheDocument();
-  expect(screen.getAllByRole("link", { name: "Badge" }).length).toBeGreaterThan(
-    0,
-  );
+  // a text query, not *ByRole: role queries over the whole overview took seconds per call
+  const badgeLinks = screen
+    .getAllByText("Badge", { selector: "a, a *" })
+    .map((el) => el.closest("a")?.getAttribute("href"));
+  expect(badgeLinks).toContain("#/badge");
 });
 
 it("shows a component page for #/<id> and follows hash changes", () => {

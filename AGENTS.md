@@ -7,6 +7,7 @@
 - 설치: `npm install`
 - 개발 서버: `npm run dev`
 - 테스트: `npm test`
+- 커버리지: `npm run test:coverage`
 - 린트: `npm run lint`
 - 형식: `npm run format`
 - 비밀정보 검사(커밋 전): `gitleaks git --pre-commit --staged --redact --verbose`
@@ -16,7 +17,7 @@
 - 코드를 쓰거나 고치기 전에 `docs/standards/README.md`를 읽고 따른다.
 - 응답, 문서, 커밋 메시지는 한국어로 쓴다. 코드와 식별자는 영어로 쓴다.
 - 컴포넌트 예시는 shadcn/ui 컴포넌트로 만들고, shadcn/ui에 없는 개념만 Tailwind로 직접 만든다(D-005).
-- `src/components/ui/`는 shadcn CLI가 만들고 다시 받으면 덮어쓰는 코드라, `tailwind.md`의 포커스 표시 규칙과 oxlint 검사에서 뺀다(`.oxlintrc.json`의 `ignorePatterns`).
+- `src/components/ui/`는 shadcn CLI가 만들고 다시 받으면 덮어쓰는 코드라, `tailwind.md`의 포커스 표시 규칙, oxlint 검사, 커버리지 측정에서 뺀다(`.oxlintrc.json`의 `ignorePatterns`, `vite.config.ts`의 `coverage.exclude`).
 
 ## 새 파일 위치
 - UI 컴포넌트 항목: `src/showcase/entries/<id>.tsx`(예시가 많으면 `entries/<id>/` 폴더)에 만들고 `src/showcase/registry.ts`에 등록한다.
