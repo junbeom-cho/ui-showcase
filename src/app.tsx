@@ -80,7 +80,7 @@ function usePage() {
 
 const styleIds = designStyles.map((s) => s.id)
 
-function App() {
+export function App() {
   const { route, content } = usePage()
 
   // A style page is its own finished page: the whole screen wears the style (D-018).
@@ -107,5 +107,3 @@ function App() {
     </div>
   )
 }
-
-export default App

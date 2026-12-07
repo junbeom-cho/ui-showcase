@@ -1,5 +1,5 @@
 import { act, render, screen } from '@testing-library/react'
-import App from './App'
+import { App } from './app'
 
 function go(hash: string) {
   act(() => {
