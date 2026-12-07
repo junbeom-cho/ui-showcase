@@ -23,4 +23,4 @@
 - oxlint(`--deny-warnings`, 경고도 실패): typescript-eslint `recommended-type-checked`의 규칙 전부(`no-explicit-any`, `only-throw-error`, `no-floating-promises`, `no-unsafe-*` 등), `no-non-null-assertion`, `consistent-type-assertions`(`as` 단언 금지, `as const`는 허용, `src/test/` 제외), `switch-exhaustiveness-check`, `import/no-default-export`(설정 파일 제외), `eqeqeq`, `prefer-const`, `no-var`, `no-console`. `configs/.oxlintrc.json`
 - Vitest: 라인 커버리지가 80%보다 낮으면 `vitest run --coverage`가 실패한다. 생성 코드만 뺀다. `configs/vitest.config.mjs`
 
-기준 버전: TypeScript 7.0, oxlint 1.93, Vitest 5.1, Google TypeScript Style Guide (2026-12-07 확인)
+기준 버전: TypeScript 7.0, oxlint 1.96.0, Vitest 5.1, Google TypeScript Style Guide (2026-12-07 확인)
