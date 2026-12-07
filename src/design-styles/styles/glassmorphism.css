@@ -30,7 +30,11 @@
   }
 
   :scope:root body {
-    background: radial-gradient(circle at 15% 20%, #ff4ecd 0 10%, transparent 30%) fixed, radial-gradient(circle at 85% 25%, #38bdf8 0 12%, transparent 34%) fixed, radial-gradient(circle at 50% 90%, #fbbf24 0 10%, transparent 32%) fixed, linear-gradient(135deg, #7c3aed, #db2777) fixed;
+    background:
+      radial-gradient(circle at 15% 20%, #ff4ecd 0 10%, transparent 30%) fixed,
+      radial-gradient(circle at 85% 25%, #38bdf8 0 12%, transparent 34%) fixed,
+      radial-gradient(circle at 50% 90%, #fbbf24 0 10%, transparent 32%) fixed,
+      linear-gradient(135deg, #7c3aed, #db2777) fixed;
   }
 
   :scope[data-slot="demo-backdrop"] {
@@ -56,7 +60,6 @@
     -webkit-backdrop-filter: blur(18px) saturate(140%);
     text-shadow: 0 1px 2px rgb(60 0 90 / 0.35);
   }
-
 
   [data-slot="avatar-fallback"] {
     background: rgb(255 255 255 / 0.3);

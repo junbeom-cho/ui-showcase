@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect } from "react";
 
 /**
  * While a style page is open, the whole document (header, sidebar, and overlays
@@ -7,11 +7,11 @@ import { useEffect } from 'react'
  */
 export function usePageStyle(styleId: string | null) {
   useEffect(() => {
-    if (!styleId) return
-    const root = document.documentElement
-    root.dataset.designStyle = styleId
+    if (!styleId) return;
+    const root = document.documentElement;
+    root.dataset.designStyle = styleId;
     return () => {
-      delete root.dataset.designStyle
-    }
-  }, [styleId])
+      delete root.dataset.designStyle;
+    };
+  }, [styleId]);
 }

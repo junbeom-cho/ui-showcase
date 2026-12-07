@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react";
 
 /**
  * A miniature page used in overlay anatomy diagrams. Real overlays portal to
@@ -21,5 +21,5 @@ export function MockScreen({ children }: { children?: ReactNode }) {
       </div>
       {children}
     </div>
-  )
+  );
 }

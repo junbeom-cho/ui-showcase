@@ -1,6 +1,11 @@
-import { useState } from 'react'
-import { MousePointerClickIcon, PauseIcon, PlayIcon, RotateCcwIcon } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
+import { useState } from "react";
+import {
+  MousePointerClickIcon,
+  PauseIcon,
+  PlayIcon,
+  RotateCcwIcon,
+} from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -8,19 +13,35 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from '@/components/ui/breadcrumb'
-import { Button } from '@/components/ui/button'
-import { Slider } from '@/components/ui/slider'
-import { NeighbourLinks } from '@/showcase/neighbour-links'
-import { animationHref } from '@/showcase/route'
-import { defaultParams, SPEED, type AnimationStyle, type ParamSpec, type Params } from './types'
+} from "@/components/ui/breadcrumb";
+import { Button } from "@/components/ui/button";
+import { Slider } from "@/components/ui/slider";
+import { NeighbourLinks } from "@/showcase/neighbour-links";
+import { animationHref } from "@/showcase/route";
+import {
+  defaultParams,
+  SPEED,
+  type AnimationStyle,
+  type ParamSpec,
+  type Params,
+} from "./types";
 
 export const prefersReducedMotion = () =>
-  typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true
+  typeof window !== "undefined" &&
+  window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
 
-const decimals = (step: number) => (Number.isInteger(step) ? 0 : String(step).split('.')[1].length)
+const decimals = (step: number) =>
+  Number.isInteger(step) ? 0 : String(step).split(".")[1].length;
 
-function ParamSlider({ spec, value, onChange }: { spec: ParamSpec; value: number; onChange: (value: number) => void }) {
+function ParamSlider({
+  spec,
+  value,
+  onChange,
+}: {
+  spec: ParamSpec;
+  value: number;
+  onChange: (value: number) => void;
+}) {
   return (
     <div className="flex flex-col gap-2.5">
       <div className="flex items-baseline justify-between gap-2 text-sm">
@@ -39,21 +60,30 @@ function ParamSlider({ spec, value, onChange }: { spec: ParamSpec; value: number
         thumbLabel={spec.label}
       />
     </div>
-  )
+  );
 }
 
 /** One animation style: a big live stage, its sliders, and what to look for (D-021). */
-export function AnimationPage({ animation, animations }: { animation: AnimationStyle; animations: AnimationStyle[] }) {
-  const defaults = defaultParams(animation)
-  const [params, setParams] = useState<Params>(defaults)
-  const [reduced] = useState(prefersReducedMotion)
-  const [paused, setPaused] = useState(reduced)
-  const [run, setRun] = useState(0) // bumping it remounts the scene, so time starts over
-  const changed = Object.keys(defaults).some((key) => params[key] !== defaults[key])
-  const { Scene } = animation
+export function AnimationPage({
+  animation,
+  animations,
+}: {
+  animation: AnimationStyle;
+  animations: AnimationStyle[];
+}) {
+  const defaults = defaultParams(animation);
+  const [params, setParams] = useState<Params>(defaults);
+  const [reduced] = useState(prefersReducedMotion);
+  const [paused, setPaused] = useState(reduced);
+  const [run, setRun] = useState(0); // bumping it remounts the scene, so time starts over
+  const changed = Object.keys(defaults).some(
+    (key) => params[key] !== defaults[key],
+  );
+  const { Scene } = animation;
 
-  const index = animations.findIndex((a) => a.id === animation.id)
-  const link = (a?: AnimationStyle) => (a ? { href: animationHref(a.id), name: a.name } : undefined)
+  const index = animations.findIndex((a) => a.id === animation.id);
+  const link = (a?: AnimationStyle) =>
+    a ? { href: animationHref(a.id), name: a.name } : undefined;
 
   return (
     <article className="flex flex-col gap-8">
@@ -61,7 +91,9 @@ export function AnimationPage({ animation, animations }: { animation: AnimationS
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href={animationHref(null)}>애니메이션</BreadcrumbLink>
+              <BreadcrumbLink href={animationHref(null)}>
+                애니메이션
+              </BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
@@ -70,17 +102,24 @@ export function AnimationPage({ animation, animations }: { animation: AnimationS
           </BreadcrumbList>
         </Breadcrumb>
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
-          <h1 className="text-4xl font-semibold tracking-[-0.03em] text-ink">{animation.name}</h1>
+          <h1 className="text-4xl font-semibold tracking-[-0.03em] text-ink">
+            {animation.name}
+          </h1>
           <div className="flex flex-wrap items-center gap-2">
             {[animation.englishName, ...animation.aliases].map((name) => (
-              <Badge key={name} variant="outline" className="border-rule bg-card font-normal text-ink">
+              <Badge
+                key={name}
+                variant="outline"
+                className="border-rule bg-card font-normal text-ink"
+              >
                 {name}
               </Badge>
             ))}
           </div>
         </div>
         <p className="max-w-[46rem] text-ink">
-          {animation.description}. <span className="text-ink-muted">{animation.context}</span>
+          {animation.description}.{" "}
+          <span className="text-ink-muted">{animation.context}</span>
         </p>
       </header>
 
@@ -93,19 +132,33 @@ export function AnimationPage({ animation, animations }: { animation: AnimationS
           <Scene key={run} params={params} paused={paused} />
         </section>
 
-        <aside aria-label="조절" data-slot="app-surface" className="flex flex-col gap-5 rounded-xl border border-rule bg-card p-5">
+        <aside
+          aria-label="조절"
+          data-slot="app-surface"
+          className="flex flex-col gap-5 rounded-xl border border-rule bg-card p-5"
+        >
           <div className="flex gap-2">
             <Button className="flex-1" onClick={() => setPaused(!paused)}>
-              {paused ? <PlayIcon data-icon="inline-start" /> : <PauseIcon data-icon="inline-start" />}
-              {paused ? '재생' : '일시정지'}
+              {paused ? (
+                <PlayIcon data-icon="inline-start" />
+              ) : (
+                <PauseIcon data-icon="inline-start" />
+              )}
+              {paused ? "재생" : "일시정지"}
             </Button>
-            <Button variant="outline" size="icon" aria-label="처음부터" onClick={() => setRun(run + 1)}>
+            <Button
+              variant="outline"
+              size="icon"
+              aria-label="처음부터"
+              onClick={() => setRun(run + 1)}
+            >
               <RotateCcwIcon />
             </Button>
           </div>
           {reduced && (
             <p className="-mt-2 text-xs leading-relaxed text-ink-muted">
-              기기에 '움직임 줄이기'가 켜져 있어 멈춘 채로 시작했습니다. 재생을 누르면 움직입니다.
+              기기에 '움직임 줄이기'가 켜져 있어 멈춘 채로 시작했습니다. 재생을
+              누르면 움직입니다.
             </p>
           )}
           {[SPEED, ...animation.params].map((spec) => (
@@ -116,7 +169,13 @@ export function AnimationPage({ animation, animations }: { animation: AnimationS
               onChange={(value) => setParams({ ...params, [spec.key]: value })}
             />
           ))}
-          <Button variant="ghost" size="sm" disabled={!changed} onClick={() => setParams(defaults)} className="self-start">
+          <Button
+            variant="ghost"
+            size="sm"
+            disabled={!changed}
+            onClick={() => setParams(defaults)}
+            className="self-start"
+          >
             기본값으로
           </Button>
           <dl className="flex flex-col gap-3 border-t border-rule pt-4 text-sm">
@@ -131,7 +190,10 @@ export function AnimationPage({ animation, animations }: { animation: AnimationS
             {animation.interaction && (
               <div className="flex gap-2 text-ink">
                 <dt className="sr-only">해 보기</dt>
-                <MousePointerClickIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-blueprint" />
+                <MousePointerClickIcon
+                  aria-hidden
+                  className="mt-0.5 size-4 shrink-0 text-blueprint"
+                />
                 <dd>{animation.interaction}</dd>
               </div>
             )}
@@ -140,13 +202,26 @@ export function AnimationPage({ animation, animations }: { animation: AnimationS
       </div>
 
       <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-semibold tracking-tight text-ink">알아볼 점</h2>
-        <ol aria-label={`${animation.name}의 특징`} className="grid gap-3 md:grid-cols-3">
+        <h2 className="text-2xl font-semibold tracking-tight text-ink">
+          알아볼 점
+        </h2>
+        <ol
+          aria-label={`${animation.name}의 특징`}
+          className="grid gap-3 md:grid-cols-3"
+        >
           {animation.traits.map((trait, i) => (
-            <li key={trait.title} data-slot="app-surface" className="flex flex-col gap-1.5 rounded-lg border border-rule bg-card p-4">
-              <span className="font-mono text-xs text-blueprint">{String(i + 1).padStart(2, '0')}</span>
+            <li
+              key={trait.title}
+              data-slot="app-surface"
+              className="flex flex-col gap-1.5 rounded-lg border border-rule bg-card p-4"
+            >
+              <span className="font-mono text-xs text-blueprint">
+                {String(i + 1).padStart(2, "0")}
+              </span>
               <h3 className="font-semibold text-ink">{trait.title}</h3>
-              <p className="text-sm leading-relaxed text-ink-muted">{trait.description}</p>
+              <p className="text-sm leading-relaxed text-ink-muted">
+                {trait.description}
+              </p>
             </li>
           ))}
         </ol>
@@ -158,5 +233,5 @@ export function AnimationPage({ animation, animations }: { animation: AnimationS
         next={link(animations[index + 1])}
       />
     </article>
-  )
+  );
 }

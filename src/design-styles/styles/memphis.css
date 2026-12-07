@@ -32,18 +32,72 @@
 
   /* cream ground: a big outlined sun, a mint corner triangle, cobalt squiggles and pink dots */
   :scope:root body {
-    background: radial-gradient(circle at 94% 16%, #ffd23f 0 64px, #111111 64px 67px, transparent 67.5px) fixed, linear-gradient(45deg, #8fe3c7 0 13%, #111111 13% 13.3%, transparent 13.3%) fixed, radial-gradient(circle at 50% 100%, transparent 8px, rgb(40 72 216 / 0.45) 8px 11px, transparent 11.5px) 0 0 / 38px 150px fixed, radial-gradient(circle at 50% 0, transparent 8px, rgb(40 72 216 / 0.45) 8px 11px, transparent 11.5px) 19px 0 / 38px 150px fixed, radial-gradient(circle, rgb(255 94 159 / 0.55) 0 2.5px, transparent 3px) 28px 75px / 56px 150px fixed, #fff6e6;
+    background:
+      radial-gradient(
+          circle at 94% 16%,
+          #ffd23f 0 64px,
+          #111111 64px 67px,
+          transparent 67.5px
+        )
+        fixed,
+      linear-gradient(
+          45deg,
+          #8fe3c7 0 13%,
+          #111111 13% 13.3%,
+          transparent 13.3%
+        )
+        fixed,
+      radial-gradient(
+          circle at 50% 100%,
+          transparent 8px,
+          rgb(40 72 216 / 0.45) 8px 11px,
+          transparent 11.5px
+        )
+        0 0 / 38px 150px fixed,
+      radial-gradient(
+          circle at 50% 0,
+          transparent 8px,
+          rgb(40 72 216 / 0.45) 8px 11px,
+          transparent 11.5px
+        )
+        19px 0 / 38px 150px fixed,
+      radial-gradient(circle, rgb(255 94 159 / 0.55) 0 2.5px, transparent 3px)
+        28px 75px / 56px 150px fixed,
+      #fff6e6;
   }
 
   /* isolate, so the shapes behind the cards stay above this ground */
   :scope[data-slot="demo-backdrop"] {
     isolation: isolate;
     background:
-      radial-gradient(circle at 96% 6%, #ffd23f 0 44px, #111111 44px 46.5px, transparent 47px),
-      linear-gradient(45deg, #8fe3c7 0 10%, #111111 10% 10.4%, transparent 10.4%),
-      radial-gradient(circle at 50% 100%, transparent 7px, rgb(40 72 216 / 0.5) 7px 10px, transparent 10.5px) 0 0 / 34px 120px,
-      radial-gradient(circle at 50% 0, transparent 7px, rgb(40 72 216 / 0.5) 7px 10px, transparent 10.5px) 17px 0 / 34px 120px,
-      radial-gradient(circle, rgb(255 94 159 / 0.6) 0 2.5px, transparent 3px) 24px 60px / 48px 120px,
+      radial-gradient(
+        circle at 96% 6%,
+        #ffd23f 0 44px,
+        #111111 44px 46.5px,
+        transparent 47px
+      ),
+      linear-gradient(
+        45deg,
+        #8fe3c7 0 10%,
+        #111111 10% 10.4%,
+        transparent 10.4%
+      ),
+      radial-gradient(
+          circle at 50% 100%,
+          transparent 7px,
+          rgb(40 72 216 / 0.5) 7px 10px,
+          transparent 10.5px
+        )
+        0 0 / 34px 120px,
+      radial-gradient(
+          circle at 50% 0,
+          transparent 7px,
+          rgb(40 72 216 / 0.5) 7px 10px,
+          transparent 10.5px
+        )
+        17px 0 / 34px 120px,
+      radial-gradient(circle, rgb(255 94 159 / 0.6) 0 2.5px, transparent 3px)
+        24px 60px / 48px 120px,
       #fff6e6;
   }
 
@@ -64,14 +118,16 @@
   /* a pink zigzag runs along the bottom of the top bar */
   [data-slot="demo-topbar"] {
     background:
-      conic-gradient(from 135deg at 50% 0, #ff5e9f 0 90deg, transparent 0) 0 100% / 14px 7px repeat-x,
+      conic-gradient(from 135deg at 50% 0, #ff5e9f 0 90deg, transparent 0) 0
+        100% / 14px 7px repeat-x,
       #ffffff;
   }
 
   /* the side menu is printed on faint dot paper */
   [data-slot="demo-sidebar"] {
     background:
-      radial-gradient(circle, rgb(17 17 17 / 0.16) 0 1px, transparent 1.6px) 0 0 / 9px 9px,
+      radial-gradient(circle, rgb(17 17 17 / 0.16) 0 1px, transparent 1.6px) 0
+        0 / 9px 9px,
       #ffffff;
   }
 
@@ -100,7 +156,11 @@
     z-index: -1;
     border: 2.5px solid #111111;
     border-radius: inherit;
-    background: repeating-linear-gradient(-45deg, var(--stripe) 0 6px, #111111 6px 8px);
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--stripe) 0 6px,
+      #111111 6px 8px
+    );
     pointer-events: none;
   }
 
@@ -122,7 +182,11 @@
   [data-slot="demo-name"] {
     font-weight: 800;
     padding-inline: 2px;
-    background: linear-gradient(transparent 58%, #ffd23f 58% 92%, transparent 92%);
+    background: linear-gradient(
+      transparent 58%,
+      #ffd23f 58% 92%,
+      transparent 92%
+    );
   }
 
   [data-slot="avatar"] {
@@ -246,7 +310,11 @@
   /* progress: black-and-white candy stripes filled with hot pink */
   [data-slot="progress"] {
     height: 14px;
-    background: repeating-linear-gradient(45deg, #111111 0 2px, #ffffff 2px 7px);
+    background: repeating-linear-gradient(
+      45deg,
+      #111111 0 2px,
+      #ffffff 2px 7px
+    );
     border: 2.5px solid #111111;
     border-radius: 999px;
   }
@@ -270,18 +338,66 @@
   }
 
   /* icons: a different flat shape and colour for each, with a coloured offset twin */
-  [data-style-icon="search"] { --tone: #8fe3c7; --twin: #ff5e9f; --shape: 999px; }
-  [data-style-icon="bell"] { --tone: #ffd23f; --twin: #2848d8; --shape: 50% 50% 4px 4px; }
-  [data-style-icon="cloud"] { --tone: #cdb4ff; --twin: #ffd23f; --shape: 4px; }
-  [data-style-icon="storage"] { --tone: #ff8fc4; --twin: #8fe3c7; --shape: 50% 4px; }
-  [data-style-icon="home"] { --tone: #ffd23f; --twin: #ff5e9f; --shape: 4px; }
-  [data-style-icon="projects"] { --tone: #8fe3c7; --twin: #cdb4ff; --shape: 50% 50% 4px 4px; }
-  [data-style-icon="team"] { --tone: #ff8fc4; --twin: #ffd23f; --shape: 999px; }
-  [data-style-icon="settings"] { --tone: #cdb4ff; --twin: #8fe3c7; --shape: 50% 4px; }
-  [data-style-icon="mail"] { --tone: #ffd23f; --twin: #cdb4ff; --shape: 4px 50%; }
-  [data-style-icon="heart"] { --tone: #ff8fc4; --twin: #2848d8; --shape: 999px; }
-  [data-style-icon="camera"] { --tone: #8fe3c7; --twin: #ffd23f; --shape: 4px; }
-  [data-style-icon="chart"] { --tone: #cdb4ff; --twin: #ff5e9f; --shape: 50% 50% 4px 4px; }
+  [data-style-icon="search"] {
+    --tone: #8fe3c7;
+    --twin: #ff5e9f;
+    --shape: 999px;
+  }
+  [data-style-icon="bell"] {
+    --tone: #ffd23f;
+    --twin: #2848d8;
+    --shape: 50% 50% 4px 4px;
+  }
+  [data-style-icon="cloud"] {
+    --tone: #cdb4ff;
+    --twin: #ffd23f;
+    --shape: 4px;
+  }
+  [data-style-icon="storage"] {
+    --tone: #ff8fc4;
+    --twin: #8fe3c7;
+    --shape: 50% 4px;
+  }
+  [data-style-icon="home"] {
+    --tone: #ffd23f;
+    --twin: #ff5e9f;
+    --shape: 4px;
+  }
+  [data-style-icon="projects"] {
+    --tone: #8fe3c7;
+    --twin: #cdb4ff;
+    --shape: 50% 50% 4px 4px;
+  }
+  [data-style-icon="team"] {
+    --tone: #ff8fc4;
+    --twin: #ffd23f;
+    --shape: 999px;
+  }
+  [data-style-icon="settings"] {
+    --tone: #cdb4ff;
+    --twin: #8fe3c7;
+    --shape: 50% 4px;
+  }
+  [data-style-icon="mail"] {
+    --tone: #ffd23f;
+    --twin: #cdb4ff;
+    --shape: 4px 50%;
+  }
+  [data-style-icon="heart"] {
+    --tone: #ff8fc4;
+    --twin: #2848d8;
+    --shape: 999px;
+  }
+  [data-style-icon="camera"] {
+    --tone: #8fe3c7;
+    --twin: #ffd23f;
+    --shape: 4px;
+  }
+  [data-style-icon="chart"] {
+    --tone: #cdb4ff;
+    --twin: #ff5e9f;
+    --shape: 50% 50% 4px 4px;
+  }
 
   [data-style-icon] {
     width: 32px;
@@ -322,7 +438,8 @@
   /* pop-ups, tabs, checkbox and the current menu item (D-019) */
   [data-slot="dialog-overlay"] {
     background:
-      radial-gradient(circle, rgb(17 17 17 / 0.3) 0 1px, transparent 1.6px) 0 0 / 8px 8px,
+      radial-gradient(circle, rgb(17 17 17 / 0.3) 0 1px, transparent 1.6px) 0
+        0 / 8px 8px,
       rgb(17 17 17 / 0.25);
   }
 
@@ -333,7 +450,11 @@
   }
 
   [data-slot="dialog-footer"] {
-    background: repeating-linear-gradient(-45deg, #ffffff 0 8px, #ffe3ef 8px 16px);
+    background: repeating-linear-gradient(
+      -45deg,
+      #ffffff 0 8px,
+      #ffe3ef 8px 16px
+    );
     border-top: 2.5px solid #111111;
   }
 

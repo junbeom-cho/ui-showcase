@@ -39,14 +39,26 @@
   /* scanlines over the black screen */
   :scope:root body {
     background:
-      repeating-linear-gradient(to bottom, rgb(61 255 122 / 0.035) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(
+        to bottom,
+        rgb(61 255 122 / 0.035) 0 1px,
+        transparent 1px 3px
+      ),
       #050a06;
   }
 
   :scope[data-slot="demo-backdrop"] {
     background:
-      repeating-linear-gradient(to bottom, rgb(61 255 122 / 0.04) 0 1px, transparent 1px 3px),
-      radial-gradient(ellipse at center, rgb(61 255 122 / 0.07), transparent 70%),
+      repeating-linear-gradient(
+        to bottom,
+        rgb(61 255 122 / 0.04) 0 1px,
+        transparent 1px 3px
+      ),
+      radial-gradient(
+        ellipse at center,
+        rgb(61 255 122 / 0.07),
+        transparent 70%
+      ),
       #050a06;
     color: #3dff7a;
   }
@@ -59,7 +71,11 @@
   [data-slot="dialog-content"],
   [data-slot="dropdown-menu-content"] {
     background:
-      repeating-linear-gradient(to bottom, rgb(61 255 122 / 0.035) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(
+        to bottom,
+        rgb(61 255 122 / 0.035) 0 1px,
+        transparent 1px 3px
+      ),
       #07120a;
     color: #3dff7a;
     border: 1px solid #2a8a45;
@@ -245,7 +261,11 @@
   }
 
   [data-slot="progress-indicator"] {
-    background: repeating-linear-gradient(90deg, #3dff7a 0 6px, transparent 6px 8px);
+    background: repeating-linear-gradient(
+      90deg,
+      #3dff7a 0 6px,
+      transparent 6px 8px
+    );
     filter: drop-shadow(0 0 3px rgb(61 255 122 / 0.6));
   }
 

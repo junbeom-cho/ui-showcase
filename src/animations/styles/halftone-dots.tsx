@@ -1,6 +1,6 @@
-import { GLSL_NOISE } from '../engine/glsl'
-import { ShaderScene } from '../engine/shader-scene'
-import type { AnimationStyle, SceneProps } from '../types'
+import { GLSL_NOISE } from "../engine/glsl";
+import { ShaderScene } from "../engine/shader-scene";
+import type { AnimationStyle, SceneProps } from "../types";
 
 // A soft continuous-tone picture is "printed" through one to three screens.
 // Each screen is a rotated grid; every cell reads the picture at its centre and
@@ -120,30 +120,69 @@ void main() {
   }
   gl_FragColor = vec4(col, 1.0);
 }
-`
+`;
 
 function HalftoneDotsScene(props: SceneProps) {
-  return <ShaderScene fragment={FRAGMENT} {...props} />
+  return <ShaderScene fragment={FRAGMENT} {...props} />;
 }
 
 export const animation: AnimationStyle = {
-  id: 'halftone-dots',
-  name: '하프톤 도트',
-  englishName: 'Halftone Dots',
-  aliases: ['Halftone', 'Ben-Day dots', '망점'],
-  description: '그림의 명암을 크기가 다른 점들로 바꿔 인쇄물처럼 나타낸 애니메이션',
-  context: '신문·잡지 사진, 리히텐슈타인풍 팝아트와 만화, 레트로 포스터나 브랜드 그래픽의 질감에서 봅니다.',
-  technique: 'WebGL',
-  interaction: '마우스를 올리면 그 자리에 그림자가 드리워져, 어두워진 곳의 점이 커지는 모습을 볼 수 있습니다.',
+  id: "halftone-dots",
+  name: "하프톤 도트",
+  englishName: "Halftone Dots",
+  aliases: ["Halftone", "Ben-Day dots", "망점"],
+  description:
+    "그림의 명암을 크기가 다른 점들로 바꿔 인쇄물처럼 나타낸 애니메이션",
+  context:
+    "신문·잡지 사진, 리히텐슈타인풍 팝아트와 만화, 레트로 포스터나 브랜드 그래픽의 질감에서 봅니다.",
+  technique: "WebGL",
+  interaction:
+    "마우스를 올리면 그 자리에 그림자가 드리워져, 어두워진 곳의 점이 커지는 모습을 볼 수 있습니다.",
   traits: [
-    { title: '어두울수록 큰 점', description: '격자 칸마다 그 자리 그림이 얼마나 어두운지 재고 그만큼 점을 키웁니다. 멀리서 보면 점들이 다시 이어진 명암으로 보입니다.' },
-    { title: '기울어진 격자', description: '점은 비스듬한 격자 위에 놓입니다. 색마다 각도를 달리해(시안 15°, 마젠타 75°, 노랑 0°) 겹쳐도 물결무늬 대신 작은 꽃 모양(로제트)이 생깁니다.' },
-    { title: '색 분판과 어긋남', description: '시안·마젠타·노랑 판을 따로 찍어 종이 위에 겹칩니다. 판이 살짝 어긋나 가장자리에 다른 색 테두리가 남는 것도 인쇄물다운 특징입니다.' },
+    {
+      title: "어두울수록 큰 점",
+      description:
+        "격자 칸마다 그 자리 그림이 얼마나 어두운지 재고 그만큼 점을 키웁니다. 멀리서 보면 점들이 다시 이어진 명암으로 보입니다.",
+    },
+    {
+      title: "기울어진 격자",
+      description:
+        "점은 비스듬한 격자 위에 놓입니다. 색마다 각도를 달리해(시안 15°, 마젠타 75°, 노랑 0°) 겹쳐도 물결무늬 대신 작은 꽃 모양(로제트)이 생깁니다.",
+    },
+    {
+      title: "색 분판과 어긋남",
+      description:
+        "시안·마젠타·노랑 판을 따로 찍어 종이 위에 겹칩니다. 판이 살짝 어긋나 가장자리에 다른 색 테두리가 남는 것도 인쇄물다운 특징입니다.",
+    },
   ],
   params: [
-    { key: 'pitch', label: '점 간격', min: 4, max: 24, step: 1, default: 10, unit: 'px' },
-    { key: 'inks', label: '색 분판 수', min: 1, max: 3, step: 1, default: 3, unit: '색' },
-    { key: 'angle', label: '격자 회전', min: -45, max: 45, step: 1, default: 0, unit: '°' },
+    {
+      key: "pitch",
+      label: "점 간격",
+      min: 4,
+      max: 24,
+      step: 1,
+      default: 10,
+      unit: "px",
+    },
+    {
+      key: "inks",
+      label: "색 분판 수",
+      min: 1,
+      max: 3,
+      step: 1,
+      default: 3,
+      unit: "색",
+    },
+    {
+      key: "angle",
+      label: "격자 회전",
+      min: -45,
+      max: 45,
+      step: 1,
+      default: 0,
+      unit: "°",
+    },
   ],
   Scene: HalftoneDotsScene,
-}
+};

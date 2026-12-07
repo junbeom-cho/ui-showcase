@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react'
-import { ArrowLeftIcon, LockIcon } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import type { ReactNode } from "react";
+import { ArrowLeftIcon, LockIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 /**
  * A small browser window drawn inside the example box. Everything a demo opens
@@ -14,16 +14,21 @@ export function BrowserFrame({
   className,
   bodyClassName,
 }: {
-  url: string
-  children: ReactNode
+  url: string;
+  children: ReactNode;
   /** shows a working back button in the toolbar */
-  onBack?: () => void
-  canGoBack?: boolean
-  className?: string
-  bodyClassName?: string
+  onBack?: () => void;
+  canGoBack?: boolean;
+  className?: string;
+  bodyClassName?: string;
 }) {
   return (
-    <div className={cn('flex w-full min-w-0 flex-col overflow-hidden rounded-xl border bg-background shadow-sm', className)}>
+    <div
+      className={cn(
+        "flex w-full min-w-0 flex-col overflow-hidden rounded-xl border bg-background shadow-sm",
+        className,
+      )}
+    >
       <div className="flex items-center gap-2 border-b bg-muted/60 px-3 py-2">
         <span aria-hidden className="flex shrink-0 gap-1.5">
           <span className="size-2.5 rounded-full bg-red-400/80" />
@@ -46,21 +51,34 @@ export function BrowserFrame({
           <span className="truncate">{url}</span>
         </div>
       </div>
-      <div className={cn('relative flex min-h-0 flex-1 flex-col', bodyClassName)}>{children}</div>
+      <div
+        className={cn("relative flex min-h-0 flex-1 flex-col", bodyClassName)}
+      >
+        {children}
+      </div>
     </div>
-  )
+  );
 }
 
 /** A phone drawn inside the example box; overlays stay within its screen. */
-export function PhoneFrame({ children, className }: { children: ReactNode; className?: string }) {
+export function PhoneFrame({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   return (
     <div
       className={cn(
-        'relative flex h-[30rem] w-full max-w-[17.5rem] flex-col overflow-hidden rounded-[2rem] border-[6px] border-foreground/85 bg-background shadow-lg',
+        "relative flex h-[30rem] w-full max-w-[17.5rem] flex-col overflow-hidden rounded-[2rem] border-[6px] border-foreground/85 bg-background shadow-lg",
         className,
       )}
     >
-      <div aria-hidden className="relative flex h-7 shrink-0 items-center justify-between px-5 text-[10px] font-semibold">
+      <div
+        aria-hidden
+        className="relative flex h-7 shrink-0 items-center justify-between px-5 text-[10px] font-semibold"
+      >
         <span>9:41</span>
         <span className="absolute top-1.5 left-1/2 h-4 w-16 -translate-x-1/2 rounded-full bg-foreground/85" />
         <span className="flex items-end gap-0.5">
@@ -74,17 +92,26 @@ export function PhoneFrame({ children, className }: { children: ReactNode; class
       </div>
       <div className="relative flex min-h-0 flex-1 flex-col">{children}</div>
     </div>
-  )
+  );
 }
 
 /** Faint stand-in lines for page content. */
-export function ContentSketch({ rows = 3, className }: { rows?: number; className?: string }) {
-  const widths = ['w-full', 'w-5/6', 'w-2/3', 'w-4/5', 'w-1/2']
+export function ContentSketch({
+  rows = 3,
+  className,
+}: {
+  rows?: number;
+  className?: string;
+}) {
+  const widths = ["w-full", "w-5/6", "w-2/3", "w-4/5", "w-1/2"];
   return (
-    <div aria-hidden className={cn('flex flex-col gap-2', className)}>
+    <div aria-hidden className={cn("flex flex-col gap-2", className)}>
       {Array.from({ length: rows }, (_, i) => (
-        <div key={i} className={cn('h-2 rounded bg-muted', widths[i % widths.length])} />
+        <div
+          key={i}
+          className={cn("h-2 rounded bg-muted", widths[i % widths.length])}
+        />
       ))}
     </div>
-  )
+  );
 }

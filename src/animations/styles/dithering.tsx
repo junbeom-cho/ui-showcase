@@ -1,5 +1,5 @@
-import { ShaderScene } from '../engine/shader-scene'
-import type { AnimationStyle, SceneProps } from '../types'
+import { ShaderScene } from "../engine/shader-scene";
+import type { AnimationStyle, SceneProps } from "../types";
 
 // A ray-marched torus tumbling over a checkered floor is lit in greyscale, then
 // every cell of the screen is printed as ink or paper only: its brightness is
@@ -116,29 +116,60 @@ void main() {
   float level = clamp(floor(tone * steps + bayer8(cellId)), 0.0, steps) / steps;
   gl_FragColor = vec4(mix(INK, PAPER, level), 1.0);
 }
-`
+`;
 
 function DitheringScene(props: SceneProps) {
-  return <ShaderScene fragment={FRAGMENT} {...props} />
+  return <ShaderScene fragment={FRAGMENT} {...props} />;
 }
 
 export const animation: AnimationStyle = {
-  id: 'dithering',
-  name: '디더링',
-  englishName: 'Dithering',
-  aliases: ['Ordered dithering', 'Bayer dithering', '1비트 그래픽'],
-  description: '부드러운 명암을 잉크색과 종이색 두 가지 점의 규칙적인 무늬만으로 나타낸 애니메이션',
-  context: '옛 매킨토시와 게임보이 화면, Return of the Obra Dinn 같은 레트로 게임, 1비트 감성의 포스터와 웹사이트에서 봅니다.',
-  technique: 'WebGL',
-  interaction: '마우스를 움직이면 조명이 따라 움직여, 그늘진 쪽의 점 무늬가 바뀝니다.',
+  id: "dithering",
+  name: "디더링",
+  englishName: "Dithering",
+  aliases: ["Ordered dithering", "Bayer dithering", "1비트 그래픽"],
+  description:
+    "부드러운 명암을 잉크색과 종이색 두 가지 점의 규칙적인 무늬만으로 나타낸 애니메이션",
+  context:
+    "옛 매킨토시와 게임보이 화면, Return of the Obra Dinn 같은 레트로 게임, 1비트 감성의 포스터와 웹사이트에서 봅니다.",
+  technique: "WebGL",
+  interaction:
+    "마우스를 움직이면 조명이 따라 움직여, 그늘진 쪽의 점 무늬가 바뀝니다.",
   traits: [
-    { title: '두 가지 색만 사용', description: '칸마다 잉크와 종이 중 하나만 고릅니다. 회색은 두 색 점이 섞인 비율을 보고 눈이 만들어 냅니다.' },
-    { title: '규칙적인 점 무늬', description: '밝기를 칸마다 정해진 8×8 바이어(Bayer) 행렬의 문턱값과 비교합니다. 그래서 밝기마다 바둑판·십자 같은 정해진 무늬가 나타납니다.' },
-    { title: '큼직한 픽셀', description: '장면을 몇 픽셀씩 묶은 칸 단위로 계산해, 해상도가 낮은 옛 화면처럼 가장자리가 계단져 보입니다.' },
+    {
+      title: "두 가지 색만 사용",
+      description:
+        "칸마다 잉크와 종이 중 하나만 고릅니다. 회색은 두 색 점이 섞인 비율을 보고 눈이 만들어 냅니다.",
+    },
+    {
+      title: "규칙적인 점 무늬",
+      description:
+        "밝기를 칸마다 정해진 8×8 바이어(Bayer) 행렬의 문턱값과 비교합니다. 그래서 밝기마다 바둑판·십자 같은 정해진 무늬가 나타납니다.",
+    },
+    {
+      title: "큼직한 픽셀",
+      description:
+        "장면을 몇 픽셀씩 묶은 칸 단위로 계산해, 해상도가 낮은 옛 화면처럼 가장자리가 계단져 보입니다.",
+    },
   ],
   params: [
-    { key: 'pixel', label: '픽셀 크기', min: 1, max: 8, step: 1, default: 3, unit: 'px' },
-    { key: 'levels', label: '단계 수', min: 2, max: 4, step: 1, default: 2, unit: '단계' },
+    {
+      key: "pixel",
+      label: "픽셀 크기",
+      min: 1,
+      max: 8,
+      step: 1,
+      default: 3,
+      unit: "px",
+    },
+    {
+      key: "levels",
+      label: "단계 수",
+      min: 2,
+      max: 4,
+      step: 1,
+      default: 2,
+      unit: "단계",
+    },
   ],
   Scene: DitheringScene,
-}
+};

@@ -1,6 +1,6 @@
-import { GLSL_NOISE } from '../engine/glsl'
-import { ShaderScene } from '../engine/shader-scene'
-import type { AnimationStyle, SceneProps } from '../types'
+import { GLSL_NOISE } from "../engine/glsl";
+import { ShaderScene } from "../engine/shader-scene";
+import type { AnimationStyle, SceneProps } from "../types";
 
 // A slowly drifting noise landscape printed like a survey map. Contours are where
 // height * levels crosses a whole number; the distance to that line in pixels is
@@ -88,39 +88,61 @@ void main() {
   col *= 1.0 - 0.28 * dot(v, v);
   gl_FragColor = vec4(col, 1.0);
 }
-`
+`;
 
 function TopographicLinesScene(props: SceneProps) {
-  return <ShaderScene fragment={FRAGMENT} {...props} />
+  return <ShaderScene fragment={FRAGMENT} {...props} />;
 }
 
 export const animation: AnimationStyle = {
-  id: 'topographic-lines',
-  name: '등고선',
-  englishName: 'Topographic Lines',
-  aliases: ['Contour lines', 'Topo map pattern', '지형도 무늬'],
-  description: '같은 높이를 이은 선들이 지형을 따라 천천히 흐르며 모양을 바꾸는 지도 무늬',
-  context: '아웃도어·여행 브랜드, 데이터 대시보드 배경, 포스터와 명함의 장식 무늬로 씁니다.',
-  technique: 'WebGL',
-  interaction: '마우스를 올리면 그 자리에 언덕이 솟아 동심원 등고선이 생기고, 누르고 있으면 더 높아집니다.',
+  id: "topographic-lines",
+  name: "등고선",
+  englishName: "Topographic Lines",
+  aliases: ["Contour lines", "Topo map pattern", "지형도 무늬"],
+  description:
+    "같은 높이를 이은 선들이 지형을 따라 천천히 흐르며 모양을 바꾸는 지도 무늬",
+  context:
+    "아웃도어·여행 브랜드, 데이터 대시보드 배경, 포스터와 명함의 장식 무늬로 씁니다.",
+  technique: "WebGL",
+  interaction:
+    "마우스를 올리면 그 자리에 언덕이 솟아 동심원 등고선이 생기고, 누르고 있으면 더 높아집니다.",
   traits: [
     {
-      title: '같은 높이를 잇는 선',
-      description: '땅의 높이를 일정한 간격으로 잘라 같은 높이의 점들을 선으로 잇습니다. 선이 촘촘하면 가파르고 성기면 완만한 땅입니다.',
+      title: "같은 높이를 잇는 선",
+      description:
+        "땅의 높이를 일정한 간격으로 잘라 같은 높이의 점들을 선으로 잇습니다. 선이 촘촘하면 가파르고 성기면 완만한 땅입니다.",
     },
     {
-      title: '다섯 줄마다 굵은 선',
-      description: '실제 지도처럼 다섯 번째 선(계곡선)을 굵게 그려 높이를 세기 쉽게 합니다. 선 굵기는 화면 픽셀 기준이라 어느 크기에서나 고르게 보입니다.',
+      title: "다섯 줄마다 굵은 선",
+      description:
+        "실제 지도처럼 다섯 번째 선(계곡선)을 굵게 그려 높이를 세기 쉽게 합니다. 선 굵기는 화면 픽셀 기준이라 어느 크기에서나 고르게 보입니다.",
     },
     {
-      title: '높이에 따른 색',
-      description: '가장 낮은 곳은 물, 낮은 땅은 초록, 높은 땅은 황갈색으로 칠합니다. 비스듬한 빛의 음영을 더하면 평면에서도 산의 모양이 읽힙니다.',
+      title: "높이에 따른 색",
+      description:
+        "가장 낮은 곳은 물, 낮은 땅은 초록, 높은 땅은 황갈색으로 칠합니다. 비스듬한 빛의 음영을 더하면 평면에서도 산의 모양이 읽힙니다.",
     },
   ],
   params: [
-    { key: 'levels', label: '줄 수', min: 6, max: 40, step: 1, default: 18, unit: '개' },
-    { key: 'scale', label: '지형 크기', min: 0.5, max: 2, step: 0.1, default: 1, unit: '×' },
-    { key: 'relief', label: '음영', min: 0, max: 1, step: 0.05, default: 0.5 },
+    {
+      key: "levels",
+      label: "줄 수",
+      min: 6,
+      max: 40,
+      step: 1,
+      default: 18,
+      unit: "개",
+    },
+    {
+      key: "scale",
+      label: "지형 크기",
+      min: 0.5,
+      max: 2,
+      step: 0.1,
+      default: 1,
+      unit: "×",
+    },
+    { key: "relief", label: "음영", min: 0, max: 1, step: 0.05, default: 0.5 },
   ],
   Scene: TopographicLinesScene,
-}
+};

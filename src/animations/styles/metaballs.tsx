@@ -1,6 +1,6 @@
-import { GLSL_NOISE } from '../engine/glsl'
-import { ShaderScene } from '../engine/shader-scene'
-import type { AnimationStyle, SceneProps } from '../types'
+import { GLSL_NOISE } from "../engine/glsl";
+import { ShaderScene } from "../engine/shader-scene";
+import type { AnimationStyle, SceneProps } from "../types";
 
 // Each ball adds r²/d² to a field; where the sum passes 1 we are "inside".
 // Near each other the fields add up, so balls swell toward each other and merge.
@@ -44,30 +44,61 @@ void main() {
   float halo = smoothstep(0.35, 1.0, field) * (1.0 - edge) * u_glow;
   gl_FragColor = vec4(mix(background, ball, edge) + halo * tint * 0.7, 1.0);
 }
-`
+`;
 
 function MetaballsScene(props: SceneProps) {
-  return <ShaderScene fragment={FRAGMENT} {...props} />
+  return <ShaderScene fragment={FRAGMENT} {...props} />;
 }
 
 export const animation: AnimationStyle = {
-  id: 'metaballs',
-  name: '메타볼',
-  englishName: 'Metaballs',
-  aliases: ['Blobby objects', 'Gooey blobs', '끈적한 공'],
-  description: '공들이 가까워지면 물방울처럼 서로 늘어나 붙고, 멀어지면 다시 떨어지는 애니메이션',
-  context: '라바 램프 같은 배경, 로딩 표시, 음악·브랜드 영상의 유기적인 장식에 씁니다.',
-  technique: 'WebGL',
-  interaction: '마우스를 올리면 노란 공 하나가 생겨 다른 공들과 붙었다 떨어집니다.',
+  id: "metaballs",
+  name: "메타볼",
+  englishName: "Metaballs",
+  aliases: ["Blobby objects", "Gooey blobs", "끈적한 공"],
+  description:
+    "공들이 가까워지면 물방울처럼 서로 늘어나 붙고, 멀어지면 다시 떨어지는 애니메이션",
+  context:
+    "라바 램프 같은 배경, 로딩 표시, 음악·브랜드 영상의 유기적인 장식에 씁니다.",
+  technique: "WebGL",
+  interaction:
+    "마우스를 올리면 노란 공 하나가 생겨 다른 공들과 붙었다 떨어집니다.",
   traits: [
-    { title: '경계가 녹아 붙음', description: '공마다 주변에 힘의 장을 만들고, 장의 합이 기준을 넘는 곳을 칠합니다. 그래서 가까운 공끼리 매끄럽게 이어집니다.' },
-    { title: '섞이는 색', description: '붙은 부분은 두 공의 색이 가까운 쪽 비율로 섞여 부드럽게 바뀝니다.' },
-    { title: '점마다 계산하는 셰이더', description: '화면의 모든 픽셀이 동시에 "나는 공 안인가"를 계산합니다. 그래픽 카드가 하는 일입니다.' },
+    {
+      title: "경계가 녹아 붙음",
+      description:
+        "공마다 주변에 힘의 장을 만들고, 장의 합이 기준을 넘는 곳을 칠합니다. 그래서 가까운 공끼리 매끄럽게 이어집니다.",
+    },
+    {
+      title: "섞이는 색",
+      description:
+        "붙은 부분은 두 공의 색이 가까운 쪽 비율로 섞여 부드럽게 바뀝니다.",
+    },
+    {
+      title: "점마다 계산하는 셰이더",
+      description:
+        '화면의 모든 픽셀이 동시에 "나는 공 안인가"를 계산합니다. 그래픽 카드가 하는 일입니다.',
+    },
   ],
   params: [
-    { key: 'count', label: '공 개수', min: 2, max: 12, step: 1, default: 7, unit: '개' },
-    { key: 'size', label: '크기', min: 0.5, max: 2, step: 0.1, default: 1, unit: '×' },
-    { key: 'glow', label: '번짐', min: 0, max: 1, step: 0.05, default: 0.3 },
+    {
+      key: "count",
+      label: "공 개수",
+      min: 2,
+      max: 12,
+      step: 1,
+      default: 7,
+      unit: "개",
+    },
+    {
+      key: "size",
+      label: "크기",
+      min: 0.5,
+      max: 2,
+      step: 0.1,
+      default: 1,
+      unit: "×",
+    },
+    { key: "glow", label: "번짐", min: 0, max: 1, step: 0.05, default: 0.3 },
   ],
   Scene: MetaballsScene,
-}
+};

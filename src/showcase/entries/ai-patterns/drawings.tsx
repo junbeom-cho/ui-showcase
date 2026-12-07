@@ -1,7 +1,16 @@
-import type { ReactNode } from 'react'
-import { AlertCircleIcon, ArrowUpIcon, ClockIcon, CopyIcon, RefreshCwIcon, RotateCwIcon, ThumbsDownIcon, ThumbsUpIcon } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { StateGrid } from '../../state-grid'
+import type { ReactNode } from "react";
+import {
+  AlertCircleIcon,
+  ArrowUpIcon,
+  ClockIcon,
+  CopyIcon,
+  RefreshCwIcon,
+  RotateCwIcon,
+  ThumbsDownIcon,
+  ThumbsUpIcon,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { StateGrid } from "../../state-grid";
 import {
   AssistantMessage,
   Caret,
@@ -12,23 +21,29 @@ import {
   SuggestionChips,
   ThinkingLine,
   UserMessage,
-} from './parts'
+} from "./parts";
 
-const noop = () => {}
+const noop = () => {};
 
 /** A drawing of one moment in a turn; nothing in it can be focused. */
 function Cell({ children }: { children: ReactNode }) {
   return (
-    <div inert className="flex w-full max-w-64 flex-col gap-2 rounded-lg border bg-background p-3 text-left">
+    <div
+      inert
+      className="flex w-full max-w-64 flex-col gap-2 rounded-lg border bg-background p-3 text-left"
+    >
       {children}
     </div>
-  )
+  );
 }
 
 /** Copy, thumbs and regenerate under a finished answer, as a drawing. */
 function Actions({ slots = false }: { slots?: boolean }) {
   return (
-    <div data-slot={slots ? 'ai-actions' : undefined} className="flex items-center gap-0.5 text-muted-foreground">
+    <div
+      data-slot={slots ? "ai-actions" : undefined}
+      className="flex items-center gap-0.5 text-muted-foreground"
+    >
       <Button variant="ghost" size="icon-xs" aria-label="답변 복사">
         <CopyIcon />
       </Button>
@@ -42,7 +57,7 @@ function Actions({ slots = false }: { slots?: boolean }) {
         <RefreshCwIcon />
       </Button>
     </div>
-  )
+  );
 }
 
 export function States() {
@@ -51,7 +66,7 @@ export function States() {
       wide
       items={[
         {
-          label: '보내는 중',
+          label: "보내는 중",
           node: (
             <Cell>
               <UserMessage
@@ -69,7 +84,7 @@ export function States() {
           ),
         },
         {
-          label: '생각 중',
+          label: "생각 중",
           node: (
             <Cell>
               <AssistantMessage busy>
@@ -79,7 +94,7 @@ export function States() {
           ),
         },
         {
-          label: '답변 중',
+          label: "답변 중",
           node: (
             <Cell>
               <AssistantMessage busy>
@@ -92,7 +107,7 @@ export function States() {
           ),
         },
         {
-          label: '완료',
+          label: "완료",
           node: (
             <Cell>
               <AssistantMessage footer={<Actions />}>
@@ -102,7 +117,7 @@ export function States() {
           ),
         },
         {
-          label: '중단됨',
+          label: "중단됨",
           node: (
             <Cell>
               <AssistantMessage>
@@ -113,7 +128,7 @@ export function States() {
           ),
         },
         {
-          label: '오류 → 다시 시도',
+          label: "오류 → 다시 시도",
           node: (
             <Cell>
               <AssistantMessage
@@ -134,7 +149,7 @@ export function States() {
         },
       ]}
     />
-  )
+  );
 }
 
 export function AiPatternsSpecimen() {
@@ -150,7 +165,12 @@ export function AiPatternsSpecimen() {
           footer={
             <>
               <Actions slots />
-              <SuggestionChips slots items={['급행버스 시간표 보여줘', '렌터카 싸게 빌리는 법']} label="이어서 물어보기" onAsk={noop} />
+              <SuggestionChips
+                slots
+                items={["급행버스 시간표 보여줘", "렌터카 싸게 빌리는 법"]}
+                label="이어서 물어보기"
+                onAsk={noop}
+              />
             </>
           }
         >
@@ -162,12 +182,15 @@ export function AiPatternsSpecimen() {
         </AssistantMessage>
       </ChatPanel>
     </div>
-  )
+  );
 }
 
 export function AiPatternsPreview() {
   return (
-    <div aria-hidden className="flex w-40 flex-col gap-2 rounded-lg border bg-background p-2.5">
+    <div
+      aria-hidden
+      className="flex w-40 flex-col gap-2 rounded-lg border bg-background p-2.5"
+    >
       <span className="ml-auto h-4 w-16 rounded-full rounded-br-sm bg-primary" />
       <div className="flex gap-1.5">
         <span className="size-3.5 shrink-0 rounded-full bg-muted-foreground/30" />
@@ -187,6 +210,5 @@ export function AiPatternsPreview() {
         </span>
       </div>
     </div>
-  )
+  );
 }
-

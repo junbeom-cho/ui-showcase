@@ -1,15 +1,25 @@
-import { useId, useState } from 'react'
-import { addMonths } from 'date-fns'
-import { CalendarIcon } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { cn } from '@/lib/utils'
-import { chosenItem } from './calendar-formats'
+import { useId, useState } from "react";
+import { addMonths } from "date-fns";
+import { CalendarIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { cn } from "@/lib/utils";
+import { chosenItem } from "./calendar-formats";
 import {
   describeRecurrence,
   formatShort,
@@ -17,46 +27,51 @@ import {
   WEEKDAY_NAMES,
   type Frequency,
   type Recurrence,
-} from './dates'
-import { KoCalendar, useToday } from './ko-calendar'
+} from "./dates";
+import { KoCalendar, useToday } from "./ko-calendar";
 
-const FREQUENCIES: { value: Frequency | 'none'; label: string; unit: string }[] = [
-  { value: 'none', label: '반복 안 함', unit: '' },
-  { value: 'daily', label: '매일', unit: '일' },
-  { value: 'weekly', label: '매주', unit: '주' },
-  { value: 'monthly', label: '매월', unit: '개월' },
-  { value: 'yearly', label: '매년', unit: '년' },
-]
+const FREQUENCIES: {
+  value: Frequency | "none";
+  label: string;
+  unit: string;
+}[] = [
+  { value: "none", label: "반복 안 함", unit: "" },
+  { value: "daily", label: "매일", unit: "일" },
+  { value: "weekly", label: "매주", unit: "주" },
+  { value: "monthly", label: "매월", unit: "개월" },
+  { value: "yearly", label: "매년", unit: "년" },
+];
 
 /** A number field kept as text so it can be cleared while typing; reads as at least 1. */
-const atLeastOne = (text: string) => Math.max(1, Math.min(99, Math.floor(Number(text)) || 1))
+const atLeastOne = (text: string) =>
+  Math.max(1, Math.min(99, Math.floor(Number(text)) || 1));
 
 /** 9. How often an event repeats and when it stops, summed up in one sentence. */
 export function RecurrenceFormat() {
-  const today = useToday()
-  const id = useId()
-  const [frequency, setFrequency] = useState<Frequency | 'none'>('weekly')
-  const [interval, setInterval] = useState('1')
-  const [weekdays, setWeekdays] = useState([String(today.getDay())])
-  const [endType, setEndType] = useState<Recurrence['end']['type']>('never')
-  const [until, setUntil] = useState(() => addMonths(today, 1))
-  const [untilOpen, setUntilOpen] = useState(false)
-  const [count, setCount] = useState('5')
+  const today = useToday();
+  const id = useId();
+  const [frequency, setFrequency] = useState<Frequency | "none">("weekly");
+  const [interval, setInterval] = useState("1");
+  const [weekdays, setWeekdays] = useState([String(today.getDay())]);
+  const [endType, setEndType] = useState<Recurrence["end"]["type"]>("never");
+  const [until, setUntil] = useState(() => addMonths(today, 1));
+  const [untilOpen, setUntilOpen] = useState(false);
+  const [count, setCount] = useState("5");
 
-  const repeats = frequency !== 'none'
+  const repeats = frequency !== "none";
   const rule: Recurrence = {
-    frequency: repeats ? frequency : 'daily',
+    frequency: repeats ? frequency : "daily",
     interval: atLeastOne(interval),
     weekdays: weekdays.map(Number),
     end:
-      endType === 'until'
-        ? { type: 'until', date: until }
-        : endType === 'count'
-          ? { type: 'count', count: atLeastOne(count) }
-          : { type: 'never' },
-  }
-  const upcoming = repeats ? nextOccurrences(rule, today, 5) : [today]
-  const unit = FREQUENCIES.find((f) => f.value === frequency)!.unit
+      endType === "until"
+        ? { type: "until", date: until }
+        : endType === "count"
+          ? { type: "count", count: atLeastOne(count) }
+          : { type: "never" },
+  };
+  const upcoming = repeats ? nextOccurrences(rule, today, 5) : [today];
+  const unit = FREQUENCIES.find((f) => f.value === frequency)!.unit;
 
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
@@ -64,10 +79,16 @@ export function RecurrenceFormat() {
         <span className="text-muted-foreground">시작</span>
         <span>{formatShort(today)}</span>
 
-        <Label htmlFor={`${id}-freq`} className="font-normal text-muted-foreground">
+        <Label
+          htmlFor={`${id}-freq`}
+          className="font-normal text-muted-foreground"
+        >
           반복
         </Label>
-        <Select value={frequency} onValueChange={(v) => setFrequency(v as Frequency | 'none')}>
+        <Select
+          value={frequency}
+          onValueChange={(v) => setFrequency(v as Frequency | "none")}
+        >
           <SelectTrigger id={`${id}-freq`} className="w-36">
             <SelectValue />
           </SelectTrigger>
@@ -82,7 +103,10 @@ export function RecurrenceFormat() {
 
         {repeats && (
           <>
-            <Label htmlFor={`${id}-interval`} className="font-normal text-muted-foreground">
+            <Label
+              htmlFor={`${id}-interval`}
+              className="font-normal text-muted-foreground"
+            >
               간격
             </Label>
             <div className="flex items-center gap-2">
@@ -100,7 +124,7 @@ export function RecurrenceFormat() {
           </>
         )}
 
-        {frequency === 'weekly' && (
+        {frequency === "weekly" && (
           <>
             <span className="text-muted-foreground">요일</span>
             <ToggleGroup
@@ -116,7 +140,11 @@ export function RecurrenceFormat() {
                 <ToggleGroupItem
                   key={name}
                   value={String(day)}
-                  className={cn('size-8 rounded-full p-0', chosenItem, day === 0 && 'text-destructive')}
+                  className={cn(
+                    "size-8 rounded-full p-0",
+                    chosenItem,
+                    day === 0 && "text-destructive",
+                  )}
                 >
                   {name}
                 </ToggleGroupItem>
@@ -128,7 +156,11 @@ export function RecurrenceFormat() {
         {repeats && (
           <>
             <span className="self-start pt-1 text-muted-foreground">끝</span>
-            <RadioGroup value={endType} onValueChange={(v) => setEndType(v as typeof endType)} className="gap-2.5">
+            <RadioGroup
+              value={endType}
+              onValueChange={(v) => setEndType(v as typeof endType)}
+              className="gap-2.5"
+            >
               <div className="flex h-8 items-center gap-2">
                 <RadioGroupItem value="never" id={`${id}-never`} />
                 <Label htmlFor={`${id}-never`} className="font-normal">
@@ -142,7 +174,12 @@ export function RecurrenceFormat() {
                 </Label>
                 <Popover open={untilOpen} onOpenChange={setUntilOpen}>
                   <PopoverTrigger asChild>
-                    <Button variant="outline" size="sm" disabled={endType !== 'until'} aria-label={`끝나는 날 ${formatShort(until)}`}>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      disabled={endType !== "until"}
+                      aria-label={`끝나는 날 ${formatShort(until)}`}
+                    >
                       <CalendarIcon data-icon="inline-start" />
                       {formatShort(until)}
                     </Button>
@@ -155,8 +192,8 @@ export function RecurrenceFormat() {
                       selected={until}
                       disabled={{ before: today }}
                       onSelect={(date) => {
-                        setUntil(date)
-                        setUntilOpen(false)
+                        setUntil(date);
+                        setUntilOpen(false);
                       }}
                     />
                   </PopoverContent>
@@ -172,7 +209,7 @@ export function RecurrenceFormat() {
                   min={1}
                   max={99}
                   aria-label="반복 횟수"
-                  disabled={endType !== 'count'}
+                  disabled={endType !== "count"}
                   value={count}
                   onChange={(e) => setCount(e.target.value)}
                   className="h-8 w-16 tabular-nums"
@@ -186,17 +223,20 @@ export function RecurrenceFormat() {
 
       <div className="flex flex-col gap-2 rounded-lg bg-muted/60 p-3">
         <p role="status" className="text-sm font-medium">
-          {repeats ? describeRecurrence(rule, today) : '반복하지 않음'}
+          {repeats ? describeRecurrence(rule, today) : "반복하지 않음"}
         </p>
         <p className="text-xs text-muted-foreground">다음 일정</p>
         <ul aria-label="다음 일정" className="flex flex-wrap gap-1.5">
           {upcoming.map((date) => (
-            <li key={date.toISOString()} className="rounded-md bg-background px-2 py-1 text-xs tabular-nums">
+            <li
+              key={date.toISOString()}
+              className="rounded-md bg-background px-2 py-1 text-xs tabular-nums"
+            >
               {formatShort(date)}
             </li>
           ))}
         </ul>
       </div>
     </div>
-  )
+  );
 }

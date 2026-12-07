@@ -1,6 +1,6 @@
-import { GLSL_NOISE } from '../engine/glsl'
-import { ShaderScene } from '../engine/shader-scene'
-import type { AnimationStyle, SceneProps } from '../types'
+import { GLSL_NOISE } from "../engine/glsl";
+import { ShaderScene } from "../engine/shader-scene";
+import type { AnimationStyle, SceneProps } from "../types";
 
 // A ray-marched toy set: a chick, a rounded cube, a ring and two little balls on a
 // photo-studio sweep. Clay look = matte wrap lighting, very soft shadows, ambient
@@ -265,38 +265,64 @@ void main() {
   col *= 1.0 - 0.35 * dot(v, v);
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }
-`
+`;
 
 function Clay3dScene(props: SceneProps) {
-  return <ShaderScene fragment={FRAGMENT} resolution={props.thumb ? 0.5 : 0.75} {...props} />
+  return (
+    <ShaderScene
+      fragment={FRAGMENT}
+      resolution={props.thumb ? 0.5 : 0.75}
+      {...props}
+    />
+  );
 }
 
 export const animation: AnimationStyle = {
-  id: 'clay-3d',
-  name: '클레이 3D',
-  englishName: 'Clay 3D',
-  aliases: ['Clay render', 'Soft 3D illustration', '말랑한 3D'],
-  description: '점토로 빚은 듯한 무광 파스텔 덩어리들이 말랑하게 찌그러지며 통통 튀는 3D 장면',
-  context: '앱 온보딩 일러스트, 랜딩 페이지의 3D 캐릭터, 브랜드 소개 영상에서 자주 봅니다.',
-  technique: 'WebGL',
-  interaction: '마우스를 좌우·위아래로 움직이면 카메라가 살짝 돌아 장면을 다른 각도에서 보여 줍니다.',
+  id: "clay-3d",
+  name: "클레이 3D",
+  englishName: "Clay 3D",
+  aliases: ["Clay render", "Soft 3D illustration", "말랑한 3D"],
+  description:
+    "점토로 빚은 듯한 무광 파스텔 덩어리들이 말랑하게 찌그러지며 통통 튀는 3D 장면",
+  context:
+    "앱 온보딩 일러스트, 랜딩 페이지의 3D 캐릭터, 브랜드 소개 영상에서 자주 봅니다.",
+  technique: "WebGL",
+  interaction:
+    "마우스를 좌우·위아래로 움직이면 카메라가 살짝 돌아 장면을 다른 각도에서 보여 줍니다.",
   traits: [
     {
-      title: '무광 파스텔',
-      description: '반짝이는 하이라이트 없이 빛이 표면을 부드럽게 감쌉니다. 색은 채도를 낮춘 파스텔이고 그림자도 가장자리가 흐릿하게 번집니다.',
+      title: "무광 파스텔",
+      description:
+        "반짝이는 하이라이트 없이 빛이 표면을 부드럽게 감쌉니다. 색은 채도를 낮춘 파스텔이고 그림자도 가장자리가 흐릿하게 번집니다.",
     },
     {
-      title: '말랑한 움직임',
-      description: '바닥에 닿으면 납작해지고 뛰어오르면 길쭉해지는 스쿼시 앤 스트레치로 무게감을 줍니다. 가까워진 덩어리는 반죽처럼 붙습니다.',
+      title: "말랑한 움직임",
+      description:
+        "바닥에 닿으면 납작해지고 뛰어오르면 길쭉해지는 스쿼시 앤 스트레치로 무게감을 줍니다. 가까워진 덩어리는 반죽처럼 붙습니다.",
     },
     {
-      title: '손으로 빚은 결',
-      description: '표면에 아주 작은 울퉁불퉁함을 넣어 손자국 같은 결을 냅니다. 휘어진 스튜디오 배경과 접촉 그림자가 작은 모형을 찍은 사진처럼 보이게 합니다.',
+      title: "손으로 빚은 결",
+      description:
+        "표면에 아주 작은 울퉁불퉁함을 넣어 손자국 같은 결을 냅니다. 휘어진 스튜디오 배경과 접촉 그림자가 작은 모형을 찍은 사진처럼 보이게 합니다.",
     },
   ],
   params: [
-    { key: 'softness', label: '말랑함', min: 0, max: 1, step: 0.05, default: 0.6 },
-    { key: 'bumps', label: '울퉁불퉁함', min: 0, max: 1, step: 0.05, default: 0.4 },
+    {
+      key: "softness",
+      label: "말랑함",
+      min: 0,
+      max: 1,
+      step: 0.05,
+      default: 0.6,
+    },
+    {
+      key: "bumps",
+      label: "울퉁불퉁함",
+      min: 0,
+      max: 1,
+      step: 0.05,
+      default: 0.4,
+    },
   ],
   Scene: Clay3dScene,
-}
+};

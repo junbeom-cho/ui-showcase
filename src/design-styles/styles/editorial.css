@@ -30,7 +30,9 @@
     --ring: #7a1f2b;
     --radius: 0px;
     /* display serif for names and headings; Hangul falls through to a Myeongjo face */
-    --editorial-serif: Georgia, "Times New Roman", "Noto Serif KR", "Nanum Myeongjo", Batang, AppleMyungjo, serif;
+    --editorial-serif:
+      Georgia, "Times New Roman", "Noto Serif KR", "Nanum Myeongjo", Batang,
+      AppleMyungjo, serif;
     font-family: "IBM Plex Sans KR", system-ui, sans-serif;
   }
 
@@ -270,18 +272,42 @@
   }
 
   /* icons: thin-lined circles, ink with an oxblood note */
-  [data-style-icon="search"] { --tone: #1c1916; }
-  [data-style-icon="bell"] { --tone: #7a1f2b; }
-  [data-style-icon="cloud"] { --tone: #1c1916; }
-  [data-style-icon="storage"] { --tone: #1c1916; }
-  [data-style-icon="home"] { --tone: #1c1916; }
-  [data-style-icon="projects"] { --tone: #1c1916; }
-  [data-style-icon="team"] { --tone: #1c1916; }
-  [data-style-icon="settings"] { --tone: #1c1916; }
-  [data-style-icon="mail"] { --tone: #1c1916; }
-  [data-style-icon="heart"] { --tone: #7a1f2b; }
-  [data-style-icon="camera"] { --tone: #1c1916; }
-  [data-style-icon="chart"] { --tone: #7a1f2b; }
+  [data-style-icon="search"] {
+    --tone: #1c1916;
+  }
+  [data-style-icon="bell"] {
+    --tone: #7a1f2b;
+  }
+  [data-style-icon="cloud"] {
+    --tone: #1c1916;
+  }
+  [data-style-icon="storage"] {
+    --tone: #1c1916;
+  }
+  [data-style-icon="home"] {
+    --tone: #1c1916;
+  }
+  [data-style-icon="projects"] {
+    --tone: #1c1916;
+  }
+  [data-style-icon="team"] {
+    --tone: #1c1916;
+  }
+  [data-style-icon="settings"] {
+    --tone: #1c1916;
+  }
+  [data-style-icon="mail"] {
+    --tone: #1c1916;
+  }
+  [data-style-icon="heart"] {
+    --tone: #7a1f2b;
+  }
+  [data-style-icon="camera"] {
+    --tone: #1c1916;
+  }
+  [data-style-icon="chart"] {
+    --tone: #7a1f2b;
+  }
 
   [data-style-icon] {
     width: 30px;

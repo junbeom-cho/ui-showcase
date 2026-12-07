@@ -56,7 +56,6 @@
     letter-spacing: -0.03em;
   }
 
-
   [data-slot="avatar"] {
     outline: 2.5px solid #000000;
     box-shadow: 3px 3px 0 #000000;
@@ -165,18 +164,42 @@
   }
 
   /* icons: loud square, thick black border, hard shadow */
-  [data-style-icon="search"] { --tone: #7df9ff; }
-  [data-style-icon="bell"] { --tone: #ff6bcb; }
-  [data-style-icon="cloud"] { --tone: #4cc9f0; }
-  [data-style-icon="storage"] { --tone: #ffd84d; }
-  [data-style-icon="home"] { --tone: #3dfc8f; }
-  [data-style-icon="projects"] { --tone: #ff9f1c; }
-  [data-style-icon="team"] { --tone: #c77dff; }
-  [data-style-icon="settings"] { --tone: #ffffff; }
-  [data-style-icon="mail"] { --tone: #7df9ff; }
-  [data-style-icon="heart"] { --tone: #ff477e; }
-  [data-style-icon="camera"] { --tone: #ffd84d; }
-  [data-style-icon="chart"] { --tone: #3dfc8f; }
+  [data-style-icon="search"] {
+    --tone: #7df9ff;
+  }
+  [data-style-icon="bell"] {
+    --tone: #ff6bcb;
+  }
+  [data-style-icon="cloud"] {
+    --tone: #4cc9f0;
+  }
+  [data-style-icon="storage"] {
+    --tone: #ffd84d;
+  }
+  [data-style-icon="home"] {
+    --tone: #3dfc8f;
+  }
+  [data-style-icon="projects"] {
+    --tone: #ff9f1c;
+  }
+  [data-style-icon="team"] {
+    --tone: #c77dff;
+  }
+  [data-style-icon="settings"] {
+    --tone: #ffffff;
+  }
+  [data-style-icon="mail"] {
+    --tone: #7df9ff;
+  }
+  [data-style-icon="heart"] {
+    --tone: #ff477e;
+  }
+  [data-style-icon="camera"] {
+    --tone: #ffd84d;
+  }
+  [data-style-icon="chart"] {
+    --tone: #3dfc8f;
+  }
 
   [data-style-icon] {
     width: 30px;

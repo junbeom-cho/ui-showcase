@@ -1,6 +1,6 @@
-import { GLSL_NOISE } from '../engine/glsl'
-import { ShaderScene } from '../engine/shader-scene'
-import type { AnimationStyle, SceneProps } from '../types'
+import { GLSL_NOISE } from "../engine/glsl";
+import { ShaderScene } from "../engine/shader-scene";
+import type { AnimationStyle, SceneProps } from "../types";
 
 // A Mandelbulb: z -> z^n + c in spherical coordinates. Its distance estimate tells
 // each ray how far it may safely step; rays walk in until they are within a pixel.
@@ -117,39 +117,58 @@ void main() {
   col *= 1.0 - 0.5 * dot(v, v);
   gl_FragColor = vec4(pow(clamp(col, 0.0, 1.0), vec3(0.9)), 1.0);
 }
-`
+`;
 
 function RaymarchedFractalsScene(props: SceneProps) {
-  return <ShaderScene fragment={FRAGMENT} resolution={props.thumb ? 0.35 : 0.6} {...props} />
+  return (
+    <ShaderScene
+      fragment={FRAGMENT}
+      resolution={props.thumb ? 0.35 : 0.6}
+      {...props}
+    />
+  );
 }
 
 export const animation: AnimationStyle = {
-  id: 'raymarched-fractals',
-  name: '레이마칭 프랙탈',
-  englishName: 'Ray-marched Fractals',
-  aliases: ['Mandelbulb', 'Fractal render', '3D 프랙탈'],
-  description: '같은 수식을 되풀이해 만든, 끝없이 잘게 갈라지는 3D 형체를 천천히 돌며 비추는 장면',
-  context: '뮤직비디오와 VJ 영상, 데모신 작품, SF 영화의 외계 구조물 장면에서 만납니다.',
-  technique: 'WebGL',
-  interaction: '마우스를 움직이면 그 방향으로 카메라가 형체 주위를 돕니다.',
+  id: "raymarched-fractals",
+  name: "레이마칭 프랙탈",
+  englishName: "Ray-marched Fractals",
+  aliases: ["Mandelbulb", "Fractal render", "3D 프랙탈"],
+  description:
+    "같은 수식을 되풀이해 만든, 끝없이 잘게 갈라지는 3D 형체를 천천히 돌며 비추는 장면",
+  context:
+    "뮤직비디오와 VJ 영상, 데모신 작품, SF 영화의 외계 구조물 장면에서 만납니다.",
+  technique: "WebGL",
+  interaction: "마우스를 움직이면 그 방향으로 카메라가 형체 주위를 돕니다.",
   traits: [
     {
-      title: '광선을 조금씩 전진',
-      description: '화면의 점마다 광선을 쏘고, 표면까지 남은 최소 거리만큼 거듭 전진하다 충분히 가까워지면 멈춥니다. 이것이 레이마칭입니다.',
+      title: "광선을 조금씩 전진",
+      description:
+        "화면의 점마다 광선을 쏘고, 표면까지 남은 최소 거리만큼 거듭 전진하다 충분히 가까워지면 멈춥니다. 이것이 레이마칭입니다.",
     },
     {
-      title: '되풀이로 생기는 세부',
-      description: '점을 거듭제곱하고 더하는 계산을 여러 번 되풀이할수록 혹 위에 더 작은 혹이 생깁니다. 세밀함을 낮추면 매끈한 덩어리로 돌아갑니다.',
+      title: "되풀이로 생기는 세부",
+      description:
+        "점을 거듭제곱하고 더하는 계산을 여러 번 되풀이할수록 혹 위에 더 작은 혹이 생깁니다. 세밀함을 낮추면 매끈한 덩어리로 돌아갑니다.",
     },
     {
-      title: '궤도로 칠한 색',
-      description: '되풀이하는 동안 점이 지나간 자리(오빗 트랩)로 색을 정해 줄무늬 같은 색 띠가 생깁니다. 오래 걸린 광선은 어둡게 칠해 틈새의 깊이를 드러냅니다.',
+      title: "궤도로 칠한 색",
+      description:
+        "되풀이하는 동안 점이 지나간 자리(오빗 트랩)로 색을 정해 줄무늬 같은 색 띠가 생깁니다. 오래 걸린 광선은 어둡게 칠해 틈새의 깊이를 드러냅니다.",
     },
   ],
   params: [
-    { key: 'power', label: '차수', min: 2, max: 10, step: 1, default: 8 },
-    { key: 'detail', label: '세밀함', min: 2, max: 8, step: 1, default: 7, unit: '번' },
-    { key: 'glow', label: '빛 번짐', min: 0, max: 1, step: 0.05, default: 0.5 },
+    { key: "power", label: "차수", min: 2, max: 10, step: 1, default: 8 },
+    {
+      key: "detail",
+      label: "세밀함",
+      min: 2,
+      max: 8,
+      step: 1,
+      default: 7,
+      unit: "번",
+    },
+    { key: "glow", label: "빛 번짐", min: 0, max: 1, step: 0.05, default: 0.5 },
   ],
   Scene: RaymarchedFractalsScene,
-}
+};

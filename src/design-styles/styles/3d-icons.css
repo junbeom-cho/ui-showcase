@@ -55,8 +55,6 @@
     font-weight: 700;
   }
 
-
-
   [data-slot="avatar-fallback"] {
     background: #e4e9ff;
     color: #3346c8;

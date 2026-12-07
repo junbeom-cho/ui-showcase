@@ -1,6 +1,6 @@
-import { GLSL_NOISE } from '../engine/glsl'
-import { ShaderScene } from '../engine/shader-scene'
-import type { AnimationStyle, SceneProps } from '../types'
+import { GLSL_NOISE } from "../engine/glsl";
+import { ShaderScene } from "../engine/shader-scene";
+import type { AnimationStyle, SceneProps } from "../types";
 
 // A 2D signed distance field: each blob is a squashed circle, blobs are melted
 // together with a smooth minimum, and flowing noise keeps the outline changing.
@@ -107,30 +107,68 @@ void main() {
   float inside = 1.0 - smoothstep(-px, px, dist);
   gl_FragColor = vec4(mix(bg, col, inside), 1.0);
 }
-`
+`;
 
 function LiquidMorphScene(props: SceneProps) {
-  return <ShaderScene fragment={FRAGMENT} {...props} />
+  return <ShaderScene fragment={FRAGMENT} {...props} />;
 }
 
 export const animation: AnimationStyle = {
-  id: 'liquid-morph',
-  name: '리퀴드 모프',
-  englishName: 'Liquid Morph',
-  aliases: ['Liquid blob', 'Liquid chrome', '액체 덩어리'],
-  description: '윤기 나는 액체 덩어리가 윤곽을 끊임없이 바꾸며 서로 합쳐졌다 갈라지는 애니메이션',
-  context: '테크·뷰티 브랜드의 첫 화면 배경, AI 음성 비서의 대기 표시, Y2K풍 앨범 아트와 포스터에서 자주 봅니다.',
-  technique: 'WebGL',
-  interaction: '마우스를 가까이 가져가면 표면이 포인터 쪽으로 혹처럼 끌려 나오고, 누르고 있으면 더 길게 늘어납니다.',
+  id: "liquid-morph",
+  name: "리퀴드 모프",
+  englishName: "Liquid Morph",
+  aliases: ["Liquid blob", "Liquid chrome", "액체 덩어리"],
+  description:
+    "윤기 나는 액체 덩어리가 윤곽을 끊임없이 바꾸며 서로 합쳐졌다 갈라지는 애니메이션",
+  context:
+    "테크·뷰티 브랜드의 첫 화면 배경, AI 음성 비서의 대기 표시, Y2K풍 앨범 아트와 포스터에서 자주 봅니다.",
+  technique: "WebGL",
+  interaction:
+    "마우스를 가까이 가져가면 표면이 포인터 쪽으로 혹처럼 끌려 나오고, 누르고 있으면 더 길게 늘어납니다.",
   traits: [
-    { title: '흐르듯 바뀌는 윤곽', description: '도형까지의 거리값에 시간에 따라 흐르는 노이즈를 더해 윤곽을 계속 흔듭니다. 그래서 단단한 도형이 아니라 출렁이는 액체처럼 보입니다.' },
-    { title: '부드럽게 합쳐지는 덩어리', description: '두 모양의 거리값을 부드러운 최솟값(smooth min)으로 섞습니다. 가까워지면 목이 생기며 이어지고, 멀어지면 가늘어지다 끊어집니다.' },
-    { title: '무지갯빛 금속 광택', description: '주변 풍경을 비추는 반사, 가장자리에서 색이 바뀌는 프레넬 테두리, 작고 강한 하이라이트가 겹쳐 비눗방울이나 액체 금속 같은 표면이 됩니다.' },
+    {
+      title: "흐르듯 바뀌는 윤곽",
+      description:
+        "도형까지의 거리값에 시간에 따라 흐르는 노이즈를 더해 윤곽을 계속 흔듭니다. 그래서 단단한 도형이 아니라 출렁이는 액체처럼 보입니다.",
+    },
+    {
+      title: "부드럽게 합쳐지는 덩어리",
+      description:
+        "두 모양의 거리값을 부드러운 최솟값(smooth min)으로 섞습니다. 가까워지면 목이 생기며 이어지고, 멀어지면 가늘어지다 끊어집니다.",
+    },
+    {
+      title: "무지갯빛 금속 광택",
+      description:
+        "주변 풍경을 비추는 반사, 가장자리에서 색이 바뀌는 프레넬 테두리, 작고 강한 하이라이트가 겹쳐 비눗방울이나 액체 금속 같은 표면이 됩니다.",
+    },
   ],
   params: [
-    { key: 'wobble', label: '출렁임', min: 0, max: 1, step: 0.05, default: 0.5 },
-    { key: 'blobs', label: '덩어리 수', min: 1, max: 3, step: 1, default: 3, unit: '개' },
-    { key: 'flow', label: '색 흐름', min: 0, max: 2, step: 0.1, default: 1, unit: '×' },
+    {
+      key: "wobble",
+      label: "출렁임",
+      min: 0,
+      max: 1,
+      step: 0.05,
+      default: 0.5,
+    },
+    {
+      key: "blobs",
+      label: "덩어리 수",
+      min: 1,
+      max: 3,
+      step: 1,
+      default: 3,
+      unit: "개",
+    },
+    {
+      key: "flow",
+      label: "색 흐름",
+      min: 0,
+      max: 2,
+      step: 0.1,
+      default: 1,
+      unit: "×",
+    },
   ],
   Scene: LiquidMorphScene,
-}
+};

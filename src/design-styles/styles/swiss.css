@@ -30,7 +30,8 @@
     --ring: #e30613;
     --radius: 0px;
     /* a neo-grotesque first; Hangul falls through to Plex Sans KR */
-    font-family: "Helvetica Neue", Helvetica, Arial, "IBM Plex Sans KR", sans-serif;
+    font-family:
+      "Helvetica Neue", Helvetica, Arial, "IBM Plex Sans KR", sans-serif;
   }
 
   :scope:root body {
@@ -255,18 +256,42 @@
   }
 
   /* icons: plain black or red squares with a white glyph */
-  [data-style-icon="search"] { --tone: #111111; }
-  [data-style-icon="bell"] { --tone: #e30613; }
-  [data-style-icon="cloud"] { --tone: #111111; }
-  [data-style-icon="storage"] { --tone: #111111; }
-  [data-style-icon="home"] { --tone: #111111; }
-  [data-style-icon="projects"] { --tone: #111111; }
-  [data-style-icon="team"] { --tone: #111111; }
-  [data-style-icon="settings"] { --tone: #111111; }
-  [data-style-icon="mail"] { --tone: #111111; }
-  [data-style-icon="heart"] { --tone: #e30613; }
-  [data-style-icon="camera"] { --tone: #111111; }
-  [data-style-icon="chart"] { --tone: #e30613; }
+  [data-style-icon="search"] {
+    --tone: #111111;
+  }
+  [data-style-icon="bell"] {
+    --tone: #e30613;
+  }
+  [data-style-icon="cloud"] {
+    --tone: #111111;
+  }
+  [data-style-icon="storage"] {
+    --tone: #111111;
+  }
+  [data-style-icon="home"] {
+    --tone: #111111;
+  }
+  [data-style-icon="projects"] {
+    --tone: #111111;
+  }
+  [data-style-icon="team"] {
+    --tone: #111111;
+  }
+  [data-style-icon="settings"] {
+    --tone: #111111;
+  }
+  [data-style-icon="mail"] {
+    --tone: #111111;
+  }
+  [data-style-icon="heart"] {
+    --tone: #e30613;
+  }
+  [data-style-icon="camera"] {
+    --tone: #111111;
+  }
+  [data-style-icon="chart"] {
+    --tone: #e30613;
+  }
 
   [data-style-icon] {
     width: 30px;
